@@ -1,0 +1,161 @@
+import { Router } from 'express';
+import {
+  searchVariants,
+  getVariantById,
+} from '@db/repositories/variants';
+import {
+  searchModels,
+  getModelById,
+  getModelsByManufacturer,
+  getAllModels,
+} from '@db/repositories/models';
+import {
+  getAllManufacturers,
+  getManufacturerById,
+  searchManufacturers,
+} from '@db/repositories/manufacturers';
+import {
+  getAllGenerations,
+  getGenerationById,
+  getGenerationsByModel,
+} from '@db/repositories/generations';
+import { getEngineFitments } from '@db/repositories/engines';
+import { searchQuerySchema, idParamSchema } from '../validation/schemas';
+
+const router = Router();
+
+// GET /api/vehicles/search
+router.get('/', (req, res) => {
+  try {
+    const params = searchQuerySchema.parse(req.query);
+    const { query, manufacturer, model, year, fuelType, transmission, engineCode, page, limit } = params;
+
+    let results = searchVariants(query ?? '');
+    const offset = (page - 1) * limit;
+
+    if (manufacturer) {
+      results = results.filter(v => v.manufacturer_name.toLowerCase().includes(manufacturer.toLowerCase()));
+    }
+    if (model) {
+      results = results.filter(v => v.model_name.toLowerCase().includes(model.toLowerCase()));
+    }
+    if (year) {
+      results = results.filter(v => v.start_year <= year && (v.end_year === null || v.end_year >= year));
+    }
+    if (fuelType) {
+      results = results.filter(v => v.fuel_type === fuelType);
+    }
+    if (transmission) {
+      results = results.filter(v => v.transmission_type === transmission);
+    }
+    if (engineCode) {
+      results = results.filter(v => {
+        const fitments = getEngineFitments(v.id);
+        return fitments.some((f: any) => f.engine_code?.toLowerCase().includes(engineCode.toLowerCase()));
+    });
+  } 
+    const total = results.length;
+    const paginated = results.slice(offset, offset + limit);
+
+    res.json({
+      data: paginated,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid search parameters', details: (err as Error).message });
+  }
+});
+
+// GET /api/vehicles/:id
+router.get('/:id', (req, res) => {
+  try {
+    const { id } = idParamSchema.parse(req.params);
+    const variant = getVariantById(id);
+    if (!variant) {
+      res.status(404).json({ error: 'Vehicle variant not found' });
+      return;
+    }
+
+    const fitments = getEngineFitments(id);
+    res.json({ ...variant, engines: fitments });
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid vehicle ID', details: (err as Error).message });
+  }
+});
+
+// GET /api/vehicles/manufacturers
+router.get('/manufacturers', (req, res) => {
+  try {
+    const query = req.query.q as string | undefined;
+    const manufacturers = query ? searchManufacturers(query) : getAllManufacturers();
+    res.json({ data: manufacturers });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch manufacturers', details: (err as Error).message });
+  }
+});
+
+// GET /api/vehicles/models
+router.get('/models', (req, res) => {
+  try {
+    const manufacturerId = req.query.manufacturer_id ? parseInt(req.query.manufacturer_id as string, 10) : undefined;
+    const query = req.query.q as string | undefined;
+
+    let models;
+    if (manufacturerId) {
+      models = getModelsByManufacturer(manufacturerId);
+    } else if (query) {
+      models = searchModels(query);
+    } else {
+      models = getAllModels();
+    }
+    res.json({ data: models });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch models', details: (err as Error).message });
+  }
+});
+
+// GET /api/vehicles/generations
+router.get('/generations', (req, res) => {
+  try {
+    const modelId = req.query.model_id ? parseInt(req.query.model_id as string, 10) : undefined;
+    const id = req.query.id ? parseInt(req.query.id as string, 10) : undefined;
+
+    let generations;
+    if (id) {
+      const generation = getGenerationById(id);
+      generations = generation ? [generation] : [];
+    } else if (modelId) {
+      generations = getGenerationsByModel(modelId);
+    } else {
+      generations = getAllGenerations();
+    }
+    res.json({ data: generations });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch generations', details: (err as Error).message });
+  }
+});
+
+// GET /api/vehicles/filters
+router.get('/filters', (req, res) => {
+  try {
+    const manufacturers = getAllManufacturers();
+    const fuelTypes = ['petrol', 'diesel', 'cng', 'lpg', 'hybrid', 'electric'];
+    const transmissions = ['manual', 'amt', 'cvt', 'dct', 'torque_converter', 'automatic'];
+    const bodyTypes = ['hatchback', 'sedan', 'suv', 'mpv', 'pickup', 'van', 'coupe', 'convertible'];
+    const segments = ['A', 'B', 'C', 'D', 'E', 'F', 'J', 'M', 'S'];
+
+    res.json({
+      data: {
+        manufacturers,
+        fuelTypes,
+        transmissions,
+        bodyTypes,
+        segments,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch filters', details: (err as Error).message });
+  }
+});
+
+export default router;
