@@ -83,7 +83,8 @@ function App() {
 
     // Once logged in, show your full workshop app
    return (
-    <div style={{ background: '#090d16', minHeight: '100vh', color: '#f8fafc', padding: '2rem 2.5rem', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ background: '#090d16', minHeight: '100vh', color: '#f8fafc' }} className="w-full max-w-full px-4 sm:px-6 md:px-8 overflow-x-hidden">
+
       {/* Enterprise Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem', borderBottom: '1px solid #1e293b', paddingBottom: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -104,20 +105,24 @@ function App() {
       </div>
 
       {/* Search Input Control */}
-      <form onSubmit={handleSearch} style={{ display: 'flex', gap: '1rem', marginBottom: '2.5rem' }}>
-        <input
-          type="text"
-          placeholder="Enter model name, chassis series, or catalog keyword (e.g., Alto, Swift)..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          style={{ flex: 1, padding: '0.875rem 1.25rem', background: '#0f172a', border: '1px solid #1e293b', borderRadius: '0.5rem', color: '#fff', fontSize: '0.95rem', outline: 'none', transition: 'border-color 0.2s' }}
-          onFocus={(e) => e.target.style.borderColor = '#0284c7'}
-          onBlur={(e) => e.target.style.borderColor = '#1e293b'}
-        />
-        <button type="submit" style={{ padding: '0.875rem 2rem', background: '#0284c7', color: '#fff', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', boxShadow: '0 4px 12px rgba(2, 132, 199, 0.2)' }}>
-          {loading ? 'Processing...' : 'Execute Search'}
-        </button>
-      </form>
+<form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 mb-10 w-full">
+  <input 
+    type="text"
+    placeholder="Enter model name, chassis series, or catalog keyword (e.g., Alto, Swift)..."
+    value={query}
+    onChange={(e) => setQuery(e.target.value)}
+    style={{ background: '#0f172a', border: '1px solid #1e293b' }}
+    className="flex-1 px-4 py-3 rounded text-white focus:outline-none focus:border-[#0284c7]"
+  />
+  <button 
+    type="submit" 
+    style={{ background: '#0284c7' }}
+    className="px-6 py-3 text-white rounded font-medium hover:bg-blue-600 transition-colors whitespace-nowrap"
+  >
+    {loading ? 'Processing...' : 'Execute Search'}
+  </button>
+</form>
+
 
 
 

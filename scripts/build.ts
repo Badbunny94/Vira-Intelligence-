@@ -13,4 +13,14 @@ if (fs.existsSync(srcDist)) {
   fs.cpSync(srcDist, distDir, { recursive: true });
 }
 
+// Copy database schema to dist/db/schema.sql
+const srcSchema = path.resolve(process.cwd(), 'src/db/schema.sql');
+const targetDbDir = path.resolve(distDir, 'db');
+if (fs.existsSync(srcSchema)) {
+  if (!fs.existsSync(targetDbDir)) {
+    fs.mkdirSync(targetDbDir, { recursive: true });
+  }
+  fs.copyFileSync(srcSchema, path.resolve(targetDbDir, 'schema.sql'));
+}
+
 console.log('Build script completed successfully.');
