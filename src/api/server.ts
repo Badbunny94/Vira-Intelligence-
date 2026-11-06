@@ -44,10 +44,11 @@ try {
   
  // Ensure column exists for existing railway database volumes
 try {
-  db.exec(`ALTER TABLE part_compatibility ADD COLUMN fitment_note TEXT;`);
+  db.exec(`ALTER TABLE part_compatibility ADD COLUMN confidence_level INTEGER;`);
 } catch (e) {
   // Column likely already exists, safe to ignore
 }
+
 
   // Disable constraint checks for local mockup data testing
 db.exec(`PRAGMA foreign_keys = OFF;`);
