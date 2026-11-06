@@ -131,6 +131,7 @@ CREATE TABLE IF NOT EXISTS parts (
   position TEXT,                -- front, rear, left, right, front_left, front_right, rear_left, rear_right
   quantity_per_vehicle INTEGER DEFAULT 1,
   unit TEXT DEFAULT 'pcs',      -- pcs, liters, kg, set, kit
+  unit_cost REAL,
   oem_or_aftermarket TEXT,      -- oem, aftermarket, equivalent
   compatibility_notes TEXT,
   source TEXT NOT NULL DEFAULT 'sample',
