@@ -155,6 +155,7 @@ CREATE TABLE IF NOT EXISTS part_compatibility (
   start_year INTEGER,
   end_year INTEGER,
   fitment_type TEXT NOT NULL DEFAULT 'exact', -- exact, compatible, supersedes, probable, unknown
+  fitment_notes TEXT, -- e.g., "fits only with 1.2L K12M engine", "supersedes part #12345", "may require modification"
   confidence INTEGER DEFAULT 80, -- 0-100
   notes TEXT,
   source TEXT NOT NULL DEFAULT 'sample',
