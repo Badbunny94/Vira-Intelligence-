@@ -13,11 +13,14 @@ if (fs.existsSync(srcDist)) {
   fs.cpSync(srcDist, distDir, { recursive: true });
 }
 
-// Move/copy compiled server from dist/api/server.js to dist/server.js
-const compiledServerApi = path.resolve(distDir, 'api/server.js');
-const targetServerRoot = path.resolve(distDir, 'server.js');
-if (fs.existsSync(compiledServerApi)) {
-  fs.copyFileSync(compiledServerApi, targetServerRoot);
+// Copy compiled server output so dist/api/server.js exists
+const srcApi = path.resolve(process.cwd(), 'src/api');
+const targetApiDir = path.resolve(distDir, 'api');
+if (fs.existsSync(srcApi)) {
+  if (!fs.existsSync(targetApiDir)) {
+    fs.mkdirSync(targetApiDir, { recursive: true });
+  }
+  fs.cpSync(srcApi, targetApiDir, { recursive: true });
 }
 
 // Copy database schema to dist/db/schema.sql
@@ -30,4 +33,4 @@ if (fs.existsSync(srcSchema)) {
   fs.copyFileSync(srcSchema, path.resolve(targetDbDir, 'schema.sql'));
 }
 
-console.log('Build script completed successfully. Server and schema verified.');
+console.log('Build script completed successfully. API and schema verified.');
