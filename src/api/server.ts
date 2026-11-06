@@ -41,13 +41,17 @@ initializeDatabase(schemaSql);
 // Seed Sample Data for Local Workshop Testing
 try {
   const db = getDatabase();
-  
- // Ensure column exists for existing railway database volumes
-try {
-  db.exec(`ALTER TABLE part_compatibility ADD COLUMN confidence_level INTEGER;`);
-} catch (e) {
-  // Column likely already exists, safe to ignore
-}
+
+  // Run all migrations first so columns exist before seeding/deleting
+  try { db.exec(`ALTER TABLE part_compatibility ADD COLUMN fitment_note TEXT;`); } catch (e) {}
+  try { db.exec(`ALTER TABLE part_compatibility ADD COLUMN confidence_level INTEGER;`); } catch (e) {}
+  try { db.exec(`ALTER TABLE parts ADD COLUMN unit_cost REAL;`); } catch (e) {}
+  try { db.exec(`ALTER TABLE parts ADD COLUMN retail_price REAL;`); } catch (e) {}
+  try { db.exec(`ALTER TABLE parts ADD COLUMN stock_quantity INTEGER DEFAULT 0;`); } catch (e) {}
+
+  // Disable constraint checks for local/Railway mockup data testing
+  db.exec(`PRAGMA foreign_keys = OFF;`);
+
 
 
   // Disable constraint checks for local mockup data testing
