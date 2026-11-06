@@ -42,7 +42,14 @@ initializeDatabase(schemaSql);
 try {
   const db = getDatabase();
   
- // Disable constraint checks for local mockup data testing
+ // Ensure column exists for existing railway database volumes
+try {
+  db.exec(`ALTER TABLE part_compatibility ADD COLUMN fitment_note TEXT;`);
+} catch (e) {
+  // Column likely already exists, safe to ignore
+}
+
+  // Disable constraint checks for local mockup data testing
 db.exec(`PRAGMA foreign_keys = OFF;`);
 
 db.exec(`
