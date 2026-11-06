@@ -4,11 +4,12 @@ import * as path from 'path';
 
 async function runBuild() {
   const distDir = path.resolve(process.cwd(), 'dist');
-  if (!fs.existsSync(distDir)) {
-    fs.mkdirSync(distDir, { recursive: true });
+  const apiDir = path.resolve(distDir, 'api');
+  if (!fs.existsSync(apiDir)) {
+    fs.mkdirSync(apiDir, { recursive: true });
   }
 
-  // Compile backend server directly into dist/server.js
+  // Compile backend server directly into dist/api/server.js
   console.log('Compiling backend server...');
   await esbuild.build({
     entryPoints: [path.resolve(process.cwd(), 'src/api/server.ts')],
@@ -17,7 +18,7 @@ async function runBuild() {
     target: 'node20',
     format: 'esm',
     packages: 'external',
-    outfile: path.resolve(distDir, 'server.js'),
+    outfile: path.resolve(apiDir, 'server.js'),
   });
 
   // Copy database schema to dist/db/schema.sql
@@ -30,12 +31,13 @@ async function runBuild() {
     fs.copyFileSync(srcSchema, path.resolve(targetDbDir, 'schema.sql'));
   }
 
-  console.log('Build script completed successfully. dist/server.js is ready.');
+  console.log('Build script completed successfully.');
 }
 
 runBuild().catch((err) => {
   console.error(err);
   process.exit(1);
 });
+
 
 
