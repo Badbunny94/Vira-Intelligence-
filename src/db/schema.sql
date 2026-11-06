@@ -132,6 +132,7 @@ CREATE TABLE IF NOT EXISTS parts (
   quantity_per_vehicle INTEGER DEFAULT 1,
   unit TEXT DEFAULT 'pcs',      -- pcs, liters, kg, set, kit
   unit_cost REAL,
+  retail_price REAL,
   oem_or_aftermarket TEXT,      -- oem, aftermarket, equivalent
   compatibility_notes TEXT,
   source TEXT NOT NULL DEFAULT 'sample',
