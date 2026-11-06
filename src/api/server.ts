@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const projectRoot = process.cwd();
 
-const PORT = parseInt(process.env.PORT ?? '3001', 10);
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 8080;
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
 
 const app = express();
@@ -210,29 +210,19 @@ if (NODE_ENV === 'production') {
   });
 }
 
-// Graceful shutdown
-// 1. Start the server first so Railway health checks respond immediately
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n Workshop App API running on http://localhost:${PORT}`);
-  console.log(` API docs: http://localhost:${PORT}/api`);
-  console.log(` Health: http://localhost:${PORT}/health\n`);
-});
-
-// 2. Serve static frontend in production
-if (NODE_ENV === 'production') {
-  const distPath = resolve(projectRoot, 'dist');
-  app.use(express.static(distPath, { maxAge: '1y', etag: true }));
-  app.get('*', (req, res) => {
-    res.sendFile(resolve(distPath, 'index.html'));
-  });
-}
-
-// 3. 404 handler
+// 404 handler
 app.use('*', (req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
+// Start the server last
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n Workshop App API running on port ${PORT}`);
+  console.log(` API docs: http://0.0.0.0:${PORT}/api`);
+  console.log(` Health: http://0.0.0.0:${PORT}/health\n`);
+});
 
+// Graceful shutdown handlers
 process.on('SIGINT', () => {
   console.log('\nShutting down gracefully...');
   server.close(() => {
