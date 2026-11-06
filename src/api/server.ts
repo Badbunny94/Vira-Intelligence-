@@ -211,11 +211,27 @@ if (NODE_ENV === 'production') {
 }
 
 // Graceful shutdown
+// 1. Start the server first so Railway health checks respond immediately
 const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`\n  Workshop App API running at http://localhost:${PORT}`);
-  console.log(`  API docs: http://localhost:${PORT}/api`);
-  console.log(`  Health:  http://localhost:${PORT}/health\n`);
+  console.log(`\n Workshop App API running on http://localhost:${PORT}`);
+  console.log(` API docs: http://localhost:${PORT}/api`);
+  console.log(` Health: http://localhost:${PORT}/health\n`);
 });
+
+// 2. Serve static frontend in production
+if (NODE_ENV === 'production') {
+  const distPath = resolve(projectRoot, 'dist');
+  app.use(express.static(distPath, { maxAge: '1y', etag: true }));
+  app.get('*', (req, res) => {
+    res.sendFile(resolve(distPath, 'index.html'));
+  });
+}
+
+// 3. 404 handler
+app.use('*', (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
 
 process.on('SIGINT', () => {
   console.log('\nShutting down gracefully...');
