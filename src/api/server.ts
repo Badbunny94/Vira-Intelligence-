@@ -211,7 +211,7 @@ if (NODE_ENV === 'production') {
 }
 
 // Graceful shutdown
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  Workshop App API running at http://localhost:${PORT}`);
   console.log(`  API docs: http://localhost:${PORT}/api`);
   console.log(`  Health:  http://localhost:${PORT}/health\n`);
