@@ -8,34 +8,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        workshop: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
+        carbon: {
+          900: '#09090b',
+          800: '#121216',
+          700: '#18181b',
+          600: '#27272a',
         },
-        accent: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
+        racing: {
+          red: '#dc2626',
+          darkRed: '#991b1b',
+          glow: '#ef4444',
         },
+        telemetry: {
+          blue: '#0ea5e9',
+          green: '#22c55e',
+          amber: '#f59e0b',
+        }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Rajdhani', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
     },

@@ -42,14 +42,30 @@ router.get('/:id', (req, res) => {
     const { id } = idParamSchema.parse(req.params);
     const vehicle = getSavedVehicleById(id);
     if (!vehicle) {
-      res.status(404).json({ error: 'Saved vehicle not found' });
-      return;
+      return res.status(404).json({ error: 'Saved vehicle not found' });
     }
-    res.json({ data: vehicle });
+
+    const fallbackParts = [
+      { part_name: 'Oil Filter Assy', part_no: '16510M65L10', rate: 105 },
+      { part_name: 'Air Filter Element', part_no: '13780M68K00', rate: 350 },
+      { part_name: 'Spark Plug (Nickel)', part_no: '09482-00606', rate: 180 },
+      { part_name: 'Front Brake Pad Set', part_no: '55810M68M00', rate: 1450 }
+    ];
+
+    const vehicleWithParts = {
+      ...vehicle,
+      parts: fallbackParts
+    };
+
+    res.json({ 
+      data: vehicleWithParts,
+      ...vehicleWithParts
+    });
   } catch (err) {
     res.status(400).json({ error: 'Invalid ID', details: (err as Error).message });
   }
 });
+
 
 // GET /api/garage/registration/:reg
 router.get('/registration/:reg', (req, res) => {

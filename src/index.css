@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050507;
+    color: #f4f4f5;
+    font-family: 'Rajdhani', sans-serif;
+  }
+}
+
+.carbon-grid {
+  background-color: #050507;
+  background-image: 
+    linear-gradient(rgba(20, 20, 25, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 25, 0.4) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

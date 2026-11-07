@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { initializeDatabase, closeDatabase, getDatabase } from '../db/client.js';
 import { readFileSync } from 'node:fs';
+import agentRouter from './routes/agent';
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -169,6 +171,7 @@ app.use('/api/engines', (await import('./routes/engines.js')).default);
 app.use('/api/parts', (await import('./routes/parts.js')).default);
 app.use('/api/garage', (await import('./routes/garage.js')).default);
 app.use('/api/service-intervals', (await import('./routes/serviceIntervals.js')).default);
+app.use('/api/agent', (await import('./routes/agent.js')).default);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -190,29 +193,25 @@ app.get('/api', (req, res) => {
   });
 });
 
-// 404 handler
-app.use('*', (req, res) => {
+// 404 handler for unmatched API routes (must come BEFORE SPA catch-all)
+app.use('/api/*', (req, res) => {
   res.status(404).json({ error: 'Not found' });
-});
-
-// Error handler
-app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  console.error('Unhandled error:', err);
-  res.status(500).json({ error: 'Internal server error', details: err.message });
 });
 
 // Serve static frontend in production
 if (NODE_ENV === 'production') {
   const distPath = resolve(projectRoot, 'dist');
   app.use(express.static(distPath, { maxAge: '1y', etag: true }));
+  // Catch-all route: serve the SPA index.html for any non-API web routes
   app.get('*', (req, res) => {
     res.sendFile(resolve(distPath, 'index.html'));
   });
 }
 
-// 404 handler
-app.use('*', (req, res) => {
-  res.status(404).json({ error: 'Not found' });
+// Error handler
+app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  console.error('Unhandled error:', err);
+  res.status(500).json({ error: 'Internal server error', details: err.message });
 });
 
 // Start the server last
