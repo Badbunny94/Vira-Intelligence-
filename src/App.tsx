@@ -176,16 +176,16 @@ export default function App() {
         </div>
 
         {/* HUD Metrics & Disconnect */}
-        <div className="flex items-center gap-2 sm:gap-4 flex-wrap justify-center sm:justify-end w-full sm:w-auto">
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[90px]">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-end w-full">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">RPM</div>
             <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{rpm}</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[90px]">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">OIL TEMP</div>
             <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{temp}°C</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[90px]">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">PRESS</div>
             <div className="text-sm sm:text-base font-mono font-bold text-emerald-400">{pressure} BAR</div>
           </div>
@@ -268,8 +268,8 @@ export default function App() {
                         <span>FUEL/TRANS: <strong className="text-white">{item.fuel_type} / {item.transmission_type}</strong></span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
-                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all ${isExpanded ? 'bg-[#C5F432] text-[#08080C]' : 'bg-[#C5F432]/10 text-[#C5F432] border border-[#C5F432]/30'}`}>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end mt-3 sm:mt-0">
+                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center ${isExpanded ? 'bg-[#C5F432] text-[#08080C]' : 'bg-[#C5F432]/10 text-[#C5F432] border border-[#C5F432]/30'}`}>
                         {isExpanded ? 'CLOSE TELEMETRY ▲' : 'INSPECT TELEMETRY ▼'}
                       </span>
                     </div>
