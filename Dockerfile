@@ -27,12 +27,10 @@ ENV NODE_ENV=production
 
 # Copy package files and install production deps
 COPY package*.json ./
-# Install production deps (use npm install if ci fails due to lockfile drift)
 RUN npm install --omit=dev
 
-# Copy built artifacts from builder
+# Copy entire built dist directory (frontend + api/server.js + db/schema.sql)
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/src/db/schema.sql ./src/db/schema.sql
 
 # Ensure data directory exists for SQLite
 RUN mkdir -p /app/data
