@@ -152,12 +152,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08080C] text-zinc-100 font-sans px-4 sm:px-6 lg:px-8 py-6 flex flex-col box-border relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#08080C] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
       {/* Ambient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#C5F432]/5 rounded-full blur-[140px] pointer-events-none hidden lg:block"></div>
 
       {/* Header */}
-      <header className="relative z-10 bg-zinc-950/80 backdrop-blur-md border border-zinc-800/80 border-l-4 border-l-[#C5F432] rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl max-w-5xl mx-auto w-full">
+      <header className="relative z-10 bg-zinc-950/80 backdrop-blur-md border border-zinc-800/80 border-l-4 border-l-[#C5F432] rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
         <div className="flex items-center gap-3 sm:gap-5">
           <div className="w-3 h-3 rounded-full bg-[#C5F432] shadow-[0_0_15px_#C5F432] animate-pulse"></div>
           <div>
@@ -177,15 +177,15 @@ export default function App() {
 
         {/* HUD Metrics & Disconnect */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-end w-full">
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">RPM</div>
             <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{rpm}</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">OIL TEMP</div>
             <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{temp}°C</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center min-w-[70px] sm:min-w-[80px] flex-1 sm:flex-initial">
+          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">PRESS</div>
             <div className="text-sm sm:text-base font-mono font-bold text-emerald-400">{pressure} BAR</div>
           </div>
@@ -199,7 +199,7 @@ export default function App() {
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 flex-1 bg-zinc-950/70 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl max-w-5xl mx-auto w-full">
+      <main className="relative z-10 flex-1 bg-zinc-950/70 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
         {/* Search Query Console */}
         <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4 sm:p-6">
           <label className="block text-xs font-mono text-zinc-400 tracking-widest mb-3 uppercase">
@@ -246,7 +246,7 @@ export default function App() {
                   {/* Vehicle Card Header */}
                   <div
                     onClick={() => toggleAccordion(item.id)}
-                    className={`bg-zinc-900/70 p-4 sm:p-5 cursor-pointer flex flex-col sm:flex-row sm:justify-between sm:items-center transition-all hover:bg-zinc-900/90 rounded-xl border border-zinc-800/80 ${isExpanded ? 'border-b-[#C5F432]/50 bg-zinc-900/90' : ''}`}
+                    className={`bg-zinc-900/70 p-4 sm:p-5 cursor-pointer flex flex-col items-stretch box-border transition-all hover:bg-zinc-900/90 rounded-xl border border-zinc-800/80 ${isExpanded ? 'border-b-[#C5F432]/50 bg-zinc-900/90' : ''}`}
                   >
                     <div className="w-full mb-3 sm:mb-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -268,8 +268,8 @@ export default function App() {
                         <span>FUEL/TRANS: <strong className="text-white">{item.fuel_type} / {item.transmission_type}</strong></span>
                       </div>
                     </div>
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end mt-3 sm:mt-0">
-                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center ${isExpanded ? 'bg-[#C5F432] text-[#08080C]' : 'bg-[#C5F432]/10 text-[#C5F432] border border-[#C5F432]/30'}`}>
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end mt-3 sm:mt-0 box-border">
+                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center box-border ${isExpanded ? 'bg-[#C5F432] text-[#08080C]' : 'bg-[#C5F432]/10 text-[#C5F432] border border-[#C5F432]/30'}`}>
                         {isExpanded ? 'CLOSE TELEMETRY ▲' : 'INSPECT TELEMETRY ▼'}
                       </span>
                     </div>
@@ -277,7 +277,7 @@ export default function App() {
 
                   {/* Inline Expanded Sub-Panel — rendered directly underneath the clicked vehicle card */}
                   {isExpanded && (
-                    <div className="bg-zinc-950/90 p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 animate-fadeIn rounded-xl border border-zinc-800/80">
+                    <div className="bg-zinc-950/90 p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 animate-fadeIn rounded-xl border border-zinc-800/80 w-full box-border">
                       {isLoadingDetail ? (
                         <div className="text-[#C5F432] font-mono text-xs animate-pulse py-8 text-center">
                           LOADING TELEMETRY DATA & PARTS CATALOG...
