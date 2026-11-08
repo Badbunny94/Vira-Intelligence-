@@ -1,12 +1,18 @@
 // src/components/AiAgentWidget.tsx
 import React, { useState, useRef, useEffect } from 'react';
 
-export default function AiAgentWidget() {
+interface AiAgentWidgetProps {
+  vehicleId?: number;
+}
+
+export default function AiAgentWidget({ vehicleId }: AiAgentWidgetProps) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<any[]>([
     {
       sender: 'agent',
-      text: 'VIRA AI // Workshop Diagnostic & Parts Agent online. Ask me for part numbers, rates, symptoms, or vehicle compatibility.',
+      text: vehicleId
+        ? `VIRA AI // Workshop Diagnostic & Parts Agent online. Vehicle context loaded (ID: ${vehicleId}). Ask me for part numbers, rates, symptoms, or compatibility.`
+        : 'VIRA AI // Workshop Diagnostic & Parts Agent online. Ask me for part numbers, rates, symptoms, or vehicle compatibility.',
       ts: 'INIT'
     }
   ]);
@@ -39,7 +45,7 @@ export default function AiAgentWidget() {
       const res = await fetch('/api/agent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: userQuery })
+        body: JSON.stringify({ prompt: userQuery, vehicleId })
       });
       const data = await res.json();
 

@@ -81,7 +81,7 @@ export default function VehicleDetailModal({ variantId, onClose }: VehicleDetail
 
           {/* Right Column: AI Assistant Terminal */}
           <div style={{ display: 'flex', flexDirection: 'column', minHeight: '18rem' }}>
-            <AiAgentWidget />
+            <AiAgentWidget vehicleId={variantId} />
           </div>
         </div>
       </div>
