@@ -7,7 +7,7 @@
     "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
     "dev:client": "vite",
     "dev:server": "tsx watch src/api/server.ts",
-    "build": "tsc && vite build && tsx scripts/build.ts",
+    "build": "tsc --noEmit && vite build && tsx scripts/build.ts",
     "start": "node dist/api/server.js",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "rm -f data/workshop.db && npm run db:seed",

@@ -5,9 +5,14 @@ import * as path from 'path';
 async function runBuild() {
   const distDir = path.resolve(process.cwd(), 'dist');
   const apiDir = path.resolve(distDir, 'api');
-  if (!fs.existsSync(apiDir)) {
-    fs.mkdirSync(apiDir, { recursive: true });
+
+  // Ensure a clean dist/ output. The Vite build empties dist/ via emptyOutDir,
+  // but the esbuild server bundle is written afterwards — a stale src/dist/
+  // (tsc emit) must not be mistaken for the production server entry point.
+  if (fs.existsSync(distDir)) {
+    fs.rmSync(distDir, { recursive: true, force: true });
   }
+  fs.mkdirSync(apiDir, { recursive: true });
 
   // Compile backend server directly into dist/api/server.js
   console.log('Compiling backend server...');
