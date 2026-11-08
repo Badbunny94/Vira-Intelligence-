@@ -38,7 +38,9 @@ app.use((req, res, next) => {
 });
 
 // Initialize database
-const schemaSql = readFileSync(resolve(projectRoot, 'src/db/schema.sql'), 'utf-8');
+// Resolve schema relative to the bundled server location so it works
+// regardless of process.cwd() (e.g. when run from Docker as dist/api/server.js)
+const schemaSql = readFileSync(resolve(__dirname, '../db/schema.sql'), 'utf-8');
 initializeDatabase(schemaSql);
 // Seed Sample Data for Local Workshop Testing
 try {
@@ -193,20 +195,23 @@ app.get('/api', (req, res) => {
   });
 });
 
-// 404 handler for unmatched API routes (must come BEFORE SPA catch-all)
-app.use('/api/*', (req, res) => {
-  res.status(404).json({ error: 'Not found' });
-});
-
 // Serve static frontend in production
 if (NODE_ENV === 'production') {
   const distPath = resolve(projectRoot, 'dist');
   app.use(express.static(distPath, { maxAge: '1y', etag: true }));
   // Catch-all route: serve the SPA index.html for any non-API web routes
-  app.get('*', (req, res) => {
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
     res.sendFile(resolve(distPath, 'index.html'));
   });
 }
+
+// 404 handler for unmatched API routes (must come AFTER SPA catch-all)
+app.use('/api/*', (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
 
 // Error handler
 app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
