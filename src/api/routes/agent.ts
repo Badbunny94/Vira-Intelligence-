@@ -18,27 +18,60 @@ function buildSearchTerms(prompt: string): string[] {
   return terms;
 }
 
-function extractPartCategory(prompt: string): string | null {
+function extractPartCategoryTerms(prompt: string): string[] {
   const lower = prompt.toLowerCase();
-  const categories = [
-    'oil filter', 'air filter', 'fuel filter', 'cabin filter',
-    'brake pad', 'brake disc', 'brake rotor', 'brake caliper',
-    'spark plug', 'ignition coil', 'glow plug',
-    'shock absorber', 'strut', 'spring', 'control arm',
-    'battery', 'alternator', 'starter motor',
-    'timing belt', 'timing chain', 'water pump',
-    'radiator', 'thermostat', 'coolant hose',
-    'clutch', 'flywheel', 'release bearing',
-    'transmission', 'gearbox', 'cv joint', 'drive shaft',
-    'exhaust', 'muffler', 'catalytic converter',
-    'ac compressor', 'condenser', 'evaporator',
-    'wiper blade', 'headlight', 'taillight', 'bulb',
-    'sensor', 'ecu', 'module', 'relay', 'fuse'
+  const categoryMap: [string, string[]][] = [
+    ['oil filter', ['oil', 'filter']],
+    ['air filter', ['air', 'filter']],
+    ['fuel filter', ['fuel', 'filter']],
+    ['cabin filter', ['cabin', 'filter']],
+    ['brake pad', ['brake', 'pad']],
+    ['brake disc', ['brake', 'disc']],
+    ['brake rotor', ['brake', 'rotor']],
+    ['brake caliper', ['brake', 'caliper']],
+    ['spark plug', ['spark', 'plug']],
+    ['ignition coil', ['ignition', 'coil']],
+    ['glow plug', ['glow', 'plug']],
+    ['shock absorber', ['shock', 'absorber']],
+    ['strut', ['strut']],
+    ['spring', ['spring']],
+    ['control arm', ['control', 'arm']],
+    ['battery', ['battery']],
+    ['alternator', ['alternator']],
+    ['starter motor', ['starter', 'motor']],
+    ['timing belt', ['timing', 'belt']],
+    ['timing chain', ['timing', 'chain']],
+    ['water pump', ['water', 'pump']],
+    ['radiator', ['radiator']],
+    ['thermostat', ['thermostat']],
+    ['coolant hose', ['coolant', 'hose']],
+    ['clutch', ['clutch']],
+    ['flywheel', ['flywheel']],
+    ['release bearing', ['release', 'bearing']],
+    ['transmission', ['transmission']],
+    ['gearbox', ['gearbox']],
+    ['cv joint', ['cv', 'joint']],
+    ['drive shaft', ['drive', 'shaft']],
+    ['exhaust', ['exhaust']],
+    ['muffler', ['muffler']],
+    ['catalytic converter', ['catalytic', 'converter']],
+    ['ac compressor', ['ac', 'compressor']],
+    ['condenser', ['condenser']],
+    ['evaporator', ['evaporator']],
+    ['wiper blade', ['wiper', 'blade']],
+    ['headlight', ['headlight']],
+    ['taillight', ['taillight']],
+    ['bulb', ['bulb']],
+    ['sensor', ['sensor']],
+    ['ecu', ['ecu']],
+    ['module', ['module']],
+    ['relay', ['relay']],
+    ['fuse', ['fuse']],
   ];
-  for (const cat of categories) {
-    if (lower.includes(cat)) return cat;
+  for (const [phrase, terms] of categoryMap) {
+    if (lower.includes(phrase)) return terms;
   }
-  return null;
+  return [];
 }
 
 router.post('/', async (req, res) => {
@@ -49,7 +82,7 @@ router.post('/', async (req, res) => {
 
   const { prompt, vehicleId } = parse.data;
   const terms = buildSearchTerms(prompt);
-  const category = extractPartCategory(prompt);
+  const categoryTerms = extractPartCategoryTerms(prompt);
 
   const db = getDatabase();
 
@@ -67,15 +100,15 @@ router.post('/', async (req, res) => {
         p.unit,
         p.stock_quantity,
         pc.fitment_note,
-        pc.confidence as fitment_confidence,
+        pc.confidence_level as fitment_confidence,
         v.name as variant_name,
         m.name as manufacturer_name,
         g.name as generation_name
       FROM parts p
       LEFT JOIN part_compatibility pc ON p.id = pc.part_id
       LEFT JOIN variants v ON pc.variant_id = v.id
-      LEFT JOIN models m ON v.generation_id = g.id AND g.model_id = m.id
       LEFT JOIN generations g ON v.generation_id = g.id
+      LEFT JOIN models m ON g.model_id = m.id
       WHERE 1=1
     `;
 
@@ -95,12 +128,16 @@ router.post('/', async (req, res) => {
       }
     }
 
-    if (category) {
-      query += ` AND (p.category LIKE ? OR p.subcategory LIKE ?)`;
-      params.push(`%${category}%`, `%${category}%`);
+    if (categoryTerms.length > 0) {
+      const catConditions = categoryTerms.map(() => `(p.category LIKE ? OR p.subcategory LIKE ? OR p.name LIKE ? OR p.brand LIKE ?)`).join(' OR ');
+      query += ` AND (${catConditions})`;
+      for (const term of categoryTerms) {
+        const likeTerm = `%${term}%`;
+        params.push(likeTerm, likeTerm, likeTerm, likeTerm);
+      }
     }
 
-    query += ` ORDER BY pc.confidence DESC, p.name ASC LIMIT 20`;
+    query += ` ORDER BY pc.confidence_level DESC, p.name ASC LIMIT 20`;
 
     const rows = db.prepare(query).all(...params) as any[];
 
