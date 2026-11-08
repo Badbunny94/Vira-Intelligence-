@@ -134,25 +134,29 @@ function App() {
   }
 
   return (
-    <div className="vira-root" style={{ minHeight: '100vh', background: '#08080c', color: '#f8fafc', fontFamily: 'sans-serif', padding: '1rem 0.75rem', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', overflowX: 'hidden' }}>
+    <div className="vira-root" style={{ minHeight: '100vh', background: '#08080c', color: '#f8fafc', fontFamily: 'sans-serif', padding: '1rem 0.75rem', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', overflowX: 'hidden', width: '100%' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .vira-root { padding: 1rem 0.75rem; }
         @media (min-width: 640px) { .vira-root { padding: 1.5rem; } }
         @media (min-width: 1024px) { .vira-root { padding: 2rem 2.5rem; } }
         @media (max-width: 639px) {
-          .vira-hud { flex-wrap: wrap !important; gap: 0.5rem !important; justify-content: flex-end !important; }
-          .vira-hud .vira-badge { flex: 1 1 calc(50% - 0.5rem) !important; min-width: 0 !important; }
-          .vira-card { flex-direction: column !important; align-items: stretch !important; gap: 0.75rem !important; }
-          .vira-card .vira-inspect { width: 100% !important; }
+          .vira-hud { flex-wrap: wrap !important; gap: 0.5rem !important; justify-content: flex-end !important; min-width: 0 !important; }
+          .vira-hud .vira-badge { flex: 1 1 100% !important; min-width: 0 !important; }
+          .vira-card { flex-direction: column !important; align-items: stretch !important; gap: 0.75rem !important; width: 100% !important; box-sizing: border-box !important; }
+          .vira-card .vira-inspect { width: 100% !important; min-width: 0 !important; }
           .vira-search-form { flex-direction: column !important; align-items: stretch !important; gap: 0.75rem !important; }
-          .vira-search-input { width: 100% !important; }
+          .vira-search-input { width: 100% !important; min-width: 0 !important; }
           .vira-search-btn { width: 100% !important; min-width: 0 !important; }
           .vira-modal { margin: 1rem !important; max-width: calc(100% - 2rem) !important; }
+          [data-vira-modal-grid="1"] { grid-template-columns: 1fr !important; }
+        }
+        @media (min-width: 1024px) {
+          [data-vira-modal-grid="1"] { grid-template-columns: 1fr 1fr !important; }
         }
       ` }} />
 
       {/* Matte Black & Lime Header */}
-      <header className="vira-header" style={{ background: '#0d0d14', border: '1px solid #1e293b', borderLeft: '6px solid #C5F432', borderRadius: '1rem', padding: '1rem 1.25rem', marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', boxShadow: '0 20px 40px rgba(0,0,0,0.6)' }}>
+      <header className="vira-header" style={{ background: '#0d0d14', border: '1px solid #1e293b', borderLeft: '6px solid #C5F432', borderRadius: '1rem', padding: '1rem 1.25rem', marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', boxShadow: '0 20px 40px rgba(0,0,0,0.6)', width: '100%', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
           <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#C5F432', boxShadow: '0 0 15px #C5F432' }}></div>
           <div>
@@ -197,7 +201,7 @@ function App() {
       </header>
 
       {/* Main Pit-Wall Deck */}
-      <main style={{ flex: 1, background: '#0d0d14', border: '1px solid #1e293b', borderRadius: '1rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', boxShadow: '0 20px 40px rgba(0,0,0,0.6)', overflowX: 'hidden' }}>
+      <main style={{ flex: 1, background: '#0d0d14', border: '1px solid #1e293b', borderRadius: '1rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', boxShadow: '0 20px 40px rgba(0,0,0,0.6)', overflowX: 'hidden', width: '100%', boxSizing: 'border-box' }}>
 
         {/* Search Query Console with Fully Visible Button */}
         <div style={{ background: '#08080c', border: '1px solid #1e293b', borderRadius: '0.75rem', padding: '1rem' }}>
@@ -269,7 +273,7 @@ function App() {
                     <span>FUEL/TRANS: <strong style={{ color: '#f8fafc' }}>{item.fuel_type} / {item.transmission_type}</strong></span>
                   </div>
                 </div>
-                <span className="vira-inspect" style={{ fontSize: '0.7rem', fontFamily: 'monospace', color: '#C5F432', background: 'rgba(197, 244, 50, 0.15)', border: '1px solid rgba(197, 244, 50, 0.3)', padding: '0.6rem 1.25rem', borderRadius: '6px', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                <span className="vira-inspect" style={{ fontSize: '0.7rem', fontFamily: 'monospace', color: '#C5F432', background: 'rgba(197, 244, 50, 0.15)', border: '1px solid rgba(197, 244, 50, 0.3)', padding: '0.6rem 1.25rem', borderRadius: '6px', letterSpacing: '0.1em', fontWeight: 700, whiteSpace: 'nowrap', boxSizing: 'border-box' }}>
                   INSPECT TELEMETRY →
                 </span>
               </div>

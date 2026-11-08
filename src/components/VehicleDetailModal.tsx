@@ -35,50 +35,52 @@ export default function VehicleDetailModal({ variantId, onClose }: VehicleDetail
   const partsToDisplay = (details?.parts && details.parts.length > 0) ? details.parts : fallbackParts;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm font-mono text-xs p-4">
-      <div className="bg-zinc-950 border border-cyan-500/50 rounded-xl w-full sm:max-w-4xl p-5 sm:p-6 shadow-2xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center border-b border-cyan-500/30 pb-3 mb-4">
-          <span className="text-cyan-400 font-bold tracking-wider">// TELEMETRY INSPECT // ID: {variantId}</span>
-          <button onClick={onClose} className="bg-zinc-900 hover:bg-zinc-800 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded">
+    <div style={{ position: 'fixed', inset: 0, zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)', fontFamily: 'monospace', fontSize: '0.75rem', padding: '1rem', overflowX: 'hidden' }}>
+      <div style={{ background: '#09090b', border: '1px solid rgba(34,211,238,0.5)', borderRadius: '0.75rem', width: '100%', maxWidth: '56rem', padding: '1.25rem', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8)', maxHeight: '92vh', overflowY: 'auto', boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(34,211,238,0.3)', paddingBottom: '0.75rem', marginBottom: '1rem' }}>
+          <span style={{ color: '#22d3ee', fontWeight: 700, letterSpacing: '0.05em' }}>// TELEMETRY INSPECT // ID: {variantId}</span>
+          <button onClick={onClose} style={{ background: '#18181b', border: '1px solid rgba(34,211,238,0.3)', color: '#22d3ee', padding: '0.25rem 0.75rem', borderRadius: '0.25rem', cursor: 'pointer' }}>
             X CLOSE
           </button>
         </div>
 
         {loading ? (
-          <div className="text-cyan-500 animate-pulse py-8 text-center">LOADING TELEMETRY DATA...</div>
+          <div style={{ color: '#06b6d4', animation: 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite', padding: '2rem', textAlign: 'center' }}>LOADING TELEMETRY DATA...</div>
         ) : (
-          <div className="space-y-4">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {/* Vehicle Specification */}
-            <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-4">
-              <h3 className="text-cyan-400 font-bold mb-2">// VEHICLE SPECIFICATION</h3>
-              <div className="grid grid-cols-2 gap-2 text-zinc-300">
-                <div>Model Years: <span className="text-white">{details?.model_years || 'Present'}</span></div>
-                <div>Trim Level: <span className="text-white">{details?.trim_level || 'Standard'}</span></div>
-                <div>Fuel / Trans: <span className="text-white">{details?.fuel_type || '-'} / {details?.transmission || '-'}</span></div>
-                <div>Engine Specs: <span className="text-white">{details?.engine_cc || '1197'} cc / {details?.power || '88'} PS</span></div>
+            <div style={{ background: '#18181b', border: '1px solid #27272a', borderRadius: '0.5rem', padding: '1rem' }}>
+              <h3 style={{ color: '#22d3ee', fontWeight: 700, marginBottom: '0.5rem' }}>// VEHICLE SPECIFICATION</h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.5rem', color: '#d4d4d8' }}>
+                <div>Model Years: <span style={{ color: '#fff', fontWeight: 700 }}>{details?.model_years || 'Present'}</span></div>
+                <div>Trim Level: <span style={{ color: '#fff', fontWeight: 700 }}>{details?.trim_level || 'Standard'}</span></div>
+                <div>Fuel / Trans: <span style={{ color: '#fff', fontWeight: 700 }}>{details?.fuel_type || '-'} / {details?.transmission || '-'}</span></div>
+                <div>Engine Specs: <span style={{ color: '#fff', fontWeight: 700 }}>{details?.engine_cc || '1197'} cc / {details?.power || '88'} PS</span></div>
               </div>
             </div>
 
                 {/* Compatible Part Numbers & Pricing and AI Agent Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem' }} data-vira-modal-grid="1">
           {/* Left Column: Parts List */}
-          <div className="bg-zinc-900 border border-cyan-500/30 rounded-lg p-4 flex flex-col">
-            <h3 className="text-cyan-400 font-bold mb-3">// COMPATIBLE PART NUMBERS & PRICING</h3>
-            <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+          <div style={{ background: '#18181b', border: '1px solid rgba(34,211,238,0.3)', borderRadius: '0.5rem', padding: '1rem', display: 'flex', flexDirection: 'column' }}>
+            <h3 style={{ color: '#22d3ee', fontWeight: 700, marginBottom: '0.75rem' }}>// COMPATIBLE PART NUMBERS & PRICING</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '25rem', overflowY: 'auto', paddingRight: '0.5rem' }}>
               {partsToDisplay.map((part: any, idx: number) => (
-                <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-black/60 p-2.5 rounded border border-zinc-800 text-xs">
-                  <div className="min-w-0">
-                    <span className="text-cyan-200 font-semibold truncate block">{part.part_name}</span>
-                    <span className="text-zinc-500 ml-2">[{part.part_no}]</span>
+                <div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(0,0,0,0.6)', padding: '0.625rem', borderRadius: '0.5rem', border: '1px solid #27272a', fontSize: '0.75rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', width: '100%' }}>
+                    <div style={{ minWidth: '0' }}>
+                      <span style={{ color: '#a5f3fc', fontWeight: 700, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{part.part_name}</span>
+                      <span style={{ color: '#71717a', marginLeft: '0.5rem' }}>[{part.part_no}]</span>
+                    </div>
+                    <span style={{ color: '#22d3ee', fontWeight: 700, fontSize: '1rem', flexShrink: 0, marginLeft: '1rem' }}>₹{part.rate}</span>
                   </div>
-                  <span className="text-cyan-400 font-bold text-sm shrink-0 ml-4">₹{part.rate}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right Column: AI Assistant Terminal */}
-          <div className="flex flex-col min-h-[300px]">
+          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '18rem' }}>
             <AiAgentWidget />
           </div>
         </div>
