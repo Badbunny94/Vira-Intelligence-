@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+*.log
+.git
+.vscode
+.idea
+.env
+.env.local
+src/dist
+scripts/build.js
+README.md
+DOCKER.md
+Dockerfile
