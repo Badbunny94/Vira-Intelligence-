@@ -100,15 +100,32 @@ export default function AiAgentWidget({ vehicleId }: AiAgentWidgetProps) {
             </div>
             <p className="break-words text-[12px] leading-relaxed">{m.text}</p>
             {m.parts && m.parts.length > 0 && (
-              <div className="mt-2 space-y-1 pt-2 border-t border-zinc-800">
+              <div className="mt-2 space-y-1.5 pt-2 border-t border-zinc-800">
                 {m.parts.map((p: any, idx: number) => (
-                  <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 text-[11px] text-zinc-300 bg-zinc-900/80 p-1.5 rounded border border-zinc-800/80">
-                    <span className="min-w-0 break-words">
-                      {p.part_name} <span className="text-zinc-500">[{p.part_no}]</span>
-                      {p.vehicle && <span className="text-zinc-500 ml-1">({p.vehicle})</span>}
-                    </span>
-                    <span className="text-[#C5F432] font-bold shrink-0">₹{p.rate}</span>
+                  <div key={idx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 text-[11px] bg-zinc-900/80 p-2 rounded border border-[#C5F432]/30 hover:border-[#C5F432]/60 transition-colors">
+                    <div className="min-w-0">
+                      <div className="text-zinc-200 font-semibold break-words">{p.part_name}</div>
+                      <div className="text-zinc-500 font-mono text-[10px] break-words">
+                        OEM: {p.oem_part_number}
+                        {p.brand && <span className="ml-2 text-zinc-600">{p.brand}</span>}
+                        {p.vehicle && <span className="ml-2 text-zinc-600">({p.vehicle})</span>}
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-end shrink-0">
+                      <span className="text-[#C5F432] font-black text-sm">₹{p.retail_price}</span>
+                      {p.stock_quantity > 0 && (
+                        <span className="text-[9px] text-zinc-500">Stock: {p.stock_quantity}</span>
+                      )}
+                    </div>
                   </div>
+                ))}
+              </div>
+            )}
+            {m.suggestions && m.suggestions.length > 0 && (
+              <div className="mt-2 pt-2 border-t border-zinc-800">
+                <div className="text-[9px] text-zinc-500 font-mono tracking-wider mb-1">SUGGESTIONS</div>
+                {m.suggestions.map((s: string, idx: number) => (
+                  <div key={idx} className="text-[11px] text-zinc-400">» {s}</div>
                 ))}
               </div>
             )}

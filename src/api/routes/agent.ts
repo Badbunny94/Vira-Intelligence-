@@ -74,10 +74,50 @@ function extractPartCategoryTerms(prompt: string): string[] {
   return [];
 }
 
+function buildSuggestions(prompt: string, vehicleId?: number): string[] {
+  const suggestions: string[] = [];
+  const lower = prompt.toLowerCase();
+
+  if (lower.includes('oil')) {
+    suggestions.push('Try "oil filter" or "engine oil"');
+    if (vehicleId) {
+      suggestions.push('Check if the vehicle has a compatible oil filter in the parts catalogue');
+    }
+  }
+  if (lower.includes('filter')) {
+    suggestions.push('Try "air filter", "oil filter", or "cabin filter"');
+  }
+  if (lower.includes('brake')) {
+    suggestions.push('Try "brake pads", "brake discs", or "brake caliper"');
+  }
+  if (lower.includes('spark')) {
+    suggestions.push('Try "spark plug" with the engine code');
+  }
+  if (lower.includes('battery')) {
+    suggestions.push('Try "battery" or "battery charger"');
+  }
+
+  if (vehicleId && suggestions.length === 0) {
+    suggestions.push(`No parts found for vehicle ID ${vehicleId}`);
+    suggestions.push('Try a broader search or check part compatibility');
+  }
+  if (!vehicleId && suggestions.length === 0) {
+    suggestions.push('Specify a vehicle ID for precise fitment');
+    suggestions.push('Try different keywords');
+  }
+
+  return suggestions.slice(0, 3);
+}
+
 router.post('/', async (req, res) => {
   const parse = agentRequestSchema.safeParse(req.body);
   if (!parse.success) {
-    return res.status(400).json({ error: 'Invalid request', details: parse.error.flatten() });
+    return res.status(400).json({
+      reply: '// DIAGNOSTIC REPORT: INVALID REQUEST',
+      parts: [],
+      suggestions: ['Provide a non-empty prompt (max 500 chars).'],
+      error: parse.error.flatten(),
+    });
   }
 
   const { prompt, vehicleId } = parse.data;
@@ -143,10 +183,9 @@ router.post('/', async (req, res) => {
 
     if (rows.length === 0) {
       return res.json({
-        reply: vehicleId
-          ? `No compatible parts found for this vehicle matching "${prompt}". Try a broader search or check part compatibility.`
-          : `No parts found matching "${prompt}". Try different keywords or specify a vehicle for precise fitment.`,
+        reply: `// DIAGNOSTIC REPORT: NO MATCH FOUND`,
         parts: [],
+        suggestions: buildSuggestions(prompt, vehicleId),
       });
     }
 
@@ -170,14 +209,16 @@ router.post('/', async (req, res) => {
       ? ` for vehicle ID ${vehicleId}`
       : '';
 
-    const reply = `Found ${parts.length} compatible part${parts.length !== 1 ? 's' : ''}${vehicleContext} matching "${prompt}":`;
+    const reply = `// DIAGNOSTIC REPORT: ${parts.length} match${parts.length !== 1 ? 'es' : ''} found${vehicleContext} for "${prompt}"`;
 
     return res.json({ reply, parts });
   } catch (err) {
     console.error('Agent query error:', err);
     return res.status(500).json({
-      reply: 'Database query failed. Please try again.',
+      reply: '// DIAGNOSTIC REPORT: QUERY FAILURE',
       parts: [],
+      suggestions: ['Database query failed. Please try again.'],
+      error: (err as Error).message,
     });
   }
 });
