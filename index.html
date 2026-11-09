@@ -1,17 +1,229 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal Vehicle Intelligence & Parts Catalogue System" />
-    <title>Vira Intelligence | Motorsport Telemetry Core</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-red-600 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vira Intelligence // Automotive Workshop & Telemetry Deck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkCanvas: '#09090b',
+                        sunsetCoral: '#f43f5e',
+                        sunsetOrange: '#fb923c',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        /* Ambient Sunset Background Glows */
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(251, 146, 60, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(244, 63, 94, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, #09090b 100%);
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .glass-pill {
+            background: rgba(39, 39, 42, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-p-0 m-0 relative selection:bg-sunsetCoral selection:text-white">
+
+    <!-- Ambient Glow Background Layer -->
+    <div class="ambient-glow"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full px-6 py-5 flex items-center justify-between border-b border-white/5 backdrop-blur-xl sticky top-0 z-50 bg-darkCanvas/40">
+        <div class="flex items-center gap-3">
+            <span class="text-xs tracking-widest mono text-sunsetOrange font-bold uppercase">// Vira.Intel</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-1 glass-pill px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300">
+            <a href="#" class="px-3 py-1 rounded-full bg-white/10 text-white transition">Fleet</a>
+            <a href="#" class="px-3 py-1 rounded-full hover:text-white transition">Diagnostics</a>
+            <a href="#" class="px-3 py-1 rounded-full hover:text-white transition">Parts Database</a>
+            <a href="#" class="px-3 py-1 rounded-full hover:text-white transition">System Logs</a>
+        </nav>
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-sunsetOrange to-sunsetCoral flex items-center justify-center text-xs font-bold text-white shadow-lg">AS</div>
+        </div>
+    </header>
+
+    <!-- Hero / Header Section -->
+    <main class="max-w-6xl mx-auto px-6 pt-16 pb-24">
+        <div class="max-w-3xl mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-xs text-sunsetOrange mb-6">
+                <span class="w-2 h-2 rounded-full bg-sunsetOrange animate-pulse"></span>
+                <span>Active Workshop Node // Railway Deployed</span>
+            </div>
+            <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+                Workshops that feel like an ecosystem.
+            </h1>
+            <p class="text-lg text-zinc-400 font-light leading-relaxed mb-8">
+                Precision telemetry inspection, AI diagnostic agents, and real-time OEM part mapping—housed inside an elite cinematic interface.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <button onclick="document.getElementById('fleet-grid').scrollIntoView({behavior: 'smooth'})" class="px-6 py-3 rounded-full bg-gradient-to-r from-sunsetOrange to-sunsetCoral text-white font-semibold text-sm shadow-lg shadow-sunsetOrange/20 hover:opacity-95 transition flex items-center gap-2">
+                    <span>Inspect Fleet</span>
+                    <span class="mono">→</span>
+                </button>
+                <button class="px-6 py-3 rounded-full glass-pill text-zinc-300 hover:text-white text-sm font-semibold transition">
+                    View System Docs →
+                </button>
+            </div>
+        </div>
+
+        <!-- Fleet Grid Section -->
+        <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Vehicle Card 1 -->
+            <div class="glass-card rounded-2xl p-6 transition hover:border-white/20 group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-zinc-400 border border-white/5">ID: 3</span>
+                    <span class="text-xs text-sunsetOrange font-mono font-medium">Diesel / Manual</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sunsetOrange transition">Hyundai Creta SX</h3>
+                <p class="text-xs text-zinc-400 mb-6">Trim: Top • Years: 2020–2026</p>
+                <button onclick="openTelemetry(3, 'Hyundai Creta SX')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition flex items-center justify-center gap-2">
+                    <span>Inspect Telemetry</span>
+                    <span class="mono text-sunsetOrange">→</span>
+                </button>
+            </div>
+
+            <!-- Vehicle Card 2 -->
+            <div class="glass-card rounded-2xl p-6 transition hover:border-white/20 group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-zinc-400 border border-white/5">ID: 5</span>
+                    <span class="text-xs text-sunsetOrange font-mono font-medium">Diesel / Manual</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sunsetOrange transition">Mahindra Thar 4x4</h3>
+                <p class="text-xs text-zinc-400 mb-6">Trim: Hard Top • Years: 2020–2026</p>
+                <button onclick="openTelemetry(5, 'Mahindra Thar 4x4')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition flex items-center justify-center gap-2">
+                    <span>Inspect Telemetry</span>
+                    <span class="mono text-sunsetOrange">→</span>
+                </button>
+            </div>
+
+            <!-- Vehicle Card 3 -->
+            <div class="glass-card rounded-2xl p-6 transition hover:border-white/20 group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-[10px] mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 text-zinc-400 border border-white/5">ID: 2</span>
+                    <span class="text-xs text-sunsetOrange font-mono font-medium">Petrol / Auto</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sunsetOrange transition">Maruti Brezza VXi</h3>
+                <p class="text-xs text-zinc-400 mb-6">Trim: Mid • Years: 2021–2026</p>
+                <button onclick="openTelemetry(2, 'Maruti Brezza VXi')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-white transition flex items-center justify-center gap-2">
+                    <span>Inspect Telemetry</span>
+                    <span class="mono text-sunsetOrange">→</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Perks Bar -->
+    <footer class="border-t border-white/5 py-12 px-6 backdrop-blur-xl bg-darkCanvas/60">
+        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-xs text-zinc-400">
+            <div>
+                <strong class="block text-white font-semibold mb-1">Live Database</strong>
+                SQLite powered part mapping with instant OEM lookup.
+            </div>
+            <div>
+                <strong class="block text-white font-semibold mb-1">Secure Tunnel</strong>
+                Self-hosted container architecture deployed on Railway.
+            </div>
+            <div>
+                <strong class="block text-white font-semibold mb-1">Mobile Responsive</strong>
+                Optimized viewport scales for phones & field tablets.
+            </div>
+            <div>
+                <strong class="block text-white font-semibold mb-1">AI Diagnostic Agent</strong>
+                Real-time fault tree & compatible pricing analysis.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Telemetry Modal Simulation -->
+    <div id="telemetry-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative border border-white/15 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <span id="modal-title" class="text-xs mono uppercase tracking-widest text-sunsetOrange">// TELEMETRY INSPECT</span>
+                <button onclick="closeTelemetry()" class="text-xs mono text-zinc-400 hover:text-white px-3 py-1 rounded-lg bg-white/5">X CLOSE</button>
+            </div>
+            <div id="modal-body" class="space-y-6">
+                <!-- Content populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTelemetry(id, name) {
+            const modal = document.getElementById('telemetry-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            title.innerText = `// TELEMETRY INSPECT // ID: ${id}`;
+            body.innerHTML = `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                    <h4 class="text-xs mono text-sunsetOrange uppercase mb-2">// Vehicle Specification</h4>
+                    <p class="text-lg font-bold text-white">${name}</p>
+                    <p class="text-xs text-zinc-400 mt-1">Engine specs, oil capacity, and transmission diagnostics loaded.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                    <h4 class="text-xs mono text-sunsetOrange uppercase mb-2">// Compatible Part Pricing</h4>
+                    <div class="flex justify-between items-center p-3 rounded-xl bg-black/40 border border-white/5">
+                        <div>
+                            <p class="text-sm font-semibold text-white">OEM Oil Filter</p>
+                            <span class="text-[10px] mono text-zinc-400">[16510M68K00]</span>
+                        </div>
+                        <span class="text-sunsetOrange font-mono font-bold text-sm">₹250</span>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/5">
+                    <h4 class="text-xs mono text-sunsetOrange uppercase mb-2">// Workshop AI Agent</h4>
+                    <div class="p-3 rounded-xl bg-black/60 border border-white/10 mb-3 text-xs mono text-zinc-300">
+                        Vira AI: Online. Ready for part queries or diagnostic symptom analysis.
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Query parts, e.g. 'oil filter'..." class="flex-1 bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-sunsetOrange">
+                        <button onclick="alert('Query transmitted to Vira AI diagnostic engine.')" class="px-5 py-2.5 rounded-xl bg-sunsetOrange text-white font-semibold text-xs hover:opacity-90 transition">TRANSMIT</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTelemetry() {
+            document.getElementById('telemetry-modal').classList.remove('flex');
+            document.getElementById('telemetry-modal').classList.add('hidden');
+        }
+    </script>
+</body>
 </html>

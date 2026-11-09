@@ -107,8 +107,8 @@ export default function App() {
 
   if (loadingUser) {
     return (
-      <div className="min-h-screen bg-[#08080C] text-[#C5F432] flex flex-col items-center justify-center font-mono tracking-widest gap-4 px-4">
-        <div className="w-12 h-12 border-2 border-zinc-800 border-t-[#C5F432] rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-[#09090b] text-[#fb923c] flex flex-col items-center justify-center font-mono tracking-widest gap-4 px-4">
+        <div className="w-12 h-12 border-2 border-zinc-800 border-t-[#fb923c] rounded-full animate-spin"></div>
         INITIALIZING VIRA TELEMETRY CORE...
       </div>
     );
@@ -116,11 +116,11 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#08080C] flex items-center justify-center p-4 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#C5F432]/5 rounded-full blur-[120px] pointer-events-none"></div>
-        <form onSubmit={handleLogin} className="relative z-10 bg-zinc-950/80 backdrop-blur-md border border-zinc-800/80 border-t-4 border-t-[#C5F432] p-6 sm:p-8 rounded-2xl w-full max-w-md flex flex-col gap-5 shadow-2xl">
+      <div className="min-h-screen bg-[#09090b] flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="ambient-aura"></div>
+        <form onSubmit={handleLogin} className="relative z-10 glass-deep border-t-4 border-t-[#fb923c] p-6 sm:p-8 rounded-2xl w-full max-w-md flex flex-col gap-5 shadow-2xl">
           <div>
-            <div className="text-[10px] font-mono text-[#C5F432] tracking-[0.25em] mb-2">// SECURE GATEWAY //</div>
+            <div className="text-[10px] font-mono text-[#fb923c] tracking-[0.25em] mb-2">// SECURE GATEWAY //</div>
             <h2 className="text-white font-mono text-xl sm:text-2xl font-black tracking-wider">VIRA ACCESS</h2>
           </div>
           <div className="flex flex-col gap-2">
@@ -130,7 +130,7 @@ export default function App() {
               placeholder="operator@vira.telemetry"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 text-white font-mono text-sm outline-none focus:border-[#C5F432] transition-colors"
+              className="p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-white font-mono text-sm outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 transition-colors"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -140,10 +140,10 @@ export default function App() {
               placeholder="••••••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 text-white font-mono text-sm outline-none focus:border-[#C5F432] transition-colors"
+              className="p-4 rounded-xl bg-zinc-900/90 border border-white/10 text-white font-mono text-sm outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 transition-colors"
             />
           </div>
-          <button type="submit" className="mt-2 p-4 bg-[#C5F432] text-[#08080C] border-none rounded-xl font-mono font-black tracking-widest text-xs cursor-pointer shadow-[0_0_25px_rgba(197,244,50,0.35)] hover:bg-[#d4f855] transition-all">
+          <button type="submit" className="mt-2 p-4 btn-sunset text-white border-none rounded-xl font-mono font-black tracking-widest text-xs cursor-pointer transition-all">
             AUTHENTICATE SYSTEM
           </button>
         </form>
@@ -152,46 +152,45 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08080C] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
-      {/* Ambient Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#C5F432]/5 rounded-full blur-[140px] pointer-events-none hidden lg:block"></div>
+    <div className="min-h-screen text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
+      <div className="ambient-aura"></div>
 
       {/* Header */}
-      <header className="relative z-10 bg-zinc-950/80 backdrop-blur-md border border-zinc-800/80 border-l-4 border-l-[#C5F432] rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
+      <header className="relative z-10 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
         <div className="flex items-center gap-3 sm:gap-5">
-          <div className="w-3 h-3 rounded-full bg-[#C5F432] shadow-[0_0_15px_#C5F432] animate-pulse"></div>
+          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-[#fb923c] to-[#f43f5e] shadow-[0_0_15px_rgba(251,146,60,0.6)] animate-pulse"></div>
           <div>
             <div className="flex items-center gap-2 sm:gap-3">
               <h1 className="m-0 text-xl sm:text-2xl font-black font-mono tracking-wider text-white">
                 VIRA INTELLIGENCE
               </h1>
-              <span className="text-[10px] px-2 py-0.5 bg-zinc-900 border border-zinc-800 text-[#C5F432] rounded font-mono font-semibold whitespace-nowrap">
+              <span className="text-[10px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono font-semibold whitespace-nowrap">
                 CORE v2.5
               </span>
             </div>
             <p className="m-0 text-xs font-mono text-zinc-400 tracking-widest mt-1 hidden sm:block">
-              MIDNIGHT & LIME MOTORSPORT TELEMETRY DECK
+              SUNSET TELEMETRY DECK
             </p>
           </div>
         </div>
 
         {/* HUD Metrics & Disconnect */}
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-center sm:justify-end w-full">
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
+          <div className="glass-card rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">RPM</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{rpm}</div>
+            <div className="text-sm sm:text-base font-mono font-bold text-[#fb923c]">{rpm}</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
+          <div className="glass-card rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">OIL TEMP</div>
-            <div className="text-sm sm:text-base font-mono font-bold text-[#C5F432]">{temp}°C</div>
+            <div className="text-sm sm:text-base font-mono font-bold text-[#fb923c]">{temp}°C</div>
           </div>
-          <div className="bg-zinc-900/80 border border-zinc-800/80 rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
+          <div className="glass-card rounded-xl px-3 sm:px-4 py-2 text-center flex-1 sm:flex-initial min-w-0">
             <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400">PRESS</div>
             <div className="text-sm sm:text-base font-mono font-bold text-emerald-400">{pressure} BAR</div>
           </div>
           <button
             onClick={() => signOut(auth)}
-            className="h-10 sm:h-11 px-3 sm:px-5 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-xl font-mono text-xs font-bold cursor-pointer hover:text-[#08080C] hover:bg-[#C5F432] hover:border-[#C5F432] transition-all whitespace-nowrap"
+            className="h-10 sm:h-11 px-3 sm:px-5 glass-card text-zinc-400 rounded-xl font-mono text-xs font-bold cursor-pointer hover:text-[#09090b] hover:bg-gradient-to-r hover:from-[#fb923c] hover:to-[#f43f5e] hover:border-transparent transition-all whitespace-nowrap"
           >
             DISCONNECT
           </button>
@@ -199,9 +198,9 @@ export default function App() {
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 flex-1 bg-zinc-950/70 backdrop-blur-md border border-zinc-800/80 rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
+      <main className="relative z-10 flex-1 glass-deep rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
         {/* Search Query Console */}
-        <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4 sm:p-6">
+        <div className="glass-card rounded-xl p-4 sm:p-6">
           <label className="block text-xs font-mono text-zinc-400 tracking-widest mb-3 uppercase">
             // Chassis & ECU Catalog Query Terminal
           </label>
@@ -213,13 +212,13 @@ export default function App() {
                 placeholder="Enter model name, brand, or catalog keyword (e.g., Alto, Swift, Creta, Brezza)..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full bg-zinc-950/90 border border-zinc-800/80 rounded-xl py-3.5 pl-22 pr-4 text-white font-mono text-sm outline-none focus:border-[#C5F432] transition-colors box-border"
+                className="w-full bg-zinc-950/90 border border-white/10 rounded-xl py-3.5 pl-22 pr-4 text-white font-mono text-sm outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 transition-colors box-border"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:min-w-[160px] h-12 bg-[#C5F432] text-[#08080C] border border-[#C5F432] rounded-xl px-4 sm:px-6 font-mono font-black text-xs cursor-pointer tracking-wider shadow-[0_0_20px_rgba(197,244,50,0.3)] hover:bg-[#d4f855] transition-all whitespace-nowrap"
+              className="w-full sm:min-w-[160px] h-12 btn-sunset text-white border-none rounded-xl px-4 sm:px-6 font-mono font-black text-xs cursor-pointer tracking-wider transition-all whitespace-nowrap"
             >
               {loading ? 'QUERYING...' : 'EXECUTE QUERY'}
             </button>
@@ -228,8 +227,8 @@ export default function App() {
 
         {/* Results Stream with Inline Accordion */}
         {results.length === 0 ? (
-          <div className="flex-1 border border-dashed border-zinc-800 rounded-xl flex flex-col items-center justify-center p-8 sm:p-16 bg-zinc-900/30 min-h-[350px] gap-4">
-            <div className="w-11 h-11 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center font-mono text-sm text-zinc-500">00</div>
+          <div className="flex-1 glass-card rounded-xl flex flex-col items-center justify-center p-8 sm:p-16 min-h-[350px] gap-4">
+            <div className="w-11 h-11 rounded-xl glass-card flex items-center justify-center font-mono text-sm text-zinc-500">00</div>
             <p className="text-zinc-500 font-mono text-xs tracking-widest uppercase m-0 text-center">
               No telemetry records initialized. Execute query above to load database stream.
             </p>
@@ -246,18 +245,18 @@ export default function App() {
                   {/* Vehicle Card Header */}
                   <div
                     onClick={() => toggleAccordion(item.id)}
-                    className={`bg-zinc-900/70 p-4 sm:p-5 cursor-pointer flex flex-col items-stretch box-border transition-all hover:bg-zinc-900/90 rounded-xl border border-zinc-800/80 ${isExpanded ? 'border-b-[#C5F432]/50 bg-zinc-900/90' : ''}`}
+                    className={`glass-card p-4 sm:p-5 cursor-pointer flex flex-col items-stretch box-border transition-all hover:bg-zinc-900/90 rounded-xl ${isExpanded ? 'border-b-[#fb923c]/50' : ''}`}
                   >
                     <div className="w-full mb-3 sm:mb-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <h3 className="m-0 text-base sm:text-lg font-mono font-bold text-white tracking-wide truncate">
                           {item.name || `${item.manufacturer_name || ''} ${item.model_name || ''}`}
                         </h3>
-                        <span className="text-[9px] px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-[#C5F432] rounded font-mono whitespace-nowrap shrink-0">
+                        <span className="text-[9px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono whitespace-nowrap shrink-0">
                           ID: {item.id}
                         </span>
                         {item.manufacturer_name && (
-                          <span className="text-[9px] px-2 py-0.5 bg-zinc-950 border border-zinc-800 text-cyan-400 rounded font-mono whitespace-nowrap shrink-0">
+                          <span className="text-[9px] px-2 py-0.5 glass-card text-cyan-400 rounded font-mono whitespace-nowrap shrink-0">
                             {item.manufacturer_name}
                           </span>
                         )}
@@ -269,7 +268,7 @@ export default function App() {
                       </div>
                     </div>
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end mt-3 sm:mt-0 box-border">
-                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center box-border ${isExpanded ? 'bg-[#C5F432] text-[#08080C]' : 'bg-[#C5F432]/10 text-[#C5F432] border border-[#C5F432]/30'}`}>
+                      <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center box-border ${isExpanded ? 'bg-gradient-to-r from-[#fb923c] to-[#f43f5e] text-white' : 'glass-card text-[#fb923c] border border-white/10'}`}>
                         {isExpanded ? 'CLOSE TELEMETRY ▲' : 'INSPECT TELEMETRY ▼'}
                       </span>
                     </div>
@@ -277,16 +276,16 @@ export default function App() {
 
                   {/* Inline Expanded Sub-Panel — rendered directly underneath the clicked vehicle card */}
                   {isExpanded && (
-                    <div className="bg-zinc-950/90 p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 animate-fadeIn rounded-xl border border-zinc-800/80 w-full box-border">
+                    <div className="glass-deep p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 fade-in rounded-xl w-full box-border">
                       {isLoadingDetail ? (
-                        <div className="text-[#C5F432] font-mono text-xs animate-pulse py-8 text-center">
+                        <div className="text-[#fb923c] font-mono text-xs animate-pulse py-8 text-center">
                           LOADING TELEMETRY DATA & PARTS CATALOG...
                         </div>
                       ) : details ? (
                         <div className="space-y-5 sm:space-y-6">
                           {/* Vehicle Specs Grid */}
-                          <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4 sm:p-5">
-                            <h4 className="text-[#C5F432] font-mono font-bold text-xs mb-3 tracking-wider">// VEHICLE SPECIFICATIONS</h4>
+                          <div className="glass-card rounded-xl p-4 sm:p-5">
+                            <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">// VEHICLE SPECIFICATIONS</h4>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm font-mono text-zinc-400">
                               <div>MANUFACTURER: <span className="text-white font-bold block mt-1">{details.manufacturer_name || 'Maruti Suzuki'}</span></div>
                               <div>MODEL YEARS: <span className="text-white font-bold block mt-1">{details.model_years || `${details.start_year}–Present`}</span></div>
@@ -302,19 +301,19 @@ export default function App() {
                           {/* Side-by-Side: Parts List & AI Diagnostic Agent */}
                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
                             {/* Left Column: Compatible Part Numbers & Pricing */}
-                            <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-xl p-4 sm:p-5 flex flex-col">
-                              <h4 className="text-[#C5F432] font-mono font-bold text-xs mb-3 tracking-wider">
+                            <div className="glass-card rounded-xl p-4 sm:p-5 flex flex-col">
+                              <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">
                                 // COMPATIBLE PART NUMBERS & PRICING ({details.parts?.length || 0} ITEMS)
                               </h4>
                               <div className="space-y-2 max-h-[380px] overflow-y-auto pr-2">
                                 {details.parts && details.parts.length > 0 ? (
                                   details.parts.map((part: any, pIdx: number) => (
-                                    <div key={pIdx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 bg-zinc-950/80 p-3 rounded-lg border border-zinc-800/80 text-xs sm:text-sm font-mono">
+                                    <div key={pIdx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 glass-card p-3 rounded-lg text-xs sm:text-sm font-mono">
                                       <div className="flex-1 min-w-0">
                                         <span className="text-zinc-200 font-semibold truncate block">{part.part_name}</span>
                                         <span className="text-zinc-500 ml-2">[{part.part_no}]</span>
                                       </div>
-                                      <span className="text-[#C5F432] font-bold text-sm sm:text-base ml-4 shrink-0">₹{part.rate}</span>
+                                      <span className="text-[#fb923c] font-bold text-sm sm:text-base ml-4 shrink-0">₹{part.rate}</span>
                                     </div>
                                   ))
                                 ) : (
