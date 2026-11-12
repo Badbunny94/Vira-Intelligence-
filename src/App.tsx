@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from './firebase';
 import AiAgentWidget from './components/AiAgentWidget';
@@ -201,8 +202,7 @@ export default function App() {
                 <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.4"/>
               </linearGradient>
             </defs>
-
-            {/* Large gear - left */}
+            
             <g className="gear" transform="translate(60, 60)">
               <circle r="28" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
               <circle r="18" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
@@ -219,7 +219,6 @@ export default function App() {
               </g>
             </g>
 
-            {/* Medium gear - center (meshed with large) */}
             <g className="gear-fast" transform="translate(116, 60)">
               <circle r="18" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
               <circle r="10" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
@@ -232,7 +231,6 @@ export default function App() {
               </g>
             </g>
 
-            {/* Small gear - right */}
             <g className="gear-slow" transform="translate(156, 60)">
               <circle r="14" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
               <circle r="7" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
@@ -245,7 +243,6 @@ export default function App() {
               </g>
             </g>
 
-            {/* Second gear train - top right */}
             <g className="gear-slow" transform="translate(240, 35)">
               <circle r="16" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
               <circle r="9" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
@@ -264,7 +261,6 @@ export default function App() {
               <circle r="2" fill="#fb923c" strokeOpacity="0"/>
             </g>
 
-            {/* Piston cylinders - bottom right */}
             <g transform="translate(330, 70)">
               <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
               <rect x="-8" y="-28" className="piston" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
@@ -286,14 +282,12 @@ export default function App() {
               <ellipse cx="0" cy="30" rx="6" ry="3" fill="#fb923c" fillOpacity="0.2"/>
             </g>
 
-            {/* Connecting rods between pistons */}
             <g stroke="#fb923c" strokeWidth="0.4" strokeOpacity="0.2" strokeDasharray="4,2">
               <line x1="340" y1="65" x2="350" y2="55"/>
               <line x1="370" y1="65" x2="380" y2="55"/>
               <line x1="400" y1="65" x2="410" y2="55"/>
             </g>
 
-            {/* Subtle accent lines */}
             <g stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.15">
               <line x1="45" y1="95" x2="100" y2="95"/>
               <line x1="130" y1="95" x2="170" y2="95"/>
@@ -301,7 +295,7 @@ export default function App() {
             </g>
           </svg>
         </div>
-
+        
         <div className="flex items-center gap-3 sm:gap-5 relative z-10">
           <div className="w-3 h-3 rounded-full bg-gradient-to-r from-[#fb923c] to-[#f43f5e] shadow-[0_0_15px_rgba(251,146,60,0.6)] animate-pulse"></div>
           <div>
@@ -513,7 +507,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Inline Expanded Sub-Panel — rendered directly underneath the clicked vehicle card */}
+                  {/* Inline Expanded Sub-Panel */}
                   {isExpanded && (
                     <div className="glass-deep p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 fade-in rounded-xl w-full box-border">
                       {isLoadingDetail ? (
@@ -522,7 +516,6 @@ export default function App() {
                         </div>
                       ) : details ? (
                         <div className="space-y-5 sm:space-y-6">
-                          {/* Vehicle Specs Grid */}
                           <div className="glass-card rounded-xl p-4 sm:p-5">
                             <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">// VEHICLE SPECIFICATIONS</h4>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm font-mono text-zinc-400">
@@ -537,9 +530,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          {/* Side-by-Side: Parts List & AI Diagnostic Agent */}
                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-                            {/* Left Column: Compatible Part Numbers & Pricing */}
                             <div className="glass-card rounded-xl p-4 sm:p-5 flex flex-col">
                               <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">
                                 // COMPATIBLE PART NUMBERS & PRICING ({details.parts?.length || 0} ITEMS)
@@ -561,7 +552,6 @@ export default function App() {
                               </div>
                             </div>
 
-                            {/* Right Column: AI Assistant Terminal */}
                             <div className="flex flex-col min-h-[400px]">
                               <AiAgentWidget />
                             </div>
