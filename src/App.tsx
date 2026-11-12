@@ -183,8 +183,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-hidden z-10 w-full max-w-7xl mx-auto">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-30 select-none">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative w-full max-w-7xl mx-auto">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-30 select-none" style={{ zIndex: -10 }}>
         <div className="ambient-aura"></div>
         <div className="engine-bg">
           <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
