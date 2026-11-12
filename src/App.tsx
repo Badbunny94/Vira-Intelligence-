@@ -183,8 +183,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative z-10 overflow-x-hidden w-full max-w-7xl mx-auto">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-hidden z-10 w-full max-w-7xl mx-auto">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-30 select-none">
         <div className="ambient-aura"></div>
         <div className="engine-bg">
           <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
@@ -294,7 +294,7 @@ export default function App() {
         </div>
       </div>
 
-      <header className="relative z-20 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
+      <header className="relative overflow-hidden z-10 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
         <div className="flex items-center gap-3 sm:gap-5 relative z-10">
           <div className="w-3 h-3 rounded-full bg-gradient-to-r from-[#fb923c] to-[#f43f5e] shadow-[0_0_15px_rgba(251,146,60,0.6)] animate-pulse"></div>
           <div>
@@ -336,7 +336,7 @@ export default function App() {
       </header>
 
       {/* Main Container */}
-      <main className="relative z-30 flex-1 glass-deep rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
+      <main className="relative z-10 flex-1 glass-deep rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
         {/* Google-Like Universal Search Bar */}
         <div className="relative">
           <div className="search-bar-glow glass-deep rounded-2xl p-1 border border-white/10">
