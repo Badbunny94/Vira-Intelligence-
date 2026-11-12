@@ -183,7 +183,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative z-10 overflow-x-hidden w-full max-w-7xl mx-auto">
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
         <div className="ambient-aura"></div>
         <div className="engine-bg">
