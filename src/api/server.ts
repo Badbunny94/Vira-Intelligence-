@@ -174,6 +174,7 @@ app.use('/api/parts', (await import('./routes/parts.js')).default);
 app.use('/api/garage', (await import('./routes/garage.js')).default);
 app.use('/api/service-intervals', (await import('./routes/serviceIntervals.js')).default);
 app.use('/api/agent', (await import('./routes/agent.js')).default);
+app.use('/api/search', (await import('./routes/search.js')).default);
 
 // Health check
 app.get('/health', (req, res) => {
