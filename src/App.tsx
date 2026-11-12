@@ -183,14 +183,11 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
-      <div className="ambient-aura"></div>
-
-      {/* Header */}
-      <header className="relative z-20 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
-        {/* Mechanical Engine Animation Background */}
-        <div className="engine-bg absolute inset-0 rounded-2xl pointer-events-none z-0">
-          <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative overflow-x-hidden w-full max-w-7xl mx-auto">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+        <div className="ambient-aura"></div>
+        <div className="engine-bg">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
             <defs>
               <linearGradient id="gearGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#fb923c" stopOpacity="0.7"/>
@@ -295,7 +292,9 @@ export default function App() {
             </g>
           </svg>
         </div>
-        
+      </div>
+
+      <header className="relative z-20 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
         <div className="flex items-center gap-3 sm:gap-5 relative z-10">
           <div className="w-3 h-3 rounded-full bg-gradient-to-r from-[#fb923c] to-[#f43f5e] shadow-[0_0_15px_rgba(251,146,60,0.6)] animate-pulse"></div>
           <div>
@@ -541,9 +540,9 @@ export default function App() {
                                     <div key={pIdx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 glass-card p-3 rounded-lg text-xs sm:text-sm font-mono">
                                       <div className="flex-1 min-w-0">
                                         <span className="text-zinc-200 font-semibold truncate block">{part.part_name}</span>
-                                        <span className="text-zinc-500 ml-2">[{part.part_no}]</span>
+                                        <span className="text-zinc-500 ml-2">[{part.oem_part_number}]</span>
                                       </div>
-                                      <span className="text-[#fb923c] font-bold text-sm sm:text-base ml-4 shrink-0">₹{part.rate}</span>
+                                      <span className="text-[#fb923c] font-bold text-sm sm:text-base ml-4 shrink-0">₹{part.retail_price}</span>
                                     </div>
                                   ))
                                 ) : (
