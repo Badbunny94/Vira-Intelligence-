@@ -187,7 +187,7 @@ export default function App() {
       <div className="ambient-aura"></div>
 
       {/* Header */}
-      <header className="relative z-10 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
+      <header className="relative z-20 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
         {/* Mechanical Engine Animation Background */}
         <div className="engine-bg absolute inset-0 rounded-2xl pointer-events-none z-0">
           <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full">
@@ -337,13 +337,13 @@ export default function App() {
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 flex-1 glass-deep rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
+      <main className="relative z-30 flex-1 glass-deep rounded-2xl p-4 sm:p-6 flex flex-col gap-5 sm:gap-7 shadow-2xl mx-auto w-full box-border">
         {/* Google-Like Universal Search Bar */}
         <div className="relative">
           <div className="search-bar-glow glass-deep rounded-2xl p-1 border border-white/10">
             <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
-              <div className="relative flex-1 min-w-0">
-                <span className="absolute left-5 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-500">SEARCH UNIVERSAL</span>
+              <div className="relative flex-1 min-w-0 search-input-wrap">
+                <span className="absolute left-5 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-500 pointer-events-none z-10">SEARCH UNIVERSAL</span>
                 <input
                   type="text"
                   placeholder="Search vehicles, engines, parts... (e.g., Swift, K12N, 1197cc, oil filter, 16510M68K00)"
