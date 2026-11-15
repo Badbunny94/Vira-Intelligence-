@@ -359,6 +359,7 @@ db.exec(`PRAGMA foreign_keys = ON;`);
 
 
 // API routes
+app.use('/api/overlays', (await import('./routes/overlays.js')).default);
 app.use('/api/vehicles', (await import('./routes/vehicles.js')).default);
 app.use('/api/engines', (await import('./routes/engines.js')).default);
 app.use('/api/parts', (await import('./routes/parts.js')).default);
