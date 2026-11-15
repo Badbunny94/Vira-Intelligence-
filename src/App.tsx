@@ -267,7 +267,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative w-full max-w-7xl mx-auto">
-      <div id="background-overlay" className="fixed inset-0 -z-10 pointer-events-none opacity-30 select-none" style={{ zIndex: -10 }}>{renderOverlays()}</div>
+      <div id="background-overlay" className="fixed inset-0 z-0 pointer-events-none select-none" style={{ opacity: 0.15, zIndex: 0 }}>{renderOverlays()}</div>
       <div className="ambient-aura"></div>
       <div className="engine-bg">
         <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">

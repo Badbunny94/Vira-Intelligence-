@@ -33,7 +33,11 @@
     radial-gradient(ellipse 80% 60% at 20% 10%, rgba(251, 146, 60, 0.18), transparent 60%),
     radial-gradient(ellipse 60% 70% at 80% 30%, rgba(244, 63, 94, 0.14), transparent 60%),
     radial-gradient(ellipse 50% 50% at 50% 80%, rgba(251, 146, 60, 0.10), transparent 60%),
-    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(244, 63, 94, 0.08), transparent 60%);
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(244, 63, 94, 0.08), transparent 60%),
+    /* CINEMATIC TELEMETRY GEAR GRID - CSS ANIMATED */
+    repeating-linear-gradient(45deg, transparent, transparent 1px, rgba(251, 146, 60, 0.03) 1px, rgba(251, 146, 60, 0.03) 2px),
+    repeating-linear-gradient(135deg, transparent, transparent 1px, rgba(244, 63, 94, 0.02) 1px, rgba(244, 63, 94, 0.02) 2px);
+  animation: gridPulse 8s ease-in-out infinite;
 }
 
 /* ============================================================
@@ -295,6 +299,11 @@
 @keyframes piston-move {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.15; }
 }
 
 /* ============================================================
