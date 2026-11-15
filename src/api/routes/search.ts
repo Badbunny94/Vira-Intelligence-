@@ -76,6 +76,30 @@ router.get('/', (req, res) => {
     const whereSQL = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
 
     // 1. Search vehicles (manufacturer + model + generation + variant) with filters
+    // Remove parts and engine references from WHERE since they're not joined in vehicle query
+    const vehicleWhereClauses = whereClauses.filter(c =>
+      !c.includes('p.name') && !c.includes('p.oem_part_number') && !c.includes('p.brand') &&
+      !c.includes('e.code') && !c.includes('e.family')
+    );
+    const vehicleWhereSQL = vehicleWhereClauses.length > 0 ? `WHERE ${vehicleWhereClauses.join(' AND ')}` : '';
+    const vehicleParams = params.filter((_, i) => {
+      // Keep only params for clauses that are in vehicleWhereClauses
+      const clauseIndex = whereClauses.findIndex(c => c.includes(`?`));
+      return vehicleWhereClauses.includes(whereClauses[i]) || i < whereClauses.length;
+    });
+    // Simpler approach: rebuild params for vehicle query
+    const vehicleParamsArr: any[] = [];
+    if (q) {
+      vehicleParamsArr.push(like, like, like, like, like);
+    }
+    if (manufacturer) vehicleParamsArr.push(`%${manufacturer}%`);
+    if (model) vehicleParamsArr.push(`%${model}%`);
+    if (series) vehicleParamsArr.push(series);
+    if (engineFamily) vehicleParamsArr.push(`%${engineFamily}%`);
+    if (engineCode) vehicleParamsArr.push(`%${engineCode}%`);
+    if (fuelType) vehicleParamsArr.push(fuelType);
+    if (transmissionType) vehicleParamsArr.push(transmissionType);
+
     const vehicles = db.prepare(`
       SELECT DISTINCT
         v.id as variant_id,
@@ -102,10 +126,10 @@ router.get('/', (req, res) => {
       JOIN manufacturers man ON m.manufacturer_id = man.id
       LEFT JOIN engine_fitments ef ON v.id = ef.variant_id AND ef.is_primary = 1
       LEFT JOIN engines e ON ef.engine_id = e.id
-      ${whereSQL}
+      ${vehicleWhereSQL}
       ORDER BY man.name ASC, m.name ASC, v.name ASC
       LIMIT 30
-    `).all(...params);
+    `).all(...vehicleParamsArr);
 
     for (const v of vehicles) {
       // Apply engine capacity filters in JS since we join after WHERE
