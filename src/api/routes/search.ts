@@ -203,10 +203,14 @@ router.get('/', (req, res) => {
         LIMIT 5
       `).all(p.id);
 
-      // Determine compatibility status: Verified if fitment_type='exact' and confidence_level >= 80, else Incompatibility Flagged
-      const isVerified = compat.length > 0 && compat.every((c: any) =>
-        (c.fitment_type === 'exact' || c.fitment_type === 'verified') && (c.confidence_level == null || Number(c.confidence_level) >= 80)
-      );
+      // Determine compatibility status: Verified if fitment_type='exact' or 'verified' and confidence_level is 'verified' or numeric >= 80
+      const isVerified = compat.length > 0 && compat.every((c: any) => {
+        const fitmentOk = c.fitment_type === 'exact' || c.fitment_type === 'verified';
+        const confidenceVal = c.confidence_level;
+        const confidenceOk = confidenceVal === 'verified' ||
+          (confidenceVal !== null && confidenceVal !== undefined && !isNaN(Number(confidenceVal)) && Number(confidenceVal) >= 80);
+        return fitmentOk && confidenceOk;
+      });
 
       results.push({
         ...p,
