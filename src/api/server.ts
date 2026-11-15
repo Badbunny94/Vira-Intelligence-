@@ -101,6 +101,136 @@ try {
 } catch (err) {
   console.log('Could not initialize wireframe overlays:', err);
 }
+
+// Create telemetry_background_overlays table for persistent SVG storage
+try {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS telemetry_background_overlays (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      type TEXT NOT NULL, -- car-chassis, engine-block, gear-telemetry, piston-telemetry
+      svg_content TEXT NOT NULL,
+      position TEXT NOT NULL, -- center, top-right, bottom-left, bottom-center, top-left, etc.
+      size TEXT NOT NULL, -- small, medium, large, xlarge
+      animation TEXT NOT NULL, -- float, rotate-slow, rotate-fast, piston-move, pulse
+      opacity REAL DEFAULT 0.15,
+      color_theme TEXT DEFAULT 'sunset', -- sunset, crimson, mixed
+      is_active INTEGER DEFAULT 1,
+      z_index INTEGER DEFAULT -10,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+  `);
+
+  // Insert default telemetry background overlays
+  const overlays = [
+    { type: 'car-chassis', position: 'center', size: 'xlarge', animation: 'float', opacity: 0.15, color_theme: 'sunset' },
+    { type: 'car-chassis', position: 'top-left', size: 'large', animation: 'float', opacity: 0.12, color_theme: 'crimson' },
+    { type: 'car-chassis', position: 'bottom-right', size: 'large', animation: 'float', opacity: 0.12, color_theme: 'sunset' },
+    { type: 'engine-block', position: 'top-right', size: 'medium', animation: 'rotate-slow', opacity: 0.15, color_theme: 'sunset' },
+    { type: 'engine-block', position: 'bottom-left', size: 'medium', animation: 'rotate-slow', opacity: 0.12, color_theme: 'crimson' },
+    { type: 'gear-telemetry', position: 'top-left', size: 'small', animation: 'rotate-fast', opacity: 0.15, color_theme: 'crimson' },
+    { type: 'gear-telemetry', position: 'top-right', size: 'small', animation: 'rotate-fast', opacity: 0.12, color_theme: 'sunset' },
+    { type: 'gear-telemetry', position: 'bottom-left', size: 'small', animation: 'rotate-fast', opacity: 0.12, color_theme: 'crimson' },
+    { type: 'gear-telemetry', position: 'bottom-right', size: 'small', animation: 'rotate-fast', opacity: 0.15, color_theme: 'sunset' },
+    { type: 'piston-telemetry', position: 'bottom-center', size: 'large', animation: 'piston-move', opacity: 0.15, color_theme: 'sunset' },
+    { type: 'piston-telemetry', position: 'center-left', size: 'medium', animation: 'piston-move', opacity: 0.12, color_theme: 'crimson' },
+    { type: 'piston-telemetry', position: 'center-right', size: 'medium', animation: 'piston-move', opacity: 0.12, color_theme: 'sunset' },
+  ];
+
+  for (const overlay of overlays) {
+    try {
+      const svgContent = generateOverlaySVG(overlay.type, overlay.color_theme);
+      db.prepare('INSERT OR IGNORE INTO telemetry_background_overlays (type, svg_content, position, size, animation, opacity, color_theme) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run(overlay.type, svgContent, overlay.position, overlay.size, overlay.animation, overlay.opacity, overlay.color_theme);
+    } catch (e) {
+      // Ignore duplicates
+    }
+  }
+
+  console.log('🎨 Telemetry background overlays initialized');
+} catch (err) {
+  console.log('Could not initialize telemetry background overlays:', err);
+}
+
+// Helper function to generate SVG content for overlays
+function generateOverlaySVG(type: string, colorTheme: string): string {
+  const sunsetColor = '#fb923c';
+  const crimsonColor = '#f43f5e';
+  const strokeColor = colorTheme === 'crimson' ? crimsonColor : sunsetColor;
+  const accentColor = colorTheme === 'crimson' ? sunsetColor : crimsonColor;
+
+  switch (type) {
+    case 'car-chassis':
+      return `<svg viewBox="0 0 200 80" preserveAspectRatio="none">
+        <path d="M20,50 Q25,30 35,30 Q40,25 45,35 L50,35 Q55,25 65,25 Q75,28 85,35 Q95,30 110,35 L120,35 Q125,28 130,32 Q140,25 150,25 Q160,28 170,35 Q180,35 180,50"
+              stroke="${strokeColor}" stroke-width="1.2" fill="none" opacity="0.18"
+              stroke-dasharray="8,4" stroke-linecap="round"/>
+        <path d="M30,35 L30,45 M50,35 L50,45 M70,35 L70,45 M110,35 L110,45 M130,35 L130,45 M150,35 L150,45 M170,35 L170,45"
+              stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12" stroke-dasharray="4,4"/>
+        <ellipse cx="40" cy="52" rx="12" ry="6" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.1"/>
+        <ellipse cx="140" cy="52" rx="12" ry="6" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.1"/>
+        <ellipse cx="40" cy="52" rx="6" ry="3" fill="${strokeColor}" opacity="0.08"/>
+        <ellipse cx="140" cy="52" rx="6" ry="3" fill="${strokeColor}" opacity="0.08"/>
+      </svg>`;
+
+    case 'engine-block':
+      return `<svg viewBox="0 0 100 80" preserveAspectRatio="none">
+        <rect x="15" y="10" width="70" height="60" rx="4" stroke="${strokeColor}" stroke-width="1.5" fill="none" opacity="0.18"/>
+        <rect x="25" y="20" width="50" height="40" rx="2" stroke="${accentColor}" stroke-width="0.8" fill="none" opacity="0.1" stroke-dasharray="6,3"/>
+        <line x1="50" y1="20" x2="50" y2="60" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+        <line x1="15" y1="40" x2="85" y2="40" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+        <circle cx="35" cy="40" r="8" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12"/>
+        <circle cx="65" cy="40" r="8" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12"/>
+        <circle cx="35" cy="40" r="4" fill="${accentColor}" opacity="0.08"/>
+        <circle cx="65" cy="40" r="4" fill="${accentColor}" opacity="0.08"/>
+        <line x1="25" y1="10" x2="25" y2="0" stroke="${strokeColor}" stroke-width="0.8" opacity="0.1" stroke-dasharray="4,4"/>
+        <line x1="75" y1="10" x2="75" y2="0" stroke="${strokeColor}" stroke-width="0.8" opacity="0.1" stroke-dasharray="4,4"/>
+        <line x1="15" y1="30" x2="5" y2="30" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+        <line x1="85" y1="30" x2="95" y2="30" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+      </svg>`;
+
+    case 'gear-telemetry':
+      return `<svg viewBox="0 0 60 60" preserveAspectRatio="none">
+        <circle cx="30" cy="30" r="22" stroke="${strokeColor}" stroke-width="1.2" fill="none" opacity="0.18"/>
+        <circle cx="30" cy="30" r="14" stroke="${accentColor}" stroke-width="0.8" fill="none" opacity="0.12" stroke-dasharray="8,4"/>
+        <circle cx="30" cy="30" r="6" fill="${strokeColor}" opacity="0.1"/>
+        <g stroke="${strokeColor}" stroke-width="1" opacity="0.15">
+          <line x1="30" y1="8" x2="30" y2="14"/>
+          <line x1="30" y1="46" x2="30" y2="52"/>
+          <line x1="8" y1="30" x2="14" y2="30"/>
+          <line x1="46" y1="30" x2="52" y2="30"/>
+          <line x1="15.5" y1="15.5" x2="19.5" y2="19.5"/>
+          <line x1="40.5" y1="15.5" x2="44.5" y2="19.5"/>
+          <line x1="15.5" y1="44.5" x2="19.5" y2="40.5"/>
+          <line x1="40.5" y1="44.5" x2="44.5" y2="40.5"/>
+        </g>
+        <g stroke="${accentColor}" stroke-width="0.8" opacity="0.1">
+          <line x1="30" y1="10" x2="30" y2="16"/>
+          <line x1="30" y1="44" x2="30" y2="50"/>
+          <line x1="10" y1="30" x2="16" y2="30"/>
+          <line x1="44" y1="30" x2="50" y2="30"/>
+        </g>
+      </svg>`;
+
+    case 'piston-telemetry':
+      return `<svg viewBox="0 0 140 40" preserveAspectRatio="none">
+        <rect x="10" y="5" width="120" height="30" rx="3" stroke="${strokeColor}" stroke-width="1.2" fill="none" opacity="0.18"/>
+        <rect x="18" y="13" width="24" height="14" rx="2" fill="${accentColor}" opacity="0.08"/>
+        <rect x="58" y="13" width="24" height="14" rx="2" fill="${accentColor}" opacity="0.08"/>
+        <rect x="98" y="13" width="24" height="14" rx="2" fill="${accentColor}" opacity="0.08"/>
+        <circle cx="30" cy="20" r="8" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12"/>
+        <circle cx="70" cy="20" r="8" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12"/>
+        <circle cx="110" cy="20" r="8" stroke="${strokeColor}" stroke-width="1" fill="none" opacity="0.12"/>
+        <circle cx="30" cy="20" r="4" fill="${accentColor}" opacity="0.08"/>
+        <circle cx="70" cy="20" r="4" fill="${accentColor}" opacity="0.08"/>
+        <circle cx="110" cy="20" r="4" fill="${accentColor}" opacity="0.08"/>
+        <line x1="10" y1="20" x2="0" y2="20" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+        <line x1="130" y1="20" x2="140" y2="20" stroke="${accentColor}" stroke-width="0.6" opacity="0.1" stroke-dasharray="4,4"/>
+      </svg>`;
+
+    default:
+      return '';
+  }
+}
 // Seed Sample Data for Local Workshop Testing
 try {
   const db = getDatabase();
