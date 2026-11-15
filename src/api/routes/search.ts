@@ -76,29 +76,45 @@ router.get('/', (req, res) => {
     const whereSQL = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
 
     // 1. Search vehicles (manufacturer + model + generation + variant) with filters
-    // Remove parts and engine references from WHERE since they're not joined in vehicle query
-    const vehicleWhereClauses = whereClauses.filter(c =>
-      !c.includes('p.name') && !c.includes('p.oem_part_number') && !c.includes('p.brand') &&
-      !c.includes('e.code') && !c.includes('e.family')
-    );
-    const vehicleWhereSQL = vehicleWhereClauses.length > 0 ? `WHERE ${vehicleWhereClauses.join(' AND ')}` : '';
-    const vehicleParams = params.filter((_, i) => {
-      // Keep only params for clauses that are in vehicleWhereClauses
-      const clauseIndex = whereClauses.findIndex(c => c.includes(`?`));
-      return vehicleWhereClauses.includes(whereClauses[i]) || i < whereClauses.length;
-    });
-    // Simpler approach: rebuild params for vehicle query
-    const vehicleParamsArr: any[] = [];
+    // Build vehicle-specific WHERE clauses (no parts/engine table references)
+    const vehicleWhereClauses: string[] = [];
+    const vehicleParams: any[] = [];
+
     if (q) {
-      vehicleParamsArr.push(like, like, like, like, like);
+      // Only search vehicle/variant tables, not parts or engines
+      vehicleWhereClauses.push('(man.name LIKE ? OR m.name LIKE ? OR g.name LIKE ? OR v.name LIKE ? OR v.series LIKE ?)');
+      vehicleParams.push(like, like, like, like, like);
     }
-    if (manufacturer) vehicleParamsArr.push(`%${manufacturer}%`);
-    if (model) vehicleParamsArr.push(`%${model}%`);
-    if (series) vehicleParamsArr.push(series);
-    if (engineFamily) vehicleParamsArr.push(`%${engineFamily}%`);
-    if (engineCode) vehicleParamsArr.push(`%${engineCode}%`);
-    if (fuelType) vehicleParamsArr.push(fuelType);
-    if (transmissionType) vehicleParamsArr.push(transmissionType);
+    if (manufacturer) {
+      vehicleWhereClauses.push('man.name LIKE ?');
+      vehicleParams.push(`%${manufacturer}%`);
+    }
+    if (model) {
+      vehicleWhereClauses.push('m.name LIKE ?');
+      vehicleParams.push(`%${model}%`);
+    }
+    if (series) {
+      vehicleWhereClauses.push('v.series = ?');
+      vehicleParams.push(series);
+    }
+    if (engineFamily) {
+      vehicleWhereClauses.push('e.family LIKE ?');
+      vehicleParams.push(`%${engineFamily}%`);
+    }
+    if (engineCode) {
+      vehicleWhereClauses.push('e.code LIKE ?');
+      vehicleParams.push(`%${engineCode}%`);
+    }
+    if (fuelType) {
+      vehicleWhereClauses.push('v.fuel_type = ?');
+      vehicleParams.push(fuelType);
+    }
+    if (transmissionType) {
+      vehicleWhereClauses.push('v.transmission_type = ?');
+      vehicleParams.push(transmissionType);
+    }
+
+    const vehicleWhereSQL = vehicleWhereClauses.length > 0 ? `WHERE ${vehicleWhereClauses.join(' AND ')}` : '';
 
     const vehicles = db.prepare(`
       SELECT DISTINCT
@@ -129,7 +145,7 @@ router.get('/', (req, res) => {
       ${vehicleWhereSQL}
       ORDER BY man.name ASC, m.name ASC, v.name ASC
       LIMIT 30
-    `).all(...vehicleParamsArr);
+    `).all(...vehicleParams);
 
     for (const v of vehicles) {
       // Apply engine capacity filters in JS since we join after WHERE
