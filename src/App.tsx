@@ -62,6 +62,35 @@ export default function App() {
   }, []);
 
   // Auto-load catalog on mount
+
+// Fetch and render telemetry overlays
+const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
+
+useEffect(() => {
+  const fetchOverlays = async () => {
+    try {
+      const res = await fetch('/api/overlays');
+      const data = await res.json();
+      setTelemetryOverlays(Array.isArray(data.data) ? data.data : []);
+    } catch (e) {
+      console.error('Failed to load telemetry overlays', e);
+    }
+  };
+  fetchOverlays();
+}, []);
+
+// Render overlays in the background
+const renderOverlays = () => (
+  telemetryOverlays.map((overlay, idx) => (
+    <div
+      key={idx}
+      className={`telemetry-svg pos-${overlay.position} size-${overlay.size} ${overlay.animation}`}
+      style={{ opacity: overlay.opacity, pointerEvents: 'none' }}
+      dangerouslySetInnerHTML={{ __html: overlay.svg_content }}
+    />
+  ))
+);
+
   useEffect(() => {
     let cancelled = false;
     const loadCatalog = async () => {
@@ -238,7 +267,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative w-full max-w-7xl mx-auto">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-30 select-none" style={{ zIndex: -10 }}>
+      <div id="background-overlay" className="fixed inset-0 -z-10 pointer-events-none opacity-30 select-none" style={{ zIndex: -10 }}>{renderOverlays()}</div>
         <div className="ambient-aura"></div>
         <div className="engine-bg">
           <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
