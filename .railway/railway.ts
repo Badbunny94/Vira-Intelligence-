@@ -15,8 +15,9 @@ export const railway = new Railway()
     },
     build: {
       builder: "NIXPACKS",
-      buildCommand: "npm install && npm run build",
+      buildCommand: "npm ci && npm run build",
       startCommand: "node dist/api/server.js",
+      nixpacksConfigPath: "nixpacks.toml",
     },
     healthcheck: {
       path: "/health",
