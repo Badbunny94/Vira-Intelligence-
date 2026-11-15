@@ -109,6 +109,34 @@ const renderOverlays = () => (
     return () => { cancelled = true; };
   }, []);
 
+  // Fetch and render telemetry overlays
+  const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchOverlays = async () => {
+      try {
+        const res = await fetch('/api/overlays');
+        const data = await res.json();
+        setTelemetryOverlays(Array.isArray(data.data) ? data.data : []);
+      } catch (e) {
+        console.error('Failed to load telemetry overlays', e);
+      }
+    };
+    fetchOverlays();
+  }, []);
+
+  // Render overlays in the background
+  const renderOverlays = () => (
+    telemetryOverlays.map((overlay, idx) => (
+      <div
+        key={idx}
+        className={`telemetry-svg pos-${overlay.position} size-${overlay.size} ${overlay.animation}`}
+        style={{ opacity: overlay.opacity, pointerEvents: 'none' }}
+        dangerouslySetInnerHTML={{ __html: overlay.svg_content }}
+      />
+    ))
+  );
+
   // Auto-load filters on mount
   useEffect(() => {
     let cancelled = false;

@@ -64,6 +64,113 @@
 }
 
 /* ============================================================
+   TELEMETRY SVG WIREFRAME STYLES
+   ============================================================ */
+
+/* SVG wireframe elements */
+.telemetry-svg {
+  position: absolute;
+  opacity: 0.15;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Car chassis wireframe - floating animation */
+.chassis-wireframe {
+  stroke: #fb923c;
+  stroke-width: 1.2;
+  fill: none;
+  stroke-dasharray: 8, 4;
+  stroke-linecap: round;
+}
+
+/* Engine block wireframe - slow rotation */
+.engine-wireframe {
+  stroke: #fb923c;
+  stroke-width: 1.5;
+  fill: none;
+}
+.engine-accent {
+  stroke: #f43f5e;
+  stroke-width: 0.8;
+  fill: none;
+  stroke-dasharray: 6, 3;
+}
+
+/* Gear telemetry - fast rotation */
+.gear-wireframe {
+  stroke: #fb923c;
+  stroke-width: 1.2;
+  fill: none;
+}
+.gear-accent {
+  stroke: #f43f5e;
+  stroke-width: 0.8;
+  fill: none;
+  stroke-dasharray: 8, 4;
+}
+
+/* Piston telemetry - piston move animation */
+.piston-wireframe {
+  stroke: #fb923c;
+  stroke-width: 1.2;
+  fill: none;
+}
+.piston-accent {
+  stroke: #f43f5e;
+  stroke-width: 0.8;
+  fill: none;
+  stroke-dasharray: 6, 3;
+}
+
+/* Animation keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-15px) translateX(5px); }
+  50% { transform: translateY(0) translateX(-5px); }
+  75% { transform: translateY(15px) translateX(5px); }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-fast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes piston-move {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Apply animations */
+.animate-float { animation: float 20s ease-in-out infinite; }
+.animate-rotate-slow { animation: rotate-slow 30s linear infinite; }
+.animate-rotate-fast { animation: rotate-fast 8s linear infinite; }
+.animate-piston-move { animation: piston-move 3s ease-in-out infinite; }
+
+/* Positioning classes for background elements */
+.pos-center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.pos-top-left { top: 8%; left: 5%; }
+.pos-top-right { top: 8%; right: 5%; }
+.pos-bottom-left { bottom: 8%; left: 5%; }
+.pos-bottom-right { bottom: 8%; right: 5%; }
+.pos-bottom-center { bottom: 12%; left: 50%; transform: translateX(-50%); }
+.pos-center-left { top: 50%; left: 3%; transform: translateY(-50%); }
+.pos-center-right { top: 50%; right: 3%; transform: translateY(-50%); }
+
+/* Size classes */
+.size-xs { width: 80px; height: 80px; }
+.size-sm { width: 120px; height: 120px; }
+.size-md { width: 180px; height: 180px; }
+.size-lg { width: 240px; height: 240px; }
+.size-xl { width: 320px; height: 200px; }
+.size-xxl { width: 400px; height: 250px; }
+
+/* ============================================================
    SUNSET-CORAL ACCENT BUTTONS
    ============================================================ */
 .btn-sunset {
