@@ -3,7 +3,7 @@
 node_version = "20"
 
 # Install dependencies
-install = "npm ci"
+install = "npm install"
 
 # Build command
 build = "npm run build"
