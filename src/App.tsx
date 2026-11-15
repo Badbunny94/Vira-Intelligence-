@@ -44,6 +44,9 @@ export default function App() {
   const [temp, setTemp] = useState(91.2);
   const [pressure, setPressure] = useState(2.5);
 
+  // Telemetry overlays
+  const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -62,35 +65,6 @@ export default function App() {
   }, []);
 
   // Auto-load catalog on mount
-
-// Fetch and render telemetry overlays
-const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
-
-useEffect(() => {
-  const fetchOverlays = async () => {
-    try {
-      const res = await fetch('/api/overlays');
-      const data = await res.json();
-      setTelemetryOverlays(Array.isArray(data.data) ? data.data : []);
-    } catch (e) {
-      console.error('Failed to load telemetry overlays', e);
-    }
-  };
-  fetchOverlays();
-}, []);
-
-// Render overlays in the background
-const renderOverlays = () => (
-  telemetryOverlays.map((overlay, idx) => (
-    <div
-      key={idx}
-      className={`telemetry-svg pos-${overlay.position} size-${overlay.size} ${overlay.animation}`}
-      style={{ opacity: overlay.opacity, pointerEvents: 'none' }}
-      dangerouslySetInnerHTML={{ __html: overlay.svg_content }}
-    />
-  ))
-);
-
   useEffect(() => {
     let cancelled = false;
     const loadCatalog = async () => {
@@ -110,8 +84,6 @@ const renderOverlays = () => (
   }, []);
 
   // Fetch and render telemetry overlays
-  const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
-
   useEffect(() => {
     const fetchOverlays = async () => {
       try {
@@ -296,113 +268,112 @@ const renderOverlays = () => (
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 font-sans px-3 sm:px-6 py-6 flex flex-col box-border relative w-full max-w-7xl mx-auto">
       <div id="background-overlay" className="fixed inset-0 -z-10 pointer-events-none opacity-30 select-none" style={{ zIndex: -10 }}>{renderOverlays()}</div>
-        <div className="ambient-aura"></div>
-        <div className="engine-bg">
-          <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
-            <defs>
-              <linearGradient id="gearGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.7"/>
-                <stop offset="50%" stopColor="#f43f5e" stopOpacity="0.6"/>
-                <stop offset="100%" stopColor="#fb923c" stopOpacity="0.7"/>
-              </linearGradient>
-              <linearGradient id="pistonGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#fb923c" stopOpacity="0.6"/>
-                <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.4"/>
-              </linearGradient>
-            </defs>
-            
-            <g className="gear" transform="translate(60, 60)">
-              <circle r="28" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
-              <circle r="18" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
-              <circle r="8" fill="#fb923c" strokeOpacity="0"/>
-              <g stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.4">
-                <line x1="28" y1="0" x2="36" y2="0"/>
-                <line x1="-28" y1="0" x2="-36" y2="0"/>
-                <line x1="0" y1="28" x2="0" y2="36"/>
-                <line x1="0" y1="-28" x2="0" y2="-36"/>
-                <line x1="19.8" y1="19.8" x2="25.5" y2="25.5"/>
-                <line x1="-19.8" y1="-19.8" x2="-25.5" y2="-25.5"/>
-                <line x1="19.8" y1="-19.8" x2="25.5" y2="-25.5"/>
-                <line x1="-19.8" y1="19.8" x2="-25.5" y2="25.5"/>
-              </g>
-            </g>
+      <div className="ambient-aura"></div>
+      <div className="engine-bg">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="w-full h-full block">
+          <defs>
+            <linearGradient id="gearGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fb923c" stopOpacity="0.7"/>
+              <stop offset="50%" stopColor="#f43f5e" stopOpacity="0.6"/>
+              <stop offset="100%" stopColor="#fb923c" stopOpacity="0.7"/>
+            </linearGradient>
+            <linearGradient id="pistonGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#fb923c" stopOpacity="0.6"/>
+              <stop offset="100%" stopColor="#f43f5e" stopOpacity="0.4"/>
+            </linearGradient>
+          </defs>
 
-            <g className="gear-fast" transform="translate(116, 60)">
-              <circle r="18" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
-              <circle r="10" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
-              <circle r="4" fill="#f43f5e" strokeOpacity="0"/>
-              <g stroke="#f43f5e" strokeWidth="0.6" strokeOpacity="0.4">
-                <line x1="18" y1="0" x2="24" y2="0"/>
-                <line x1="-18" y1="0" x2="-24" y2="0"/>
-                <line x1="0" y1="18" x2="0" y2="24"/>
-                <line x1="0" y1="-18" x2="0" y2="-24"/>
-              </g>
+          <g className="gear" transform="translate(60, 60)">
+            <circle r="28" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
+            <circle r="18" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
+            <circle r="8" fill="#fb923c" strokeOpacity="0"/>
+            <g stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.4">
+              <line x1="28" y1="0" x2="36" y2="0"/>
+              <line x1="-28" y1="0" x2="-36" y2="0"/>
+              <line x1="0" y1="28" x2="0" y2="36"/>
+              <line x1="0" y1="-28" x2="0" y2="-36"/>
+              <line x1="19.8" y1="19.8" x2="25.5" y2="25.5"/>
+              <line x1="-19.8" y1="-19.8" x2="-25.5" y2="-25.5"/>
+              <line x1="19.8" y1="-19.8" x2="25.5" y2="25.5"/>
+              <line x1="-19.8" y1="19.8" x2="-25.5" y2="25.5"/>
             </g>
+          </g>
 
-            <g className="gear-slow" transform="translate(156, 60)">
-              <circle r="14" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
-              <circle r="7" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
-              <circle r="3" fill="#fb923c" strokeOpacity="0"/>
-              <g stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3">
-                <line x1="14" y1="0" x2="19" y2="0"/>
-                <line x1="-14" y1="0" x2="-19" y2="0"/>
-                <line x1="0" y1="14" x2="0" y2="19"/>
-                <line x1="0" y1="-14" x2="0" y2="-19"/>
-              </g>
+          <g className="gear-fast" transform="translate(116, 60)">
+            <circle r="18" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
+            <circle r="10" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
+            <circle r="4" fill="#f43f5e" strokeOpacity="0"/>
+            <g stroke="#f43f5e" strokeWidth="0.6" strokeOpacity="0.4">
+              <line x1="18" y1="0" x2="24" y2="0"/>
+              <line x1="-18" y1="0" x2="-24" y2="0"/>
+              <line x1="0" y1="18" x2="0" y2="24"/>
+              <line x1="0" y1="-18" x2="0" y2="-24"/>
             </g>
+          </g>
 
-            <g className="gear-slow" transform="translate(240, 35)">
-              <circle r="16" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
-              <circle r="9" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
-              <circle r="4" fill="#f43f5e" strokeOpacity="0"/>
-              <g stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.3">
-                <line x1="16" y1="0" x2="21" y2="0"/>
-                <line x1="-16" y1="0" x2="-21" y2="0"/>
-                <line x1="0" y1="16" x2="0" y2="21"/>
-                <line x1="0" y1="-16" x2="0" y2="-21"/>
-              </g>
+          <g className="gear-slow" transform="translate(156, 60)">
+            <circle r="14" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
+            <circle r="7" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
+            <circle r="3" fill="#fb923c" strokeOpacity="0"/>
+            <g stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3">
+              <line x1="14" y1="0" x2="19" y2="0"/>
+              <line x1="-14" y1="0" x2="-19" y2="0"/>
+              <line x1="0" y1="14" x2="0" y2="19"/>
+              <line x1="0" y1="-14" x2="0" y2="-19"/>
             </g>
+          </g>
 
-            <g className="gear-fast" transform="translate(280, 35)">
-              <circle r="12" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
-              <circle r="6" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
-              <circle r="2" fill="#fb923c" strokeOpacity="0"/>
+          <g className="gear-slow" transform="translate(240, 35)">
+            <circle r="16" fill="url(#gearGradient)" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.5"/>
+            <circle r="9" fill="#09090b" stroke="#f43f5e" strokeWidth="0.3" strokeOpacity="0.3"/>
+            <circle r="4" fill="#f43f5e" strokeOpacity="0"/>
+            <g stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.3">
+              <line x1="16" y1="0" x2="21" y2="0"/>
+              <line x1="-16" y1="0" x2="-21" y2="0"/>
+              <line x1="0" y1="16" x2="0" y2="21"/>
+              <line x1="0" y1="-16" x2="0" y2="-21"/>
             </g>
+          </g>
 
-            <g transform="translate(330, 70)">
-              <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
-              <rect x="-8" y="-28" className="piston" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
-              <line x1="0" y1="20" x2="0" y2="30" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3"/>
-              <ellipse cx="0" cy="30" rx="6" ry="3" fill="#fb923c" fillOpacity="0.2"/>
-            </g>
+          <g className="gear-fast" transform="translate(280, 35)">
+            <circle r="12" fill="url(#gearGradient)" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.5"/>
+            <circle r="6" fill="#09090b" stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.3"/>
+            <circle r="2" fill="#fb923c" strokeOpacity="0"/>
+          </g>
 
-            <g transform="translate(360, 70)">
-              <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#f43f5e" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
-              <rect x="-8" y="-28" className="piston-r" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
-              <line x1="0" y1="20" x2="0" y2="30" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.3"/>
-              <ellipse cx="0" cy="30" rx="6" ry="3" fill="#f43f5e" fillOpacity="0.2"/>
-            </g>
+          <g transform="translate(330, 70)">
+            <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
+            <rect x="-8" y="-28" className="piston" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
+            <line x1="0" y1="20" x2="0" y2="30" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3"/>
+            <ellipse cx="0" cy="30" rx="6" ry="3" fill="#fb923c" fillOpacity="0.2"/>
+          </g>
 
-            <g transform="translate(390, 70)">
-              <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
-              <rect x="-8" y="-28" className="piston-l" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
-              <line x1="0" y1="20" x2="0" y2="30" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3"/>
-              <ellipse cx="0" cy="30" rx="6" ry="3" fill="#fb923c" fillOpacity="0.2"/>
-            </g>
+          <g transform="translate(360, 70)">
+            <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#f43f5e" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
+            <rect x="-8" y="-28" className="piston-r" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
+            <line x1="0" y1="20" x2="0" y2="30" stroke="#f43f5e" strokeWidth="0.5" strokeOpacity="0.3"/>
+            <ellipse cx="0" cy="30" rx="6" ry="3" fill="#f43f5e" fillOpacity="0.2"/>
+          </g>
 
-            <g stroke="#fb923c" strokeWidth="0.4" strokeOpacity="0.2" strokeDasharray="4,2">
-              <line x1="340" y1="65" x2="350" y2="55"/>
-              <line x1="370" y1="65" x2="380" y2="55"/>
-              <line x1="400" y1="65" x2="410" y2="55"/>
-            </g>
+          <g transform="translate(390, 70)">
+            <rect x="-10" y="-30" width="20" height="50" fill="none" stroke="#fb923c" strokeWidth="0.8" strokeOpacity="0.3" rx="1"/>
+            <rect x="-8" y="-28" className="piston-l" width="16" height="10" rx="1" fill="url(#pistonGradient)"/>
+            <line x1="0" y1="20" x2="0" y2="30" stroke="#fb923c" strokeWidth="0.5" strokeOpacity="0.3"/>
+            <ellipse cx="0" cy="30" rx="6" ry="3" fill="#fb923c" fillOpacity="0.2"/>
+          </g>
 
-            <g stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.15">
-              <line x1="45" y1="95" x2="100" y2="95"/>
-              <line x1="130" y1="95" x2="170" y2="95"/>
-              <line x1="220" y1="95" x2="280" y2="95"/>
-            </g>
-          </svg>
-        </div>
+          <g stroke="#fb923c" strokeWidth="0.4" strokeOpacity="0.2" strokeDasharray="4,2">
+            <line x1="340" y1="65" x2="350" y2="55"/>
+            <line x1="370" y1="65" x2="380" y2="55"/>
+            <line x1="400" y1="65" x2="410" y2="55"/>
+          </g>
+
+          <g stroke="#fb923c" strokeWidth="0.3" strokeOpacity="0.15">
+            <line x1="45" y1="95" x2="100" y2="95"/>
+            <line x1="130" y1="95" x2="170" y2="95"/>
+            <line x1="220" y1="95" x2="280" y2="95"/>
+          </g>
+        </svg>
       </div>
 
       <header className="relative overflow-hidden z-10 glass-deep rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 shadow-2xl mx-auto w-full box-border">
