@@ -150,11 +150,17 @@
   50% { transform: translateY(-12px); }
 }
 
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.15; }
+}
+
 /* Apply animations */
 .animate-float { animation: float 20s ease-in-out infinite; }
 .animate-rotate-slow { animation: rotate-slow 30s linear infinite; }
 .animate-rotate-fast { animation: rotate-fast 8s linear infinite; }
 .animate-piston-move { animation: piston-move 3s ease-in-out infinite; }
+.animate-gridPulse { animation: gridPulse 8s ease-in-out infinite; }
 
 /* Positioning classes for background elements */
 .pos-center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
