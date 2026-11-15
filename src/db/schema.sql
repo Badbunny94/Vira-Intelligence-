@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS variants (
   generation_id INTEGER NOT NULL REFERENCES generations(id) ON DELETE CASCADE,
   name TEXT NOT NULL,           -- e.g., "LXI", "VXI", "ZXI", "Sport", "Limited"
   trim_level TEXT,              -- base, mid, high, premium
+  series TEXT,                  -- e.g., "Swift", "Brezza", "Creta" - model series for filtering
   fuel_type TEXT NOT NULL,      -- petrol, diesel, cng, lpg, hybrid, electric
   transmission_type TEXT NOT NULL, -- manual, amt, cvt, dct, torque_converter, automatic
   drive_type TEXT DEFAULT 'fwd', -- fwd, rwd, awd, 4wd

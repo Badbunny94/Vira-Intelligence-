@@ -31,19 +31,33 @@ const router = Router();
 router.get('/', (req, res) => {
   try {
     const params = searchQuerySchema.parse(req.query);
-    const { query, manufacturer, model, year, fuelType, transmission, engineCode, page, limit } = params;
+    const { query, manufacturer, model, year, fuelType, transmission, engineCode, page, limit, brand, series, engine_family, engine_capacity_min, engine_capacity_max, year_min, year_max } = params;
+
+    // Normalize parameter names
+    const engineFamily = engine_family;
+    const engineCapacityMin = engine_capacity_min;
+    const engineCapacityMax = engine_capacity_max;
+    const yearMin = year_min;
+    const yearMax = year_max;
 
     let results = searchVariants(query ?? '');
     const offset = (page - 1) * limit;
 
-    if (manufacturer) {
-      results = results.filter(v => v.manufacturer_name.toLowerCase().includes(manufacturer.toLowerCase()));
+    if (manufacturer || brand) {
+      const searchTerm = manufacturer || brand;
+      results = results.filter(v => v.manufacturer_name && v.manufacturer_name.toLowerCase().includes(searchTerm!.toLowerCase()));
     }
     if (model) {
-      results = results.filter(v => v.model_name.toLowerCase().includes(model.toLowerCase()));
+      results = results.filter(v => v.model_name && v.model_name.toLowerCase().includes(model.toLowerCase()));
     }
     if (year) {
-      results = results.filter(v => v.start_year <= year && (v.end_year === null || v.end_year >= year));
+      results = results.filter(v => v.start_year <= year && (v.end_year === null || (v.end_year !== null && v.end_year >= year)));
+    }
+    if (yearMin) {
+      results = results.filter(v => v.start_year >= yearMin);
+    }
+    if (yearMax) {
+      results = results.filter(v => v.end_year === null || (v.end_year !== null && v.end_year <= yearMax));
     }
     if (fuelType) {
       results = results.filter(v => v.fuel_type === fuelType);
@@ -51,12 +65,31 @@ router.get('/', (req, res) => {
     if (transmission) {
       results = results.filter(v => v.transmission_type === transmission);
     }
-    if (engineCode) {
+    if (series) {
+      results = results.filter(v => (v as any).series === series);
+    }
+    if (engineFamily || engineCode) {
       results = results.filter(v => {
         const fitments = getEngineFitments(v.id);
-        return fitments.some((f: any) => f.engine_code?.toLowerCase().includes(engineCode.toLowerCase()));
-    });
-  } 
+        const engine = fitments?.[0];
+        const matchesFamily = engineFamily ? engine?.family?.toLowerCase().includes(engineFamily.toLowerCase()) : true;
+        const matchesCode = engineCode ? engine?.code?.toLowerCase().includes(engineCode.toLowerCase()) : true;
+        return matchesFamily && matchesCode;
+      });
+    }
+    if (engineCapacityMin) {
+      results = results.filter(v => {
+        const fitments = getEngineFitments(v.id);
+        return fitments.some((f: any) => f.displacement_cc >= engineCapacityMin);
+      });
+    }
+    if (engineCapacityMax) {
+      results = results.filter(v => {
+        const fitments = getEngineFitments(v.id);
+        return fitments.some((f: any) => f.displacement_cc <= engineCapacityMax);
+      });
+    }
+
     const total = results.length;
     const paginated = results.slice(offset, offset + limit);
 

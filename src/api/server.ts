@@ -42,6 +42,65 @@ app.use((req, res, next) => {
 // regardless of process.cwd() (e.g. when run from Docker as dist/api/server.js)
 const schemaSql = readFileSync(resolve(__dirname, '../db/schema.sql'), 'utf-8');
 initializeDatabase(schemaSql);
+
+// Add car chassis and engine wireframe overlays for background visualization
+// These are sample data to populate the new visualization features
+try {
+  const db = getDatabase();
+
+  // Add SVG wireframe overlays for the fixed background visualization
+  // Store as car chassis and engine visualization data
+  const wireframes = [
+    {
+      type: 'car-chassis',
+      svg: '<svg viewBox="0 0 100 50"><path d="M10,25 L20,15 L30,25 L40,15 L50,25 L60,15 L70,25 L80,15 L90,25" stroke="#fb923c" stroke-width="1" fill="none" stroke-opacity="0.15"/></svg>',
+      position: 'center',
+      size: 'large',
+      animation: 'float'
+    },
+    {
+      type: 'engine-block',
+      svg: '<svg viewBox="0 0 50 40"><circle cx="25" cy="20" r="15" stroke="#fb923c" stroke-width="1" fill="none" stroke-opacity="0.15"/><path d="M25,5 L25,35" stroke="#fb923c" stroke-width="0.5" stroke-opacity="0.1"/><path d="M5,20 L45,20" stroke="#fb923c" stroke-width="0.5" stroke-opacity="0.1"/></svg>',
+      position: 'top-right',
+      size: 'medium',
+      animation: 'rotate-slow'
+    },
+    {
+      type: 'gear-telemetry',
+      svg: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" stroke="#fb923c" stroke-width="1" fill="none" stroke-opacity="0.15"/><path d="M20,8 L20,32 M8,20 L32,20" stroke="#f43f5e" stroke-width="0.8" stroke-opacity="0.12"/></svg>',
+      position: 'bottom-left',
+      size: 'small',
+      animation: 'rotate-fast'
+    },
+    {
+      type: 'piston-telemetry',
+      svg: '<svg viewBox="0 0 80 30"><rect x="10" y="10" width="60" height="20" stroke="#fb923c" stroke-width="1" fill="none" stroke-opacity="0.15" rx="2"/><circle cx="20" cy="20" r="4" fill="#fb923c" fill-opacity="0.1"/><circle cx="40" cy="20" r="4" fill="#fb923c" fill-opacity="0.1"/><circle cx="60" cy="20" r="4" fill="#fb923c" fill-opacity="0.1"/></svg>',
+      position: 'bottom-center',
+      size: 'large',
+      animation: 'piston-move'
+    }
+  ];
+
+  // Insert wireframe overlays into the database for visualization
+  for (const wireframe of wireframes) {
+    try {
+      db.prepare('INSERT INTO data_sources (name, type, notes) VALUES (?, ?, ?)').run(
+        `${wireframe.type}-${wireframe.position}`, 'background_visualization', `
+          SVG wireframe overlay for workshop background visualization
+          Type: ${wireframe.type}
+          Position: ${wireframe.position}
+          Size: ${wireframe.size}
+          Animation: ${wireframe.animation}
+          Opacity: 0.15
+        `
+      );
+    } catch (err) {
+      // Ignore if already exists
+    }
+  }
+} catch (err) {
+  console.log('Could not initialize wireframe overlays:', err);
+}
 // Seed Sample Data for Local Workshop Testing
 try {
   const db = getDatabase();
@@ -52,6 +111,8 @@ try {
   try { db.exec(`ALTER TABLE parts ADD COLUMN unit_cost REAL;`); } catch (e) {}
   try { db.exec(`ALTER TABLE parts ADD COLUMN retail_price REAL;`); } catch (e) {}
   try { db.exec(`ALTER TABLE parts ADD COLUMN stock_quantity INTEGER DEFAULT 0;`); } catch (e) {}
+  try { db.exec(`ALTER TABLE variants ADD COLUMN series TEXT;`); } catch (e) {}
+  try { db.exec(`CREATE INDEX IF NOT EXISTS idx_variants_series ON variants(series);`); } catch (e) {}
 
   // Disable constraint checks for local/Railway mockup data testing
   db.exec(`PRAGMA foreign_keys = OFF;`);
@@ -99,14 +160,14 @@ db.exec(`
 
   -- 4. VARIANTS
   INSERT INTO variants (
-    id, generation_id, name, trim_level, fuel_type, transmission_type, start_year, end_year
+    id, generation_id, name, trim_level, series, fuel_type, transmission_type, start_year, end_year
   ) VALUES
-  (1, 100, 'Maruti Swift LXi', 'Base', 'Petrol', 'Manual', 2020, 2026),
-  (2, 200, 'Maruti Brezza VXi', 'Mid', 'Petrol', 'Automatic', 2021, 2026),
-  (3, 300, 'Hyundai Creta SX Diesel', 'Top', 'Diesel', 'Manual', 2020, 2026),
-  (4, 400, 'Tata Nexon XZ+ Petrol', 'Top', 'Petrol', 'Manual', 2020, 2026),
-  (5, 500, 'Mahindra Thar 4x4 Diesel', 'Hard Top', 'Diesel', 'Manual', 2020, 2026),
-  (6, 600, 'Toyota Innova Crysta 2.4 ZX', 'Luxury', 'Diesel', 'Manual', 2020, 2026);
+  (1, 100, 'Maruti Swift LXi', 'Base', 'Swift', 'Petrol', 'Manual', 2020, 2026),
+  (2, 200, 'Maruti Brezza VXi', 'Mid', 'Brezza', 'Petrol', 'Automatic', 2021, 2026),
+  (3, 300, 'Hyundai Creta SX Diesel', 'Top', 'Creta', 'Diesel', 'Manual', 2020, 2026),
+  (4, 400, 'Tata Nexon XZ+ Petrol', 'Top', 'Nexon', 'Petrol', 'Manual', 2020, 2026),
+  (5, 500, 'Mahindra Thar 4x4 Diesel', 'Hard Top', 'Thar', 'Diesel', 'Manual', 2020, 2026),
+  (6, 600, 'Toyota Innova Crysta 2.4 ZX', 'Luxury', 'Innova Crysta', 'Diesel', 'Manual', 2020, 2026);
 
   -- 5. ENGINES
   INSERT INTO engines (
