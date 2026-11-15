@@ -1,0 +1,18 @@
+[build]
+# Use Node.js 20 for building
+node_version = "20"
+
+# Install dependencies
+install = "npm ci"
+
+# Build command
+build = "npm run build"
+
+[start]
+# Start command
+cmd = "node dist/api/server.js"
+
+[variables]
+# Production environment variables
+NODE_ENV = "production"
+PORT = "8080"
