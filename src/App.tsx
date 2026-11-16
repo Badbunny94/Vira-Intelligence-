@@ -34,11 +34,12 @@ export default function App() {
       if (filterCcMin && parseInt(part.engine_cc.replace(' cc', '')) < parseInt(filterCcMin)) return false;
 
       // Year range filter
-      const partStartYear = parseInt(part.model_years.split('-')[0]);
-      const partEndYear = parseInt(part.model_years.split('-')[1]);
+      const years = part.model_years.split(/[-–]/);
+      const partStartYear = parseInt(years[0]);
+      const partEndYear = parseInt(years[1] || years[0]);
       const minYear = filterYearMin ? parseInt(filterYearMin) : 2010;
       const maxYear = filterYearMax ? parseInt(filterYearMax) : 2026;
-      if (!(partStartYear >= minYear && partEndYear <= maxYear)) return false;
+      if (!(partStartYear <= maxYear && partEndYear >= minYear)) return false;
 
       return true;
     });
