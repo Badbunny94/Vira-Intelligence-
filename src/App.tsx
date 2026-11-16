@@ -81,22 +81,23 @@ export default function App() {
               className="w-full bg-black/40 border border-white/10 rounded-2xl py-4 px-5 text-white font-mono text-sm placeholder-zinc-500 outline-none focus:border-rose-500/50 transition-all mb-6"
             />
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-2">
-            <select value={filterBrand} onChange={(e) => setFilterBrand(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50">
-              <option value="">ALL BRANDS</option>
-              {Array.from(new Set(partsDatabase.map(p => p.brand))).map(b => <option key={b} value={b}>{b.replace('_', ' ').toUpperCase()}</option>)}
-            </select>
-            <select value={filterFuelType} onChange={(e) => setFilterFuelType(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50">
-              <option value="">ALL FUEL</option>
-              <option value="Petrol">PETROL</option>
-              <option value="Diesel">DIESEL</option>
-              <option value="Hybrid">HYBRID</option>
-              <option value="CNG">CNG</option>
-              <option value="Electric">ELECTRIC</option>
-            </select>
-            <input type="number" placeholder="Year Min" value={filterYearMin} onChange={(e) => setFilterYearMin(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
-            <input type="number" placeholder="Year Max" value={filterYearMax} onChange={(e) => setFilterYearMax(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
-            <input type="number" placeholder="CC Min" value={filterCcMin} onChange={(e) => setFilterCcMin(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
-            <button onClick={clearFilters} className="bg-white/5 border border-white/10 text-zinc-400 hover:text-white font-mono text-xs rounded-xl hover:border-rose-500 transition-all">RESET</button>
+              <select value={filterBrand} onChange={(e) => setFilterBrand(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50">
+                <option value="">ALL BRANDS</option>
+                {Array.from(new Set(partsDatabase.map(p => p.brand))).map(b => <option key={b} value={b}>{b.replace('_', ' ').toUpperCase()}</option>)}
+              </select>
+              <select value={filterFuelType} onChange={(e) => setFilterFuelType(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50">
+                <option value="">ALL FUEL</option>
+                <option value="Petrol">PETROL</option>
+                <option value="Diesel">DIESEL</option>
+                <option value="Hybrid">HYBRID</option>
+                <option value="CNG">CNG</option>
+                <option value="Electric">ELECTRIC</option>
+              </select>
+              <input type="number" placeholder="Year Min" value={filterYearMin} onChange={(e) => setFilterYearMin(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
+              <input type="number" placeholder="Year Max" value={filterYearMax} onChange={(e) => setFilterYearMax(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
+              <input type="number" placeholder="CC Min" value={filterCcMin} onChange={(e) => setFilterCcMin(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none" />
+              <button onClick={clearFilters} className="bg-white/5 border border-white/10 text-zinc-400 hover:text-white font-mono text-xs rounded-xl hover:border-rose-500 transition-all">RESET</button>
+            </div>
           </div>
         </section>
 
