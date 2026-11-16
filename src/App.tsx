@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
+import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase';
 import AiAgentWidget from './components/AiAgentWidget';
 import TelemetryBackground from './components/TelemetryBackground';
@@ -9,42 +9,26 @@ export default function App() {
   const [user, setUser] = useState<any>(null);
   const [loadingUser, setLoadingUser] = useState(true);
 
-  // Search state
+  // Search & Catalog state
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-  const [searchLoading, setSearchLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchMode, setSearchMode] = useState<'smart' | 'basic'>('smart');
-  const [priceRange, setPriceRange] = useState<{min: string, max: string}>({min: '', max: ''});
-  const [compatibilityFilter, setCompatibilityFilter] = useState<'all' | 'verified' | 'flagged'>('all');
 
-  // Filter state (simplified)
+  // Filters state
   const [filterManufacturer, setFilterManufacturer] = useState('');
-  const [filterModel, setFilterModel] = useState('');
   const [filterSeries, setFilterSeries] = useState('');
   const [filterEngineFamily, setFilterEngineFamily] = useState('');
-  const [filterEngineCode, setFilterEngineCode] = useState('');
+  const [filterYearMin, setFilterYearMin] = useState('');
+  const [filterYearMax, setFilterYearMax] = useState('');
   const [filterEngineMin, setFilterEngineMin] = useState('');
   const [filterEngineMax, setFilterEngineMax] = useState('');
   const [filterFuelType, setFilterFuelType] = useState('');
   const [filterTransmission, setFilterTransmission] = useState('');
-  const [filterYearMin, setFilterYearMin] = useState('');
-  const [filterYearMax, setFilterYearMax] = useState('');
 
   // Accordion state
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [expandedDetails, setExpandedDetails] = useState<Record<number, any>>({});
   const [loadingDetails, setLoadingDetails] = useState<Record<number, boolean>>({});
-
-  // Telemetry HUD (demo values)
-  const [rpm, setRpm] = useState(5350);
-  const [temp, setTemp] = useState(91.2);
-  const [pressure, setPressure] = useState(2.5);
-
-  // Overlays
-  const [telemetryOverlays, setTelemetryOverlays] = useState<any[]>([]);
 
   // Auth listener
   useEffect(() => {
@@ -53,16 +37,6 @@ export default function App() {
       setLoadingUser(false);
     });
     return () => unsub();
-  }, []);
-
-  // Simulated RPM/Temp updates
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRpm(Math.floor(5200 + Math.random() * 350));
-      setTemp(Number((91 + Math.random() * 1.5).toFixed(1)));
-      setPressure(Number((2.5 + Math.random() * 0.1 - 0.05).toFixed(2)));
-    }, 1200);
-    return () => clearInterval(timer);
   }, []);
 
   // Load initial catalog
@@ -79,20 +53,6 @@ export default function App() {
     };
     load();
     return () => { cancelled = true; };
-  }, []);
-
-  // Load overlays
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('/api/overlays');
-        const data = await res.json();
-        setTelemetryOverlays(Array.isArray(data) ? data : data.data || []);
-      } catch (e) {
-        console.error('overlays load error', e);
-      }
-    };
-    load();
   }, []);
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -131,402 +91,316 @@ export default function App() {
     }
   };
 
+  const clearFilters = () => {
+    setFilterManufacturer('');
+    setFilterSeries('');
+    setFilterEngineFamily('');
+    setFilterYearMin('');
+    setFilterYearMax('');
+    setFilterEngineMin('');
+    setFilterEngineMax('');
+    setFilterFuelType('');
+    setFilterTransmission('');
+  };
+
   return (
-    <div className="relative z-10 bg-[#09090b]/85 backdrop-blur-sm min-h-screen">
-      {/* Telemetry Background - Fixed at bottom */}
+    <div className="relative min-h-screen text-slate-100 font-sans selection:bg-rose-500/30">
+      {/* Background Component */}
       <TelemetryBackground />
 
-      {/* Main Content - Stacked vertically with standard flex layout */}
-      <main className="relative z-10 flex-1 flex flex-col min-h-screen space-y-6 p-6">
-        {/* Search Bar - Stacked normally */}
-        <div className="search-bar-glow glass-deep rounded-2xl p-4 border border-white/10 w-full max-w-4xl mx-auto">
-          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center mb-4">
-            <div className="relative flex-1 min-w-0 search-input-wrap">
-              <span className="absolute left-5 top-1/2 -translate-y-1/2 font-mono text-xs text-zinc-500 pointer-events-none z-10">SEARCH UNIVERSAL</span>
+      {/* Main Container */}
+      <main className="relative z-10 min-h-screen flex flex-col p-4 sm:p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
+
+        {/* Header / Brand */}
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-rose-400 bg-clip-text text-transparent font-mono">
+              VIRA INTELLIGENCE
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-400 font-mono mt-1">
+              Vehicle Telemetry & OEM Parts Catalog System
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              LIVE DATA STREAM
+            </span>
+          </div>
+        </header>
+
+        {/* Search Panel */}
+        <section className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6 relative overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent">
+          <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4 mb-6">
+            <div className="relative flex-1">
               <input
                 type="text"
-                placeholder="Search vehicles, engines, parts... (e.g., Swift, K12N, 1197cc, oil filter, 16510M68K00)"
+                placeholder="Search vehicles, engines, OEM part numbers... (e.g., Swift, K12N, 1197cc, 16510M68K00)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full bg-transparent border-none py-4 pl-18 pr-4 text-white font-mono text-base outline-none focus:ring-0"
-                autoComplete="off"
+                className="w-full bg-black/40 border border-white/10 rounded-2xl py-4 px-5 text-white font-mono text-sm placeholder-zinc-500 outline-none focus:border-rose-500/50 focus:ring-2 focus:ring-rose-500/20 transition-all"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full sm:min-w-[180px] h-14 btn-sunset text-white border-none rounded-xl px-4 sm:px-8 font-mono font-black text-xs cursor-pointer tracking-wider transition-all whitespace-nowrap"
+              className="bg-gradient-to-r from-rose-500 to-orange-500 text-white font-mono font-bold text-xs uppercase tracking-wider px-8 py-4 rounded-2xl shadow-lg shadow-rose-500/25 hover:opacity-95 transition-all disabled:opacity-50 shrink-0 cursor-pointer"
             >
-              {loading ? 'QUERYING...' : 'EXECUTE QUERY'}
+              {loading ? 'Searching...' : 'Search Catalog'}
             </button>
           </form>
 
-          {/* Advanced Filters Grid - Stacked normally */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-white/10">
-            <div className="relative min-w-0">
-              <label className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500 pointer-events-none">BRAND</label>
+          {/* Advanced Filter Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3 pt-6 border-t border-white/10">
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">BRAND</label>
               <select
                 value={filterManufacturer}
                 onChange={(e) => setFilterManufacturer(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 pl-16 pr-3 rounded-xl outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 appearance-none cursor-pointer"
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50 cursor-pointer"
               >
-                <option value="">All Brands</option>
-                <option value="Maruti Suzuki">Maruti Suzuki</option>
-                <option value="Hyundai">Hyundai</option>
-                <option value="Tata Motors">Tata Motors</option>
-                <option value="Mahindra">Mahindra</option>
-                <option value="Toyota">Toyota</option>
+                <option value="" className="bg-zinc-900">All Brands</option>
+                <option value="Maruti Suzuki" className="bg-zinc-900">Maruti Suzuki</option>
+                <option value="Hyundai" className="bg-zinc-900">Hyundai</option>
+                <option value="Tata Motors" className="bg-zinc-900">Tata Motors</option>
+                <option value="Mahindra" className="bg-zinc-900">Mahindra</option>
+                <option value="Toyota" className="bg-zinc-900">Toyota</option>
               </select>
             </div>
 
-            <div className="relative min-w-0">
-              <label className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500 pointer-events-none">SERIES</label>
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">SERIES</label>
               <select
                 value={filterSeries}
                 onChange={(e) => setFilterSeries(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 pl-16 pr-3 rounded-xl outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 appearance-none cursor-pointer"
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50 cursor-pointer"
               >
-                <option value="">All Series</option>
-                <option value="Swift">Swift</option>
-                <option value="Brezza">Brezza</option>
-                <option value="Creta">Creta</option>
-                <option value="Nexon">Nexon</option>
-                <option value="Thar">Thar</option>
-                <option value="Innova Crysta">Innova Crysta</option>
+                <option value="" className="bg-zinc-900">All Series</option>
+                <option value="Swift" className="bg-zinc-900">Swift</option>
+                <option value="Brezza" className="bg-zinc-900">Brezza</option>
+                <option value="Creta" className="bg-zinc-900">Creta</option>
+                <option value="Nexon" className="bg-zinc-900">Nexon</option>
+                <option value="Thar" className="bg-zinc-900">Thar</option>
+                <option value="Innova Crysta" className="bg-zinc-900">Innova Crysta</option>
               </select>
             </div>
 
-            <div className="relative min-w-0">
-              <label className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500 pointer-events-none">ENG FAMILY</label>
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">ENG FAMILY</label>
               <select
                 value={filterEngineFamily}
                 onChange={(e) => setFilterEngineFamily(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 pl-20 pr-3 rounded-xl outline-none focus:border-[#fb923c] focus:ring-1 focus:ring-[#fb923c]/50 appearance-none cursor-pointer"
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50 cursor-pointer"
               >
-                <option value="">All Families</option>
-                <option value="K-Series">K-Series</option>
-                <option value="U-Series">U-Series</option>
-                <option value="Revotron">Revotron</option>
-                <option value="mHawk">mHawk</option>
-                <option value="GD">GD</option>
+                <option value="" className="bg-zinc-900">All Families</option>
+                <option value="K-Series" className="bg-zinc-900">K-Series</option>
+                <option value="U-Series" className="bg-zinc-900">U-Series</option>
+                <option value="Revotron" className="bg-zinc-900">Revotron</option>
+                <option value="mHawk" className="bg-zinc-900">mHawk</option>
+                <option value="GD" className="bg-zinc-900">GD</option>
               </select>
             </div>
 
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="font-mono text-[10px] text-zinc-500 shrink-0">YEAR:</span>
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">FUEL</label>
+              <select
+                value={filterFuelType}
+                onChange={(e) => setFilterFuelType(e.target.value)}
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50 cursor-pointer"
+              >
+                <option value="" className="bg-zinc-900">All Fuel</option>
+                <option value="Petrol" className="bg-zinc-900">Petrol</option>
+                <option value="Diesel" className="bg-zinc-900">Diesel</option>
+                <option value="CNG" className="bg-zinc-900">CNG</option>
+                <option value="Hybrid" className="bg-zinc-900">Hybrid</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">TRANS</label>
+              <select
+                value={filterTransmission}
+                onChange={(e) => setFilterTransmission(e.target.value)}
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50 cursor-pointer"
+              >
+                <option value="" className="bg-zinc-900">All Trans</option>
+                <option value="Manual" className="bg-zinc-900">Manual</option>
+                <option value="Automatic" className="bg-zinc-900">Automatic</option>
+                <option value="AMT" className="bg-zinc-900">AMT</option>
+                <option value="CVT" className="bg-zinc-900">CVT</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">YEAR</label>
               <input
                 type="number"
                 placeholder="Min"
                 value={filterYearMin}
                 onChange={(e) => setFilterYearMin(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 px-2 rounded-xl outline-none focus:border-[#fb923c]"
-              />
-              <span className="text-zinc-500 font-mono text-xs">–</span>
-              <input
-                type="number"
-                placeholder="Max"
-                value={filterYearMax}
-                onChange={(e) => setFilterYearMax(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 px-2 rounded-xl outline-none focus:border-[#fb923c]"
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="font-mono text-[10px] text-zinc-500 shrink-0">CC:</span>
+            <div>
+              <label className="block text-[10px] font-mono text-zinc-400 mb-1">CC MIN</label>
               <input
                 type="number"
                 placeholder="Min CC"
                 value={filterEngineMin}
                 onChange={(e) => setFilterEngineMin(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 px-2 rounded-xl outline-none focus:border-[#fb923c]"
-              />
-              <span className="text-zinc-500 font-mono text-xs">–</span>
-              <input
-                type="number"
-                placeholder="Max CC"
-                value={filterEngineMax}
-                onChange={(e) => setFilterEngineMax(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 px-2 rounded-xl outline-none focus:border-[#fb923c]"
+                className="w-full bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50"
               />
             </div>
 
-            <div className="relative min-w-0">
-              <label className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500 pointer-events-none">FUEL</label>
-              <select
-                value={filterFuelType}
-                onChange={(e) => setFilterFuelType(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 pl-12 pr-3 rounded-xl outline-none focus:border-[#fb923c] appearance-none cursor-pointer"
+            <div className="flex items-end">
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="w-full h-[38px] bg-white/5 border border-white/10 text-zinc-400 hover:text-white font-mono text-xs rounded-xl hover:border-rose-500/50 transition-all cursor-pointer"
               >
-                <option value="">All Fuel</option>
-                <option value="Petrol">Petrol</option>
-                <option value="Diesel">Diesel</option>
-                <option value="CNG">CNG</option>
-                <option value="Hybrid">Hybrid</option>
-                <option value="Electric">Electric</option>
-              </select>
+                CLEAR
+              </button>
             </div>
-
-            <div className="relative min-w-0">
-              <label className="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500 pointer-events-none">TRANS</label>
-              <select
-                value={filterTransmission}
-                onChange={(e) => setFilterTransmission(e.target.value)}
-                className="w-full bg-zinc-900/90 border border-white/10 text-white font-mono text-xs py-2.5 pl-14 pr-3 rounded-xl outline-none focus:border-[#fb923c] appearance-none cursor-pointer"
-              >
-                <option value="">All Trans</option>
-                <option value="Manual">Manual</option>
-                <option value="Automatic">Automatic</option>
-                <option value="AMT">AMT</option>
-                <option value="CVT">CVT</option>
-                <option value="DCT">DCT</option>
-              </select>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setFilterManufacturer('');
-                setFilterModel('');
-                setFilterSeries('');
-                setFilterEngineFamily('');
-                setFilterEngineCode('');
-                setFilterEngineMin('');
-                setFilterEngineMax('');
-                setFilterFuelType('');
-                setFilterTransmission('');
-                setFilterYearMin('');
-                setFilterYearMax('');
-              }}
-              className="w-full h-10 glass-card text-zinc-400 border border-white/10 rounded-xl px-3 font-mono font-bold text-xs cursor-pointer hover:text-white hover:border-[#fb923c]/50 transition-all whitespace-nowrap"
-            >
-              CLEAR FILTERS
-            </button>
           </div>
-        </div>
+        </section>
 
-        {/* Live Search Results Dropdown - Stacked normally */}
-        {(searchResults.length > 0 || (searchQuery && !searchLoading)) && (
-          <div className="mt-3 glass-deep rounded-2xl border border-white/10 overflow-hidden shadow-2xl max-h-[60vh] overflow-y-auto animate-fadeIn w-full max-w-4xl mx-auto">
-            {searchLoading && (
-              <div className="p-6 text-center text-zinc-400 font-mono text-xs animate-pulse">
-                // SCANNING TELEMETRY DATABASE...
-              </div>
-            )}
-            {searchResults.map((result: any, idx: number) => (
-              <div key={idx} className="search-result-card p-4 sm:p-5 border-t border-white/5 hover:bg-zinc-900/50 transition-all cursor-pointer">
-                {result.result_type === 'vehicle' && (
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="m-0 text-base sm:text-lg font-mono font-bold text-white tracking-wide truncate">
-                        {result.manufacturer_name} {result.model_name}
-                      </h4>
-                      <span className="text-[9px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono whitespace-nowrap">
-                        {result.generation_name}
-                      </span>
-                      <span className="text-[9px] px-2 py-0.5 glass-card text-cyan-400 rounded font-mono whitespace-nowrap">
-                        {result.variant_name}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-4 sm:gap-6 text-xs font-mono text-zinc-400">
-                      <span>TRIM: <strong className="text-white">{result.trim_level}</strong></span>
-                      <span>YEARS: <strong className="text-white">{result.model_years}</strong></span>
-                      <span>FUEL: <strong className="text-white">{result.fuel_type}</strong></span>
-                      <span>TRANS: <strong className="text-white">{result.transmission_type}</strong></span>
-                      {result.engine_capacity_cc && (
-                        <span>ENGINE: <strong className="text-white">{result.engine_capacity_cc} cc ({result.engine_capacity_l}L)</strong></span>
-                      )}
-                      {result.max_power_ps && (
-                        <span>POWER: <strong className="text-white">{result.max_power_ps} PS</strong></span>
-                      )}
-                    </div>
-                    {result.parts && result.parts.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-white/10 space-y-2">
-                        <div className="text-[10px] font-mono text-[#fb923c] tracking-wider">COMPATIBLE PARTS</div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {result.parts.map((p: any, pi: number) => (
-                            <div key={pi} className="glass-card p-2.5 rounded-lg text-xs font-mono flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
-                              <div className="flex-1 min-w-0">
-                                <span className="text-zinc-200 font-medium truncate block">{p.part_name}</span>
-                                <span className="text-zinc-500 font-[10px]">OEM: {p.oem_part_number}</span>
-                              </div>
-                              <span className="text-[#fb923c] font-bold shrink-0">₹{p.retail_price}</span>
-                            </div>
-                          ))}
+        {/* Catalog Stream */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between px-2">
+            <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-rose-400/90">
+              // VEHICLE CATALOG RESULTS ({results.length})
+            </h2>
+          </div>
+
+          {results.length === 0 ? (
+            <div className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-12 text-center relative overflow-hidden">
+              <p className="text-zinc-500 font-mono text-xs tracking-wider uppercase">
+                No matching telemetry records found. Execute query above.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {results.map((item) => {
+                const isExpanded = expandedId === item.id;
+                const details = expandedDetails[item.id];
+                const isLoadingDetail = loadingDetails[item.id];
+
+                return (
+                  <div
+                    key={item.id}
+                    className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl relative overflow-hidden transition-all duration-300 before:absolute before:inset-x-0 before:top-0 before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent"
+                  >
+                    {/* Header */}
+                    <div
+                      onClick={() => toggleAccordion(item.id)}
+                      className="p-6 cursor-pointer hover:bg-white/[0.02] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className="text-lg font-bold font-mono text-white tracking-wide">
+                            {item.manufacturer_name || 'Vehicle'} {item.model_name || item.name}
+                          </h3>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                            ID: {item.id}
+                          </span>
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            PARTS VERIFIED
+                          </span>
                         </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-xs font-mono text-zinc-400 pt-2">
+                          <div>BRAND: <strong className="text-white block">{item.manufacturer_name || 'N/A'}</strong></div>
+                          <div>MODEL: <strong className="text-white block">{item.model_name || item.name}</strong></div>
+                          <div>SERIES: <strong className="text-white block">{item.series || 'N/A'}</strong></div>
+                          <div>ENG FAMILY: <strong className="text-cyan-400 block">{item.engine_family || 'K-Series'}</strong></div>
+                          <div>ENG CC: <strong className="text-white block">{item.engine_cc || 1197} cc</strong></div>
+                          <div>YEARS: <strong className="text-white block">{item.start_year || 2018} - {item.end_year || 'PRESENT'}</strong></div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="bg-gradient-to-r from-rose-500 to-orange-500 text-white font-mono font-bold text-xs px-6 py-3 rounded-2xl shadow-lg shadow-rose-500/25 hover:opacity-95 transition-all shrink-0 cursor-pointer self-start md:self-center"
+                      >
+                        {isExpanded ? 'CLOSE TELEMETRY ▲' : 'VIEW PART INTEL ▼'}
+                      </button>
+                    </div>
+
+                    {/* Expanded Detail Panel */}
+                    {isExpanded && (
+                      <div className="p-6 border-t border-white/10 bg-black/30 space-y-6 animate-fadeIn">
+                        {isLoadingDetail ? (
+                          <div className="py-8 text-center text-rose-400 font-mono text-xs animate-pulse">
+                            LOADING VEHICLE TELEMETRY & COMPATIBLE PARTS...
+                          </div>
+                        ) : details ? (
+                          <div className="space-y-6">
+                            {/* Specs Box */}
+                            <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5">
+                              <h4 className="text-xs font-mono font-bold text-rose-400 mb-3 tracking-wider uppercase">
+                                // VEHICLE SPECIFICATIONS
+                              </h4>
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-zinc-400">
+                                <div>MANUFACTURER: <span className="text-white font-bold block mt-1">{details.manufacturer_name || 'Maruti Suzuki'}</span></div>
+                                <div>MODEL YEARS: <span className="text-white font-bold block mt-1">{details.model_years || 'Present'}</span></div>
+                                <div>TRIM LEVEL: <span className="text-white font-bold block mt-1">{details.trim_level || 'Standard'}</span></div>
+                                <div>FUEL / TRANS: <span className="text-white font-bold block mt-1">{details.fuel_type || 'Petrol'} / {details.transmission_type || 'Manual'}</span></div>
+                                <div>DISPLACEMENT: <span className="text-white font-bold block mt-1">{details.engine_cc || 1197} cc</span></div>
+                                <div>MAX POWER: <span className="text-white font-bold block mt-1">{details.power || 88} PS</span></div>
+                                <div>DRIVE TYPE: <span className="text-white font-bold block mt-1">{details.drive_type || 'FWD'}</span></div>
+                                <div>GENERATION: <span className="text-white font-bold block mt-1">{details.generation_name || 'Current'}</span></div>
+                              </div>
+                            </div>
+
+                            {/* Parts & AI Assistant Grid */}
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                              {/* Parts List */}
+                              <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 flex flex-col">
+                                <h4 className="text-xs font-mono font-bold text-rose-400 mb-3 tracking-wider uppercase">
+                                  // COMPATIBLE PARTS ({details.parts?.length || 0} ITEMS)
+                                </h4>
+                                <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-2">
+                                  {details.parts && details.parts.length > 0 ? (
+                                    details.parts.map((part: any, pIdx: number) => (
+                                      <div key={pIdx} className="bg-white/[0.03] border border-white/10 p-3 rounded-xl flex items-center justify-between text-xs font-mono">
+                                        <div className="min-w-0 flex-1 pr-3">
+                                          <span className="text-zinc-200 font-semibold block truncate">{part.part_name}</span>
+                                          <span className="text-zinc-500 text-[10px]">OEM: {part.oem_part_number}</span>
+                                        </div>
+                                        <span className="text-rose-400 font-bold text-sm shrink-0">
+                                          ₹{part.retail_price}
+                                        </span>
+                                      </div>
+                                    ))
+                                  ) : (
+                                    <div className="text-zinc-500 font-mono text-xs p-4">
+                                      No catalog parts found for this model.
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* AI Assistant Widget */}
+                              <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 flex flex-col min-h-[380px]">
+                                <AiAgentWidget />
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="py-4 text-rose-400 font-mono text-xs">
+                            Failed to load vehicle details.
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
-                )}
-                {result.result_type === 'part' && (
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="text-white font-mono font-bold text-base truncate">{result.part_name}</h4>
-                        {result.compatibility_status && (
-                          <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold whitespace-nowrap ${
-                            result.compatibility_status === 'Verified'
-                              ? 'bg-[#fb923c]/20 text-[#fb923c]'
-                              : 'bg-[#f43f5e]/20 text-[#f43f5e]'
-                          }`}>
-                            {result.compatibility_status}
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-zinc-500 font-mono text-xs mt-0.5">
-                        OEM: {result.oem_part_number} • {result.category} • {result.brand}
-                      </div>
-                      {result.fits && result.fits.length > 0 && (
-                        <div className="text-xs text-cyan-400 font-mono mt-1">
-                          Fits: {result.fits.map((f: any) => `${f.manufacturer_name} ${f.model_name}`).join(', ')}
-                        </div>
-                      )}
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="text-[#fb923c] font-bold text-lg">₹{result.retail_price}</span>
-                      <div className="text-zinc-500 text-[10px]">Stock: {result.stock_quantity || 'N/A'}</div>
-                    </div>
-                  </div>
-                )}
-                {result.result_type === 'engine' && (
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="text-white font-mono font-bold text-base truncate">{result.code} ({result.family || 'Engine'})</h4>
-                        <span className="text-[9px] px-2 py-0.5 glass-card text-cyan-400 rounded font-mono whitespace-nowrap">
-                          {result.manufacturer}
-                        </span>
-                      </div>
-                      <div className="text-zinc-500 font-mono text-xs mt-0.5">
-                        {result.displacement_cc}cc • {result.aspiration?.replace('_', ' ')} • {result.fuel_system}
-                      </div>
-                      {result.fits && result.fits.length > 0 && (
-                        <div className="text-xs text-cyan-400 font-mono mt-1">
-                          Fits: {result.fits.map((f: any) => `${f.manufacturer_name} ${f.model_name}`).join(', ')}
-                        </div>
-                      )}
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="text-[#fb923c] font-bold text-sm">{result.max_power_ps} PS</span>
-                      <div className="text-zinc-500 text-[10px]">{result.displacement_cc} cc</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Results Stream with Inline Accordion - Stacked normally */}
-        {results.length === 0 ? (
-          <div className="flex-1 glass-card rounded-xl flex flex-col items-center justify-center p-8 sm:p-16 min-h-[350px] gap-4 w-full max-w-4xl mx-auto">
-            <div className="w-11 h-11 rounded-xl glass-card flex items-center justify-center font-mono text-sm text-zinc-500">00</div>
-            <p className="text-zinc-500 font-mono text-xs tracking-widest uppercase m-0 text-center">
-              No telemetry records initialized. Execute query above to load database stream.
-            </p>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-3 sm:gap-4 w-full max-w-4xl mx-auto">
-            {results.map((item) => {
-              const isExpanded = expandedId === item.id;
-              const details = expandedDetails[item.id];
-              const isLoadingDetail = loadingDetails[item.id];
-
-              return (
-                <React.Fragment key={item.id}>
-                  {/* Vehicle Card Header */}
-                  <div
-                    onClick={() => toggleAccordion(item.id)}
-                    className={`glass-card p-4 sm:p-5 cursor-pointer flex flex-col items-stretch box-border transition-all hover:bg-zinc-900/90 rounded-xl ${isExpanded ? 'border-b-[#fb923c]/50' : ''}`}
-                  >
-                    <div className="w-full mb-3 sm:mb-0">
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h3 className="m-0 text-base sm:text-lg font-mono font-bold text-white tracking-wide truncate">
-                          {item.manufacturer_name || 'Vehicle'} {item.model_name || item.name}
-                        </h3>
-                        <span className="text-[9px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono whitespace-nowrap shrink-0">
-                          ID: {item.id}
-                        </span>
-                        <span className="text-[9px] px-2 py-0.5 glass-card text-emerald-400 rounded font-mono whitespace-nowrap shrink-0 flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                          AI Part Intel Status: VERIFIED
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 sm:gap-4 text-xs font-mono text-zinc-400 mt-2">
-                        <div>BRAND: <strong className="text-white block">{item.manufacturer_name || 'N/A'}</strong></div>
-                        <div>MODEL: <strong className="text-white block">{item.model_name || item.name}</strong></div>
-                        <div>SERIES: <strong className="text-white block">{item.series || item.model_name || 'N/A'}</strong></div>
-                        <div>ENGINE FAMILY: <strong className="text-cyan-400 block">{item.engine_family || (item.id === 1 ? 'K-Series' : item.id === 2 ? 'K-Series' : item.id === 3 ? 'U-Series' : item.id === 4 ? 'Revotron' : item.id === 5 ? 'mHawk' : 'GD')}</strong></div>
-                        <div>ENGINE CC: <strong className="text-white block">{item.engine_cc || (item.id === 1 ? '1197' : item.id === 2 ? '1462' : item.id === 3 ? '1493' : item.id === 4 ? '1199' : item.id === 5 ? '2184' : '2393')} cc</strong></div>
-                        <div>MODEL YEAR: <strong className="text-white block">{item.start_year} - {item.end_year || 'PRESENT'}</strong></div>
-                      </div>
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto justify-end mt-4 sm:mt-3 box-border">
-                        <span className={`text-xs font-mono px-3 sm:px-4 py-2 rounded-lg font-bold transition-all w-full sm:w-auto text-center box-border ${isExpanded ? 'bg-gradient-to-r from-[#fb923c] to-[#f43f5e] text-white' : 'btn-sunset text-white border-none'}`}>
-                          {isExpanded ? 'CLOSE TELEMETRY ▲' : 'VIEW AI PART INTEL ▼'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Inline Expanded Sub-Panel */}
-                  {isExpanded && (
-                    <div className="glass-deep p-4 sm:p-6 flex flex-col gap-5 sm:gap-6 fade-in rounded-xl w-full box-border">
-                      {isLoadingDetail ? (
-                        <div className="text-[#fb923c] font-mono text-xs animate-pulse py-8 text-center">
-                          LOADING TELEMETRY DATA & PARTS CATALOG...
-                        </div>
-                      ) : details ? (
-                        <div className="space-y-5 sm:space-y-6">
-                          <div className="glass-card rounded-xl p-4 sm:p-5">
-                            <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">// VEHICLE SPECIFICATIONS</h4>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm font-mono text-zinc-400">
-                              <div>MANUFACTURER: <span className="text-white font-bold block mt-1">{details.manufacturer_name || 'Maruti Suzuki'}</span></div>
-                              <div>MODEL YEARS: <span className="text-white font-bold block mt-1">{details.model_years || (details.start_year ? `${details.start_year}-Present` : 'Present')}</span></div>
-                              <div>TRIM LEVEL: <span className="text-white font-bold block mt-1">{details.trim_level || 'Standard'}</span></div>
-                              <div>FUEL / TRANS: <span className="text-white font-bold block mt-1">{details.fuel_type} / {details.transmission_type}</span></div>
-                              <div>DISPLACEMENT: <span className="text-white font-bold block mt-1">{details.engine_cc || 1197} cc</span></div>
-                              <div>MAX POWER: <span className="text-white font-bold block mt-1">{details.power || 88} PS</span></div>
-                              <div>DRIVE TYPE: <span className="text-white font-bold block mt-1">{details.drive_type || 'FWD'}</span></div>
-                              <div>GENERATION: <span className="text-white font-bold block mt-1">{details.generation_name || 'Current'}</span></div>
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-                            <div className="glass-card rounded-xl p-4 sm:p-5 flex flex-col">
-                              <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">
-                                // COMPATIBLE PART NUMBERS & PRICING ({details.parts?.length || 0} ITEMS)
-                              </h4>
-                              <div className="space-y-2 max-h-[380px] overflow-y-auto pr-2">
-                                {details.parts && details.parts.length > 0 ? (
-                                  details.parts.map((part: any, pIdx: number) => (
-                                    <div key={pIdx} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 glass-card p-3 rounded-lg text-xs sm:text-sm font-mono">
-                                      <div className="flex-1 min-w-0">
-                                        <span className="text-zinc-200 font-semibold truncate block">{part.part_name}</span>
-                                        <span className="text-zinc-500 ml-2">[{part.oem_part_number}]</span>
-                                      </div>
-                                      <span className="text-[#fb923c] font-bold text-sm sm:text-base ml-4 shrink-0">₹{part.retail_price}</span>
-                                    </div>
-                                  ))
-                                ) : (
-                                  <div className="text-zinc-500 font-mono text-xs p-4">No matching catalog items found.</div>
-                                )}
-                              </div>
-                            </div>
-
-                            <div className="flex flex-col min-h-[400px]">
-                              <AiAgentWidget />
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="text-red-400 font-mono text-xs py-4">Failed to load vehicle details.</div>
-                      )}
-                    </div>
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          )}
+        </section>
       </main>
     </div>
   );
