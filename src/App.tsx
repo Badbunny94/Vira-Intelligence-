@@ -61,8 +61,17 @@ export default function App() {
 
       <main className="relative z-10 min-h-screen flex flex-col p-4 sm:p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
         <header className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6 relative overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-rose-400 bg-clip-text text-transparent font-mono uppercase">Vira Intelligence</h1>
+          <div className="relative overflow-hidden inline-block">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-300 to-white bg-clip-text text-transparent font-mono uppercase">
+              Vira Intelligence
+            </h1>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent w-full h-full -translate-x-full animate-[scanline_2.5s_infinite_linear]" />
+            <style>{`
+              @keyframes scanline {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+              }
+            `}</style>
             <p className="text-xs sm:text-sm text-zinc-400 font-mono mt-1 uppercase tracking-widest">Global Vehicles Telemetry Hub [2010 - 2026]</p>
           </div>
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
