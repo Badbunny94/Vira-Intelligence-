@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase';
 import AiAgentWidget from './components/AiAgentWidget';
+import AIPartsAssistant from './components/AIPartsAssistant';
 import TelemetryBackground from './components/TelemetryBackground';
 import { partsDatabase, Vehicle } from './data/partsDatabase';
 
@@ -70,14 +71,16 @@ export default function App() {
         </header>
 
         <section className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6">
-          <input
-            type="text"
-            placeholder="Search vehicles, engines, OEM parts..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-black/40 border border-white/10 rounded-2xl py-4 px-5 text-white font-mono text-sm placeholder-zinc-500 outline-none focus:border-rose-500/50 transition-all mb-6"
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 border-t border-white/10 pt-6">
+          <AIPartsAssistant />
+          <div className="mt-8 border-t border-white/10 pt-8">
+            <input
+              type="text"
+              placeholder="Search vehicles, engines, OEM parts..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full bg-black/40 border border-white/10 rounded-2xl py-4 px-5 text-white font-mono text-sm placeholder-zinc-500 outline-none focus:border-rose-500/50 transition-all mb-6"
+            />
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-2">
             <select value={filterBrand} onChange={(e) => setFilterBrand(e.target.value)} className="bg-black/40 border border-white/10 text-white font-mono text-xs p-2.5 rounded-xl outline-none focus:border-rose-500/50">
               <option value="">ALL BRANDS</option>
               {Array.from(new Set(partsDatabase.map(p => p.brand))).map(b => <option key={b} value={b}>{b.replace('_', ' ').toUpperCase()}</option>)}

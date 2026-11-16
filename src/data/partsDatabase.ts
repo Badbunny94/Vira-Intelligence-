@@ -19,8 +19,6 @@ export interface Vehicle {
   parts: VehiclePart[];
 }
 
-// Keeping 'Part' as an alias for 'Vehicle' to avoid breaking App.tsx imports for now,
-// though we should probably rename it in App.tsx too.
 export type Part = Vehicle;
 
 export const partsDatabase: Vehicle[] = [
@@ -248,120 +246,6 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
 
-  // --- TOYOTA ---
-  {
-    id: 'ty-innova-2016',
-    brand: 'Toyota',
-    model: 'Innova Crysta',
-    series: '2.4 GX / VX',
-    engine_family: '2.4L 2GD-FTV Diesel',
-    engine_cc: '2393 cc',
-    model_years: '2016–2026',
-    fuel_type: 'Diesel',
-    transmission_type: 'MT',
-    power: '150 PS',
-    torque: '343 Nm',
-    parts: [
-      { part_name: 'Genuine Engine Air Filter Element', oem_part_number: '17801-0L040', price_inr: 1450 },
-      { part_name: 'Diesel Fuel Filter', oem_part_number: '23390-0L070', price_inr: 2150 },
-      { part_name: 'Clutch Disc', oem_part_number: '31250-0K280', price_inr: 12500 }
-    ]
-  },
-  {
-    id: 'ty-fortuner-2016',
-    brand: 'Toyota',
-    model: 'Fortuner',
-    series: 'Sigma 4',
-    engine_family: '2.8L 1GD-FTV',
-    engine_cc: '2755 cc',
-    model_years: '2016–2026',
-    fuel_type: 'Diesel',
-    transmission_type: 'AT',
-    power: '204 PS',
-    torque: '500 Nm',
-    parts: [
-      { part_name: 'Front Brake Pad Set', oem_part_number: '04465-0K340', price_inr: 6850 },
-      { part_name: 'Turbo Intercooler Hose', oem_part_number: '17342-0L050', price_inr: 3200 },
-      { part_name: 'Serpentine Belt', oem_part_number: '90916-T2033', price_inr: 2450 }
-    ]
-  },
-
-  // --- VOLKSWAGEN & SKODA ---
-  {
-    id: 'vw-virtus-2022',
-    brand: 'Volkswagen',
-    model: 'Virtus',
-    series: 'Topline / GT',
-    engine_family: '1.5L TSI EVO',
-    engine_cc: '1498 cc',
-    model_years: '2022–2026',
-    fuel_type: 'Petrol',
-    transmission_type: 'DCT',
-    power: '150 PS',
-    torque: '250 Nm',
-    parts: [
-      { part_name: 'Oil Filter Cartridge', oem_part_number: '04E115561H', price_inr: 680 },
-      { part_name: 'Front Brake Rotors (Pair)', oem_part_number: '2Q0615301G', price_inr: 8450 },
-      { part_name: 'DSG Gearbox Oil (1L)', oem_part_number: 'G052182A2', price_inr: 2850 }
-    ]
-  },
-  {
-    id: 'sk-slavia-2022',
-    brand: 'Skoda',
-    model: 'Slavia',
-    series: 'Style / Monte Carlo',
-    engine_family: '1.0L TSI Turbo',
-    engine_cc: '999 cc',
-    model_years: '2022–2026',
-    fuel_type: 'Petrol',
-    transmission_type: 'AT',
-    power: '115 PS',
-    torque: '178 Nm',
-    parts: [
-      { part_name: 'Air Filter Element', oem_part_number: '04C129620C', price_inr: 750 },
-      { part_name: 'Spark Plug Set (3)', oem_part_number: '04C905606A', price_inr: 2250 },
-      { part_name: 'Wiper Motor (Front)', oem_part_number: '567955113', price_inr: 6450 }
-    ]
-  },
-
-  // --- HONDA ---
-  {
-    id: 'ho-city-2014',
-    brand: 'Honda',
-    model: 'City',
-    series: '4th Gen / i-VTEC',
-    engine_family: '1.5L i-VTEC',
-    engine_cc: '1497 cc',
-    model_years: '2014–2020',
-    fuel_type: 'Petrol',
-    transmission_type: 'MT',
-    power: '119 PS',
-    torque: '145 Nm',
-    parts: [
-      { part_name: 'Engine Mount (Front)', oem_part_number: '50820-T9A-013', price_inr: 4850 },
-      { part_name: 'Brake Master Cylinder', oem_part_number: '46100-T9A-A01', price_inr: 7250 },
-      { part_name: 'Ignition Coil Pack', oem_part_number: '30520-55A-005', price_inr: 3150 }
-    ]
-  },
-  {
-    id: 'ho-city-2020',
-    brand: 'Honda',
-    model: 'City',
-    series: '5th Gen / i-DTEC',
-    engine_family: '1.5L i-DTEC Diesel',
-    engine_cc: '1498 cc',
-    model_years: '2020–2024',
-    fuel_type: 'Diesel',
-    transmission_type: 'MT',
-    power: '100 PS',
-    torque: '200 Nm',
-    parts: [
-      { part_name: 'Diesel Particulate Filter', oem_part_number: '18160-59C-000', price_inr: 32500 },
-      { part_name: 'EGR Valve Assembly', oem_part_number: '18710-59C-003', price_inr: 9450 },
-      { part_name: 'Fuel Injector', oem_part_number: '16450-59C-003', price_inr: 12800 }
-    ]
-  },
-
   // ==================== TOYOTA ====================
   {
     id: 'ty-innova-crysta-01',
@@ -376,7 +260,9 @@ export const partsDatabase: Vehicle[] = [
     power: '150 PS',
     torque: '343 Nm',
     parts: [
-      { part_name: 'Genuine Engine Air Filter Element', oem_part_number: '17801-0L040', price_inr: 1450 }
+      { part_name: 'Genuine Engine Air Filter Element', oem_part_number: '17801-0L040', price_inr: 1450 },
+      { part_name: 'Diesel Fuel Filter', oem_part_number: '23390-0L070', price_inr: 2150 },
+      { part_name: 'Clutch Disc', oem_part_number: '31250-0K280', price_inr: 12500 }
     ]
   },
   {
@@ -408,7 +294,9 @@ export const partsDatabase: Vehicle[] = [
     power: '204 PS',
     torque: '500 Nm',
     parts: [
-      { part_name: 'Front Brake Pad Set (Ceramic)', oem_part_number: '04465-0K390', price_inr: 6450 }
+      { part_name: 'Front Brake Pad Set (Ceramic)', oem_part_number: '04465-0K390', price_inr: 6450 },
+      { part_name: 'Turbo Intercooler Hose', oem_part_number: '17342-0L050', price_inr: 3200 },
+      { part_name: 'Serpentine Belt', oem_part_number: '90916-T2033', price_inr: 2450 }
     ]
   },
 
@@ -426,7 +314,8 @@ export const partsDatabase: Vehicle[] = [
     power: '115 PS',
     torque: '250 Nm',
     parts: [
-      { part_name: 'Front Shock Absorber (RH)', oem_part_number: 'MSS013704', price_inr: 2982 }
+      { part_name: 'Front Shock Absorber (RH)', oem_part_number: 'MSS013704', price_inr: 2982 },
+      { part_name: 'Dual Clutch Kit', oem_part_number: '41200-2D100', price_inr: 38500 }
     ]
   },
   {
@@ -460,7 +349,8 @@ export const partsDatabase: Vehicle[] = [
     power: '121 PS',
     torque: '145 Nm',
     parts: [
-      { part_name: 'Genuine Oil Filter', oem_part_number: '15400-RAF-T01', price_inr: 350 }
+      { part_name: 'Genuine Oil Filter', oem_part_number: '15400-RAF-T01', price_inr: 350 },
+      { part_name: 'Engine Mount (Front)', oem_part_number: '50820-T9A-013', price_inr: 4850 }
     ]
   },
   {
@@ -494,7 +384,8 @@ export const partsDatabase: Vehicle[] = [
     power: '150 PS',
     torque: '250 Nm',
     parts: [
-      { part_name: 'Oil Filter Cartridge', oem_part_number: '04E115561H', price_inr: 680 }
+      { part_name: 'Oil Filter Cartridge', oem_part_number: '04E115561H', price_inr: 680 },
+      { part_name: 'Front Brake Rotors (Pair)', oem_part_number: '2Q0615301G', price_inr: 8450 }
     ]
   },
   {
@@ -510,7 +401,8 @@ export const partsDatabase: Vehicle[] = [
     power: '115 PS',
     torque: '178 Nm',
     parts: [
-      { part_name: 'Oil Filter Element', oem_part_number: '04C115561K', price_inr: 620 }
+      { part_name: 'Oil Filter Element', oem_part_number: '04C115561K', price_inr: 620 },
+      { part_name: 'Air Filter Element', oem_part_number: '04C129620C', price_inr: 750 }
     ]
   },
 
@@ -528,7 +420,8 @@ export const partsDatabase: Vehicle[] = [
     power: '170 PS',
     torque: '350 Nm',
     parts: [
-      { part_name: 'Clutch Set & Pressure Plate', oem_part_number: '843690', price_inr: 16515 }
+      { part_name: 'Clutch Set & Pressure Plate', oem_part_number: '843690', price_inr: 16515 },
+      { part_name: 'Front Brake Pad Set', oem_part_number: 'C6282SP', price_inr: 2157 }
     ]
   },
   {
@@ -564,4 +457,177 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
 
+  // ==================== MERCEDES-BENZ ====================
+  {
+    id: 'mb-cclass-01',
+    brand: 'Mercedes-Benz',
+    model: 'C-Class',
+    series: 'C200 / C220d W205/W206',
+    engine_family: '2.0L OM654 / M264',
+    engine_cc: '1950 cc',
+    model_years: '2014–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '194 PS',
+    torque: '400 Nm',
+    parts: [
+      { part_name: 'Genuine Oil Filter Insert', oem_part_number: 'A6540900051', price_inr: 1850 }
+    ]
+  },
+  {
+    id: 'mb-glc-01',
+    brand: 'Mercedes-Benz',
+    model: 'GLC',
+    series: 'GLC 220d / 300 4MATIC',
+    engine_family: '2.0L Turbo Diesel',
+    engine_cc: '1950 cc',
+    model_years: '2016–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '197 PS',
+    torque: '440 Nm',
+    parts: [
+      { part_name: 'Front Bumper Reinforcement', oem_part_number: 'A2538801100', price_inr: 18400 }
+    ]
+  },
+
+  // ==================== BMW ====================
+  {
+    id: 'bmw-3series-01',
+    brand: 'BMW',
+    model: '3 Series',
+    series: '320d / M340i (F30 / G20)',
+    engine_family: '2.0L B47 / B58 TwinPower',
+    engine_cc: '1998 cc',
+    model_years: '2012–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'AT',
+    power: '258 PS',
+    torque: '400 Nm',
+    parts: [
+      { part_name: 'Engine Oil Filter Kit', oem_part_number: '11428575211', price_inr: 1420 }
+    ]
+  },
+  {
+    id: 'bmw-x5-01',
+    brand: 'BMW',
+    model: 'X5',
+    series: 'xDrive30d / xDrive40i',
+    engine_family: '3.0L Inline-6 Diesel',
+    engine_cc: '2993 cc',
+    model_years: '2013–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '286 PS',
+    torque: '650 Nm',
+    parts: [
+      { part_name: 'Front Ceramic Brake Pad Set', oem_part_number: '34116888277', price_inr: 12500 }
+    ]
+  },
+
+  // ==================== AUDI ====================
+  {
+    id: 'au-q3-01',
+    brand: 'Audi',
+    model: 'Q3',
+    series: 'Technology / Premium Plus',
+    engine_family: '2.0L TFSI Quattro',
+    engine_cc: '1984 cc',
+    model_years: '2012–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'DCT',
+    power: '190 PS',
+    torque: '320 Nm',
+    parts: [
+      { part_name: 'Oil Filter Cartridge', oem_part_number: '06L115562B', price_inr: 1150 }
+    ]
+  },
+  {
+    id: 'au-a6-01',
+    brand: 'Audi',
+    model: 'A6',
+    series: 'Matrix LED Sedan',
+    engine_family: '2.0L 45 TFSI',
+    engine_cc: '1984 cc',
+    model_years: '2011–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'DCT',
+    power: '245 PS',
+    torque: '370 Nm',
+    parts: [
+      { part_name: 'Front Ventilated Brake Rotor Disc', oem_part_number: '4N0615301AB', price_inr: 9800 }
+    ]
+  },
+
+  // ==================== LAND ROVER ====================
+  {
+    id: 'lr-defender-01',
+    brand: 'Land Rover',
+    model: 'Defender',
+    series: '90 / 110 P400 / D250',
+    engine_family: '3.0L Ingenium Diesel',
+    engine_cc: '2996 cc',
+    model_years: '2020–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '300 PS',
+    torque: '650 Nm',
+    parts: [
+      { part_name: 'Heavy Duty Air Cleaner Filter', oem_part_number: 'LR129841', price_inr: 3150 }
+    ]
+  },
+
+  // ==================== PORSCHE ====================
+  {
+    id: 'po-macan-01',
+    brand: 'Porsche',
+    model: 'Macan',
+    series: 'Base / GTS / S',
+    engine_family: '2.9L / 2.0L Turbo',
+    engine_cc: '1984 cc',
+    model_years: '2014–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'DCT',
+    power: '265 PS',
+    torque: '400 Nm',
+    parts: [
+      { part_name: 'Performance Oil Filter', oem_part_number: '9PB115561', price_inr: 2450 }
+    ]
+  },
+
+  // ==================== VOLVO ====================
+  {
+    id: 'vo-xc60-01',
+    brand: 'Volvo',
+    model: 'XC60',
+    series: 'B5 Ultimate Mild Hybrid',
+    engine_family: '2.0L Turbo Petrol Hybrid',
+    engine_cc: '1969 cc',
+    model_years: '2010–2026',
+    fuel_type: 'Hybrid',
+    transmission_type: 'AT',
+    power: '250 PS',
+    torque: '350 Nm',
+    parts: [
+      { part_name: 'Genuine Oil Filter Insert', oem_part_number: '32140004', price_inr: 1320 }
+    ]
+  },
+
+  // ==================== LEXUS ====================
+  {
+    id: 'lx-es-01',
+    brand: 'Lexus',
+    model: 'ES 300h',
+    series: 'Luxury Hybrid Sedan',
+    engine_family: '2.5L A25A-FXS Hybrid',
+    engine_cc: '2487 cc',
+    model_years: '2018–2026',
+    fuel_type: 'Hybrid',
+    transmission_type: 'CVT',
+    power: '218 PS (Combined)',
+    torque: '221 Nm',
+    parts: [
+      { part_name: 'Hybrid Oil Filter Element', oem_part_number: '04152-37010', price_inr: 990 }
+    ]
+  }
 ];
