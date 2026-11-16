@@ -380,5 +380,90 @@ export const partsDatabase: Vehicle[] = [
       { part_name: 'Front Shock Absorber', oem_part_number: '54651-Q6000', price_inr: 4250 },
       { part_name: 'Air Purifier Filter', oem_part_number: '97133-Q6000', price_inr: 1250 }
     ]
-  }
+  },
+  {
+    id: 'ki-seltos-2021-01',
+    brand: 'Kia',
+    model: 'Seltos',
+    series: 'HTK / GTX+',
+    engine_family: '1.5L CRDi VGT Diesel',
+    engine_cc: '1493 cc',
+    model_years: '2019–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '115 PS',
+    torque: '250 Nm',
+    parts: [
+      { part_name: 'Front Shock Absorber (RH)', oem_part_number: 'MSS013704', price_inr: 2982 }
+    ]
+  },
+  {
+    id: 'ki-sonet-2022-01',
+    brand: 'Kia',
+    model: 'Sonet',
+    series: 'Compact SUV',
+    engine_family: '1.0L T-GDi Turbo Petrol',
+    engine_cc: '998 cc',
+    model_years: '2020–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'DCT',
+    power: '120 PS',
+    torque: '172 Nm',
+    parts: [
+      { part_name: 'Oil Filter Element', oem_part_number: 'EK-4459', price_inr: 238 }
+    ]
+  },
+
+  // --- MG (MORRIS GARAGES) ---
+  {
+    id: 'mg-hector-2022-01',
+    brand: 'MG',
+    model: 'Hector',
+    series: 'Sharp / Shine',
+    engine_family: '2.0L Turbo Diesel (Fiat sourced)',
+    engine_cc: '1956 cc',
+    model_years: '2019–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'MT',
+    power: '170 PS',
+    torque: '350 Nm',
+    parts: [
+      { part_name: 'Clutch Set & Pressure Plate', oem_part_number: '843690', price_inr: 16515 }
+    ]
+  },
+  {
+    id: 'mg-hector-2024-02',
+    brand: 'MG',
+    model: 'Hector',
+    series: 'Facelift Pro',
+    engine_family: '1.5L Turbo Petrol',
+    engine_cc: '1451 cc',
+    model_years: '2021–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'CVT',
+    power: '143 PS',
+    torque: '250 Nm',
+    parts: [
+      { part_name: 'Front Brake Pad Set', oem_part_number: 'C6282SP', price_inr: 2157 }
+    ]
+  },
+
+  // --- RENAULT ---
+  {
+    id: 'rn-kiger-2022-01',
+    brand: 'Renault',
+    model: 'Kiger',
+    series: 'RXZ Turbo',
+    engine_family: '1.0L Turbo Petrol',
+    engine_cc: '999 cc',
+    model_years: '2021–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'AMT',
+    power: '100 PS',
+    torque: '160 Nm',
+    parts: [
+      { part_name: 'Engine Air Intake Filter', oem_part_number: 'RN-AIR-999K', price_inr: 420 }
+    ]
+  },
+
 ];
