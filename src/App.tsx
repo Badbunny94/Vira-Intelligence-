@@ -4,6 +4,7 @@ import { auth } from './firebase';
 import AiAgentWidget from './components/AiAgentWidget';
 import AIPartsAssistant from './components/AIPartsAssistant';
 import TelemetryBackground from './components/TelemetryBackground';
+import SplashIntro from './components/SplashIntro';
 import { partsDatabase, Vehicle } from './data/partsDatabase';
 
 export default function App() {
@@ -57,6 +58,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen text-slate-100 font-sans selection:bg-rose-500/30">
+      <SplashIntro />
       <TelemetryBackground />
 
       <main className="relative z-10 min-h-screen flex flex-col p-4 sm:p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
