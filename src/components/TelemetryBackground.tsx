@@ -8,7 +8,7 @@ import React from 'react';
  */
 export default function TelemetryBackground() {
   return (
-    <div className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden opacity-30">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
       <svg
         className="absolute inset-0 w-full h-full"
         xmlns="http://www.w3.org/2000/svg"
