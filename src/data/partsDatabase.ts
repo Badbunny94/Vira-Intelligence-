@@ -4,7 +4,7 @@ import {
   EngineFamily,
   Part,
   VehicleData,
-} from '@/types/parts';
+} from '../types/parts';
 
 /**
  * Comprehensive parts database for all major car brands in India.

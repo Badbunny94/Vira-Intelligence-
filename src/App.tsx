@@ -317,11 +317,13 @@ export default function App() {
                 {result.result_type === 'vehicle' && (
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-white font-mono font-bold text-base sm:text-lg">{result.manufacturer_name} {result.model_name}</h4>
-                      <span className="text-[10px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono whitespace-nowrap">
+                      <h4 className="m-0 text-base sm:text-lg font-mono font-bold text-white tracking-wide truncate">
+                        {result.manufacturer_name} {result.model_name}
+                      </h4>
+                      <span className="text-[9px] px-2 py-0.5 glass-card text-[#fb923c] rounded font-mono whitespace-nowrap">
                         {result.generation_name}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 glass-card text-cyan-400 rounded font-mono whitespace-nowrap">
+                      <span className="text-[9px] px-2 py-0.5 glass-card text-cyan-400 rounded font-mono whitespace-nowrap">
                         {result.variant_name}
                       </span>
                     </div>
@@ -478,10 +480,10 @@ export default function App() {
                             <h4 className="text-[#fb923c] font-mono font-bold text-xs mb-3 tracking-wider">// VEHICLE SPECIFICATIONS</h4>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm font-mono text-zinc-400">
                               <div>MANUFACTURER: <span className="text-white font-bold block mt-1">{details.manufacturer_name || 'Maruti Suzuki'}</span></div>
-                              <div>MODEL YEARS: <span className="text-white font-bold block mt-1>{details.model_years || (details.start_year ? details.start_year + '-Present' : 'Present')}</span></div>
-                              <div>TRIM LEVEL: <span className="text-white font-bold block mt-1>{details.trim_level || 'Standard'}</span></div>
-                              <div>FUEL / TRANS: <span className="text-white font-bold block mt-1>{details.fuel_type} / {details.transmission_type}</span></div>
-                              <div>DISPLACEMENT: <span className="text-white font-bold block mt-1>{details.engine_cc || 1197} cc</span></div>
+                              <div>MODEL YEARS: <span className="text-white font-bold block mt-1">{details.model_years || (details.start_year ? `${details.start_year}-Present` : 'Present')}</span></div>
+                              <div>TRIM LEVEL: <span className="text-white font-bold block mt-1">{details.trim_level || 'Standard'}</span></div>
+                              <div>FUEL / TRANS: <span className="text-white font-bold block mt-1">{details.fuel_type} / {details.transmission_type}</span></div>
+                              <div>DISPLACEMENT: <span className="text-white font-bold block mt-1">{details.engine_cc || 1197} cc</span></div>
                               <div>MAX POWER: <span className="text-white font-bold block mt-1">{details.power || 88} PS</span></div>
                               <div>DRIVE TYPE: <span className="text-white font-bold block mt-1">{details.drive_type || 'FWD'}</span></div>
                               <div>GENERATION: <span className="text-white font-bold block mt-1">{details.generation_name || 'Current'}</span></div>
@@ -514,16 +516,15 @@ export default function App() {
                               <AiAgentWidget />
                             </div>
                           </div>
-                        ) : (
-                          <div className="text-red-400 font-mono text-xs py-4">Failed to load vehicle details.</div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                  </React.Fragment>
-                }
-              )}
-            )}
+                        </div>
+                      ) : (
+                        <div className="text-red-400 font-mono text-xs py-4">Failed to load vehicle details.</div>
+                      )}
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
           </div>
         )}
       </main>
