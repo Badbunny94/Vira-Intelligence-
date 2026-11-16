@@ -362,30 +362,62 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
 
-  // --- KIA ---
+  // ==================== TOYOTA ====================
   {
-    id: 'ki-seltos-2019',
-    brand: 'Kia',
-    model: 'Seltos',
-    series: 'Tech Line / GT Line',
-    engine_family: '1.4L T-GDi',
-    engine_cc: '1353 cc',
-    model_years: '2019–2023',
-    fuel_type: 'Petrol',
-    transmission_type: 'DCT',
-    power: '140 PS',
-    torque: '242 Nm',
+    id: 'ty-innova-crysta-01',
+    brand: 'Toyota',
+    model: 'Innova Crysta',
+    series: '2.4L Diesel GX/ZX',
+    engine_family: '2.4L 2GD-FTV Diesel',
+    engine_cc: '2393 cc',
+    model_years: '2016–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'MT',
+    power: '150 PS',
+    torque: '343 Nm',
     parts: [
-      { part_name: 'Dual Clutch Kit', oem_part_number: '41200-2D100', price_inr: 38500 },
-      { part_name: 'Front Shock Absorber', oem_part_number: '54651-Q6000', price_inr: 4250 },
-      { part_name: 'Air Purifier Filter', oem_part_number: '97133-Q6000', price_inr: 1250 }
+      { part_name: 'Genuine Engine Air Filter Element', oem_part_number: '17801-0L040', price_inr: 1450 }
     ]
   },
   {
-    id: 'ki-seltos-2021-01',
+    id: 'ty-innova-hycross-01',
+    brand: 'Toyota',
+    model: 'Innova Hycross',
+    series: 'TNGA Strong Hybrid',
+    engine_family: '2.0L M20A-FXS Hybrid',
+    engine_cc: '1987 cc',
+    model_years: '2023–2026',
+    fuel_type: 'Hybrid',
+    transmission_type: 'CVT',
+    power: '186 PS',
+    torque: '206 Nm',
+    parts: [
+      { part_name: 'Hybrid Air Intake Filter', oem_part_number: '17801-24030', price_inr: 1620 }
+    ]
+  },
+  {
+    id: 'ty-fortuner-01',
+    brand: 'Toyota',
+    model: 'Fortuner',
+    series: 'Legender / 4x4',
+    engine_family: '2.8L 1GD-FTV Diesel',
+    engine_cc: '2755 cc',
+    model_years: '2010–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '204 PS',
+    torque: '500 Nm',
+    parts: [
+      { part_name: 'Front Brake Pad Set (Ceramic)', oem_part_number: '04465-0K390', price_inr: 6450 }
+    ]
+  },
+
+  // ==================== KIA ====================
+  {
+    id: 'ki-seltos-01',
     brand: 'Kia',
     model: 'Seltos',
-    series: 'HTK / GTX+',
+    series: 'HTK / GTX+ Facelift',
     engine_family: '1.5L CRDi VGT Diesel',
     engine_cc: '1493 cc',
     model_years: '2019–2026',
@@ -398,7 +430,7 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
   {
-    id: 'ki-sonet-2022-01',
+    id: 'ki-sonet-01',
     brand: 'Kia',
     model: 'Sonet',
     series: 'Compact SUV',
@@ -414,13 +446,81 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
 
-  // --- MG (MORRIS GARAGES) ---
+  // ==================== HONDA ====================
   {
-    id: 'mg-hector-2022-01',
+    id: 'ho-city-01',
+    brand: 'Honda',
+    model: 'City',
+    series: 'Gen 4 & Gen 5 (i-VTEC)',
+    engine_family: '1.5L i-VTEC Petrol',
+    engine_cc: '1498 cc',
+    model_years: '2010–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'CVT',
+    power: '121 PS',
+    torque: '145 Nm',
+    parts: [
+      { part_name: 'Genuine Oil Filter', oem_part_number: '15400-RAF-T01', price_inr: 350 }
+    ]
+  },
+  {
+    id: 'ho-elevate-01',
+    brand: 'Honda',
+    model: 'Elevate',
+    series: 'Mid-Size SUV',
+    engine_family: '1.5L i-VTEC Petrol',
+    engine_cc: '1498 cc',
+    model_years: '2023–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'MT',
+    power: '121 PS',
+    torque: '145 Nm',
+    parts: [
+      { part_name: 'Front Bumper Reinforcement', oem_part_number: '71101-TW9-000', price_inr: 3450 }
+    ]
+  },
+
+  // ==================== VOLKSWAGEN & SKODA ====================
+  {
+    id: 'vw-virtus-01',
+    brand: 'Volkswagen',
+    model: 'Virtus',
+    series: 'Topline / GT Plus',
+    engine_family: '1.5L TSI EVO with ACT',
+    engine_cc: '1498 cc',
+    model_years: '2022–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'DCT',
+    power: '150 PS',
+    torque: '250 Nm',
+    parts: [
+      { part_name: 'Oil Filter Cartridge', oem_part_number: '04E115561H', price_inr: 680 }
+    ]
+  },
+  {
+    id: 'sk-slavia-01',
+    brand: 'Skoda',
+    model: 'Slavia',
+    series: 'Style / Monte Carlo',
+    engine_family: '1.0L TSI Turbo',
+    engine_cc: '999 cc',
+    model_years: '2022–2026',
+    fuel_type: 'Petrol',
+    transmission_type: 'AT',
+    power: '115 PS',
+    torque: '178 Nm',
+    parts: [
+      { part_name: 'Oil Filter Element', oem_part_number: '04C115561K', price_inr: 620 }
+    ]
+  },
+
+  // ==================== MG, RENAULT & JEEP ====================
+  {
+    id: 'mg-hector-01',
     brand: 'MG',
     model: 'Hector',
-    series: 'Sharp / Shine',
-    engine_family: '2.0L Turbo Diesel (Fiat sourced)',
+    series: 'Sharp Pro / Savvy',
+    engine_family: '2.0L Turbo Diesel',
     engine_cc: '1956 cc',
     model_years: '2019–2026',
     fuel_type: 'Diesel',
@@ -432,25 +532,7 @@ export const partsDatabase: Vehicle[] = [
     ]
   },
   {
-    id: 'mg-hector-2024-02',
-    brand: 'MG',
-    model: 'Hector',
-    series: 'Facelift Pro',
-    engine_family: '1.5L Turbo Petrol',
-    engine_cc: '1451 cc',
-    model_years: '2021–2026',
-    fuel_type: 'Petrol',
-    transmission_type: 'CVT',
-    power: '143 PS',
-    torque: '250 Nm',
-    parts: [
-      { part_name: 'Front Brake Pad Set', oem_part_number: 'C6282SP', price_inr: 2157 }
-    ]
-  },
-
-  // --- RENAULT ---
-  {
-    id: 'rn-kiger-2022-01',
+    id: 'rn-kiger-01',
     brand: 'Renault',
     model: 'Kiger',
     series: 'RXZ Turbo',
@@ -463,6 +545,22 @@ export const partsDatabase: Vehicle[] = [
     torque: '160 Nm',
     parts: [
       { part_name: 'Engine Air Intake Filter', oem_part_number: 'RN-AIR-999K', price_inr: 420 }
+    ]
+  },
+  {
+    id: 'jp-compass-01',
+    brand: 'Jeep',
+    model: 'Compass',
+    series: 'Limited / Model S 4x4',
+    engine_family: '2.0L Multijet II Diesel',
+    engine_cc: '1956 cc',
+    model_years: '2017–2026',
+    fuel_type: 'Diesel',
+    transmission_type: 'AT',
+    power: '170 PS',
+    torque: '350 Nm',
+    parts: [
+      { part_name: 'Oil Filter Element', oem_part_number: '55263704', price_inr: 890 }
     ]
   },
 
