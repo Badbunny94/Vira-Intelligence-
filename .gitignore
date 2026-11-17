@@ -17,8 +17,13 @@ data/*.db-*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.vs/
 *.swp
 *.swo
+
+# Temporary scripts
+overwrite-all.cjs
+overwrite-files.js
 
 # OS
 .DS_Store
