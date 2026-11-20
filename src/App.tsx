@@ -5,6 +5,7 @@ import AiAgentWidget from './components/AiAgentWidget';
 import AIPartsAssistant from './components/AIPartsAssistant';
 import TelemetryBackground from './components/TelemetryBackground';
 import SplashIntro from './components/SplashIntro';
+import LiquidGlassSurface from './components/LiquidGlassSurface';
 import { partsDatabase, Vehicle } from './data/partsDatabase';
 
 export default function App() {
@@ -62,7 +63,13 @@ export default function App() {
       <TelemetryBackground />
 
       <main className="relative z-10 min-h-screen flex flex-col p-4 sm:p-6 md:p-8 space-y-8 max-w-7xl mx-auto">
-        <header className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6 relative overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <LiquidGlassSurface
+          refraction={true}
+          frost={true}
+          interactive={false}
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
+          <header className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6 relative overflow-hidden flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="relative overflow-hidden inline-block">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-300 to-white bg-clip-text text-transparent font-mono uppercase">
               Vira Intelligence
@@ -80,7 +87,14 @@ export default function App() {
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>CORE DATABASE ONLINE
           </span>
         </header>
+        </LiquidGlassSurface>
 
+        <LiquidGlassSurface
+          refraction={false}
+          frost={true}
+          interactive={false}
+          className="rounded-3xl p-6"
+        >
         <section className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-3xl p-6">
           <AIPartsAssistant />
           <div className="mt-8 border-t border-white/10 pt-8">
@@ -111,6 +125,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        </LiquidGlassSurface>
 
         <section className="space-y-4">
           <div className="flex items-center justify-between px-2">
@@ -118,7 +133,14 @@ export default function App() {
           </div>
 
           {filteredResults.map((vehicle: Vehicle) => (
-            <div key={vehicle.id} className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl overflow-hidden">
+            <LiquidGlassSurface
+              key={vehicle.id}
+              refraction={false}
+              frost={true}
+              interactive={false}
+              className="overflow-hidden"
+            >
+            <div key={vehicle.id} className="flex flex-col md:flex-row justify-between gap-4">
               <div onClick={() => setExpandedId(expandedId === vehicle.id ? null : vehicle.id)} className="p-6 cursor-pointer flex flex-col md:flex-row justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-bold font-mono text-white uppercase">{vehicle.brand} {vehicle.model}</h3>
@@ -149,6 +171,7 @@ export default function App() {
                 </div>
               )}
             </div>
+            </LiquidGlassSurface>
           ))}
         </section>
       </main>
