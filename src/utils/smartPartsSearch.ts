@@ -1,5 +1,5 @@
 import { Vehicle, VehiclePart } from '../data/partsDatabase';
-import { DetailedVehiclePart, PartCategory, PositionTag } from '../types/parts';
+import { PartCategory, PositionTag } from '../types/parts';
 
 export interface FitmentLock {
   brand: string;
@@ -9,7 +9,6 @@ export interface FitmentLock {
   fuelType: string;
 }
 
-// Extended Model alias map
 const MODEL_ALIASES: Record<string, string[]> = {
   'scorpio': ['scorpio', 'scorpio n', 'scorpio classic', 'scorpion'],
   'swift': ['swift', 'dzire', 'swift dzire'],
@@ -50,10 +49,10 @@ export function parseEngineCc(ccStr: string): number {
 export function categorizePart(partName: string): PartCategory {
   const name = partName.toLowerCase();
   if (name.includes('engine') || name.includes('belt') || name.includes('chain') || name.includes('filter') || name.includes('spark') || name.includes('gasket') || name.includes('valve') || name.includes('piston')) return 'Engine';
-  if (name.includes('brake') || name.includes('pad') || name.includes('disc') || name.includes('rotor') || name.includes('caliper')) return 'Brakes';
+  if (name.includes('brake') || name.includes('pad') || name.includes('disc') || name.includes('rotor') || name.includes('caliper')) return 'Braking';
   if (name.includes('suspension') || name.includes('shock') || name.includes('strut') || name.includes('arm') || name.includes('bush')) return 'Suspension';
   if (name.includes('bumper') || name.includes('light') || name.includes('grille') || name.includes('mirror') || name.includes('door') || name.includes('fender')) return 'Body & Lighting';
-  if (name.includes('alternator') || name.includes('starter') || name.includes('battery') || name.includes('sensor') || name.includes('ecu') || name.includes('plug') || name.includes('switch')) return 'Electrical & Sensors';
+  if (name.includes('alternator') || name.includes('starter') || name.includes('battery') || name.includes('sensor') || name.includes('ecu') || name.includes('plug') || name.includes('switch')) return 'Electrical';
   if (name.includes('radiator') || name.includes('coolant') || name.includes('pump') || name.includes('thermostat') || name.includes('fan')) return 'Cooling & HVAC';
   return 'General';
 }

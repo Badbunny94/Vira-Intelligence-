@@ -1,54 +1,50 @@
-export type Brand = 'hyundai' | 'mahindra' | 'maruti_suzuki' | 'tata' | 'toyota' | 'kia' | 'volkswagen' | 'skoda' | 'honda';
+export type PartCategory =
+  | 'Engine'
+  | 'Braking'
+  | 'Suspension'
+  | 'Body & Lighting'
+  | 'Electrical'
+  | 'Cooling & HVAC'
+  | 'General';
 
-export type PartCategory = 'Engine' | 'Brakes' | 'Suspension' | 'Body & Lighting' | 'Electrical & Sensors' | 'Cooling & HVAC' | 'General';
+export type PositionTag =
+  | 'Front'
+  | 'Rear'
+  | 'LH'
+  | 'RH'
+  | 'Front LH'
+  | 'Front RH'
+  | 'Rear LH'
+  | 'Rear RH'
+  | 'Universal';
 
-export type PositionTag = 'Front' | 'Rear' | 'LH' | 'RH' | 'Front LH' | 'Front RH' | 'Rear LH' | 'Rear RH' | 'Universal';
-
-export interface AftermarketBrand {
-  brandName: string; // e.g. "Bosch", "TWR", "Mando", "Valeo", "Brembo", "Monroe"
-  partNumber: string;
-  priceInr?: number;
-}
-
-export interface DetailedVehiclePart {
+export interface VehiclePart {
   part_name: string;
   oem_part_number: string;
   price_inr: number;
   category?: PartCategory;
+  subCategory?: string;
   position?: PositionTag;
-  aftermarketBrands?: AftermarketBrand[];
   engineCode?: string;
-  transmission?: 'MT' | 'AT' | 'AMT' | 'DCT' | 'CVT' | 'All';
+  transmission?: 'MT' | 'AT' | 'All';
+  aftermarketEquivalents?: string[];
   compatibleModels?: string[];
-  fitmentNote?: string;
+  fitmentWarning?: string;
 }
 
-export interface EngineFamily {
-  family: string;
-  code: string;
-  displacement: number;
-  fuel: string;
-  power: number;
-  torque: number;
-}
-
-export interface Part {
-  name: string;
-  oem: string;
-  price: number;
-  category: string;
-  fits: string[];
-}
-
-export interface Model {
-  name: string;
-  series: string[];
-  years: number[];
-  engineFamilies: EngineFamily[];
-  parts: Part[];
-}
-
-export interface VehicleData {
+export interface Vehicle {
+  id: string;
   brand: string;
-  models: Model[];
+  model: string;
+  series: string;
+  engine_family: string;
+  engine_cc: string;
+  model_years: string;
+  fuel_type: 'Petrol' | 'Diesel' | 'CNG' | 'Hybrid' | 'Electric';
+  transmission_type: 'MT' | 'AT' | 'AMT' | 'DCT' | 'CVT';
+  power: string;
+  torque: string;
+  parts: VehiclePart[];
 }
+
+export type Part = Vehicle;
