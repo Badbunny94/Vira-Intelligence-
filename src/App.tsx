@@ -99,18 +99,21 @@ export default function App() {
   })();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'radial-gradient(circle at 72% 42%, #0d1b3e 0%, #060913 55%, #040509 100%)' }}>
+    <div
+      className="min-h-screen flex flex-col text-slate-100 font-sans selection:bg-blue-500/30"
+      style={{ background: 'radial-gradient(ellipse at 70% 30%, #0d1b3e 0%, #060913 50%, #040509 100%)' }}
+    >
 
       {/* ═══════════════════════════════════════════════════════════
-          TOP NAVBAR
+          TOP NAVBAR — minimal, clean, matching reference
       ═══════════════════════════════════════════════════════════ */}
-      <nav className="w-full border-b border-white/10 bg-[#07090f]/70 backdrop-blur-md sticky top-0 z-50">
+      <nav className="w-full border-b border-white/10 bg-[#060913]/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-          {/* Left: Logo badge + nav links */}
+          {/* Left: Brand wordmark */}
           <div className="flex items-center gap-8">
-            <div className="bg-white text-black font-bold px-3.5 py-1.5 rounded-md flex items-center gap-2 shadow-lg">
-              <span className="shimmer-text text-sm tracking-wide">VIRA INTELLIGENCE</span>
-            </div>
+            <span className="text-base font-bold tracking-[0.12em] uppercase text-white">
+              VIRA INTELLIGENCE
+            </span>
             <div className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-400">
               <a href="#" className="hover:text-white transition-colors duration-200">Parts Catalog</a>
               <a href="#" className="hover:text-white transition-colors duration-200">Diagnostics</a>
@@ -119,11 +122,11 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right: Workshop Login + Get Started */}
+          {/* Right: Login + Get Started */}
           <div className="flex items-center gap-6 font-mono text-xs uppercase text-zinc-400">
-            <a href="#" className="text-zinc-300 hover:text-white transition-colors duration-200">Workshop Login</a>
+            <a href="#" className="text-zinc-300 hover:text-white transition-colors duration-200">Login</a>
             <button className="border border-white/25 bg-white/5 text-white hover:bg-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 transition-all duration-200">
-              Get Started
+              Get started
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
@@ -133,26 +136,26 @@ export default function App() {
       </nav>
 
       {/* ═══════════════════════════════════════════════════════════
-          HERO — spacious split layout
+          HERO — editorial split: text left, engine sculpture right
       ═══════════════════════════════════════════════════════════ */}
       <main className="flex-1 max-w-7xl mx-auto px-8 w-full">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center py-20 min-h-[65vh]">
 
-          {/* ── LEFT COLUMN ── */}
-          <div className="max-w-xl space-y-0">
-            {/* Headline */}
-            <h1 className="text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
-              Precision OEM Parts.<br />
-              Engine Diagnostics.<br />
-              <span className="text-zinc-400">Guaranteed.</span>
+          {/* ── LEFT COLUMN: Editorial copy ── */}
+          <div className="space-y-0">
+            {/* Serif H1 — three-line stacked, matching reference exactly */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-white">
+              VIRA INTELLIGENCE<br />
+              <span className="text-zinc-300">SOLUTIONS. ADVANCED.</span><br />
+              <span className="text-zinc-500">RELIABLE.</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-zinc-400 text-base leading-relaxed mt-5 max-w-md">
-              Instant vehicle fitment locking, OEM part numbers, and real-time diagnostic intelligence engineered for modern workshops.
+            {/* Two-line description */}
+            <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-5 max-w-md">
+              Engineering the future with state-of-the-art mechanical systems. Our patented designs ensure efficiency and longevity in every component.
             </p>
 
-            {/* Search bar */}
+            {/* Single search bar — dark input + cobalt button */}
             <div className="mt-8 flex items-center gap-2">
               <div className="relative flex-1">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2">
@@ -160,21 +163,21 @@ export default function App() {
                 </div>
                 <input
                   type="text"
-                  placeholder="Enter car brand, model, year, CC or OEM part..."
-                  className="w-full bg-[#0d121f] border border-white/15 text-white placeholder-zinc-500 h-12 pl-14 pr-4 rounded-lg text-sm outline-none focus:border-blue-500/60 transition-colors font-mono"
+                  placeholder="Enter your specific mech part ID or need..."
+                  className="w-full bg-[#0d121f] border border-white/15 text-white placeholder-zinc-500 h-12 pl-12 pr-4 rounded-lg text-sm outline-none focus:border-blue-500/60 transition-colors font-mono"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                 />
               </div>
               <button className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-12 px-5 rounded-lg flex items-center gap-2 transition-colors whitespace-nowrap">
-                Search Parts
+                Analyze Mech Data
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
             </div>
 
-            {/* Fitment selector row */}
+            {/* Compact fitment selector row below */}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest shrink-0">Exact Fitment →</span>
               <select
@@ -225,21 +228,21 @@ export default function App() {
             </div>
           </div>
 
-          {/* ── RIGHT COLUMN: Borderless engine sculpture ── */}
+          {/* ── RIGHT COLUMN: Borderless 3D engine sculpture ── */}
           <div className="hidden md:flex items-center justify-center">
             <EngineDiagnosticVisual />
           </div>
         </div>
 
-        {/* Mobile: engine visual below hero */}
-        <div className="md:hidden my-10">
+        {/* Mobile: engine visual centered below hero */}
+        <div className="md:hidden my-10 flex justify-center">
           <EngineDiagnosticVisual />
         </div>
 
-        {/* ══ RESULTS — only on active query, no duplicate search bar ══ */}
+        {/* ══ RESULTS SECTION — only on active query, no duplicate search ══ */}
         {hasActiveQuery && (
           <section className="mt-10 space-y-6 pb-12">
-            {/* Header */}
+            {/* Header with active query summary */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">Active Query</p>
@@ -275,7 +278,7 @@ export default function App() {
               )}
             </div>
 
-            {/* Results cards */}
+            {/* Matching vehicle & parts cards */}
             <div className="grid gap-4">
               {filteredResults.length === 0 ? (
                 <div className="text-center py-16 bg-[#0d121f] border border-white/10 rounded-2xl text-zinc-500 font-mono text-sm">
@@ -335,36 +338,38 @@ export default function App() {
       </main>
 
       {/* ═══════════════════════════════════════════════════════════
-          BOTTOM CHARCOAL SHOWCASE CARD
+          BOTTOM SHOWCASE CARD — wide charcoal banner, matching reference
       ═══════════════════════════════════════════════════════════ */}
       <footer className="border-t border-white/10 mt-10" style={{ background: '#17181f' }}>
-        <div className="max-w-7xl mx-auto px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left — quote + attribution */}
-          <div className="lg:col-span-5 space-y-3">
-            <p className="text-2xl md:text-3xl font-medium text-white tracking-tight leading-tight">
-              &ldquo;Precision OEM fitment and instant diagnostics.&rdquo;
-            </p>
-            <p className="text-sm text-zinc-400">
-              Dhanesh Sheth — Founder &amp; Managing Director, Vira Auto, Vasai
-            </p>
-          </div>
+        <div className="max-w-7xl mx-auto px-8 py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left — large quote + founder attribution */}
+            <div className="lg:col-span-7">
+              <p className="text-xl md:text-2xl font-medium text-white tracking-tight leading-snug font-serif">
+                &ldquo;Precision OEM fitment and instant diagnostics&mdash;built for real workshop speed.&rdquo;
+              </p>
+              <p className="text-sm text-zinc-400 mt-3">
+                Dhanesh Sheth — Founder &amp; Managing Director, Vira Auto, Vasai
+              </p>
+            </div>
 
-          {/* Right — 3 service/motto tiles */}
-          <div className="lg:col-span-7 grid grid-cols-3 gap-3">
-            {[
-              'OEM FITMENT',
-              'ENGINE DIAGNOSTICS',
-              'THE EXACT SERVICE YOUR CAR NEEDS.',
-            ].map((tile, i) => (
-              <div
-                key={i}
-                className="bg-[#1e2028] border border-white/10 rounded-xl p-5 text-center hover:border-white/20 transition-colors"
-              >
-                <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-200 leading-snug">
-                  {tile}
-                </p>
-              </div>
-            ))}
+            {/* Right — three sleek service/motto tiles */}
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+              {[
+                'OEM FITMENT',
+                'ENGINE DIAGNOSTICS',
+                'THE EXACT SERVICE YOUR CAR NEEDS.',
+              ].map((tile, i) => (
+                <div
+                  key={i}
+                  className="bg-[#1e2028] border border-white/10 rounded-xl p-4 text-center hover:border-white/20 transition-colors"
+                >
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-200 leading-snug">
+                    {tile}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
