@@ -104,14 +104,13 @@ export default function App() {
       style={{ background: 'radial-gradient(ellipse at 70% 30%, #0d1b3e 0%, #060913 50%, #040509 100%)' }}
     >
 
-      {/* ═══════════════════════════════════════════════════════════
-          TOP NAVBAR — minimal, clean, matching reference
-      ═══════════════════════════════════════════════════════════ */}
-      <nav className="w-full border-b border-white/10 bg-[#060913]/80 backdrop-blur-md sticky top-0 z-50">
+      {/* ════════════════════════════════════════════════════════════
+          TOP NAVBAR
+      ════════════════════════════════════════════════════════════ */}
+      <nav className="w-full border-b border-white/10 bg-[#060913]/75 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-          {/* Left: Brand wordmark */}
           <div className="flex items-center gap-8">
-            <span className="text-base font-bold tracking-[0.12em] uppercase text-white">
+            <span className="text-sm font-semibold tracking-[0.15em] uppercase text-white">
               VIRA INTELLIGENCE
             </span>
             <div className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-400">
@@ -121,8 +120,6 @@ export default function App() {
               <a href="#" className="hover:text-white transition-colors duration-200">Vira Auto</a>
             </div>
           </div>
-
-          {/* Right: Login + Get Started */}
           <div className="flex items-center gap-6 font-mono text-xs uppercase text-zinc-400">
             <a href="#" className="text-zinc-300 hover:text-white transition-colors duration-200">Login</a>
             <button className="border border-white/25 bg-white/5 text-white hover:bg-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 transition-all duration-200">
@@ -135,16 +132,21 @@ export default function App() {
         </div>
       </nav>
 
-      {/* ═══════════════════════════════════════════════════════════
-          HERO — editorial split: text left, engine sculpture right
-      ═══════════════════════════════════════════════════════════ */}
+      {/* ════════════════════════════════════════════════════════════
+          HERO — split: editorial text left, engine sculpture right
+      ════════════════════════════════════════════════════════════ */}
       <main className="flex-1 max-w-7xl mx-auto px-8 w-full">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center py-20 min-h-[65vh]">
 
-          {/* ── LEFT COLUMN: Editorial copy ── */}
+          {/* ── LEFT: Editorial copy ── */}
           <div className="space-y-0">
-            {/* Serif H1 — three-line stacked, matching reference exactly */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-white">
+            {/* Small label above H1 */}
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4">
+              VIRA INTELLIGENCE
+            </p>
+
+            {/* Large serif H1 — three stacked lines */}
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-white">
               VIRA INTELLIGENCE<br />
               <span className="text-zinc-300">SOLUTIONS. ADVANCED.</span><br />
               <span className="text-zinc-500">RELIABLE.</span>
@@ -155,7 +157,7 @@ export default function App() {
               Engineering the future with state-of-the-art mechanical systems. Our patented designs ensure efficiency and longevity in every component.
             </p>
 
-            {/* Single search bar — dark input + cobalt button */}
+            {/* Single search bar */}
             <div className="mt-8 flex items-center gap-2">
               <div className="relative flex-1">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2">
@@ -177,7 +179,7 @@ export default function App() {
               </button>
             </div>
 
-            {/* Compact fitment selector row below */}
+            {/* Compact fitment selector row */}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest shrink-0">Exact Fitment →</span>
               <select
@@ -228,21 +230,20 @@ export default function App() {
             </div>
           </div>
 
-          {/* ── RIGHT COLUMN: Borderless 3D engine sculpture ── */}
+          {/* ── RIGHT: Borderless 3D engine sculpture ── */}
           <div className="hidden md:flex items-center justify-center">
             <EngineDiagnosticVisual />
           </div>
         </div>
 
-        {/* Mobile: engine visual centered below hero */}
+        {/* Mobile: engine visual below hero */}
         <div className="md:hidden my-10 flex justify-center">
           <EngineDiagnosticVisual />
         </div>
 
-        {/* ══ RESULTS SECTION — only on active query, no duplicate search ══ */}
+        {/* ══ RESULTS — only when active query, no duplicate search bar ══ */}
         {hasActiveQuery && (
           <section className="mt-10 space-y-6 pb-12">
-            {/* Header with active query summary */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">Active Query</p>
@@ -253,7 +254,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Category strip */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2">
               {categories.map(cat => (
                 <button
@@ -278,7 +278,6 @@ export default function App() {
               )}
             </div>
 
-            {/* Matching vehicle & parts cards */}
             <div className="grid gap-4">
               {filteredResults.length === 0 ? (
                 <div className="text-center py-16 bg-[#0d121f] border border-white/10 rounded-2xl text-zinc-500 font-mono text-sm">
@@ -337,39 +336,28 @@ export default function App() {
         )}
       </main>
 
-      {/* ═══════════════════════════════════════════════════════════
-          BOTTOM SHOWCASE CARD — wide charcoal banner, matching reference
-      ═══════════════════════════════════════════════════════════ */}
+      {/* ════════════════════════════════════════════════════════════
+          BOTTOM SHOWCASE CARD — wide dark banner, matching reference
+      ════════════════════════════════════════════════════════════ */}
       <footer className="border-t border-white/10 mt-10" style={{ background: '#17181f' }}>
         <div className="max-w-7xl mx-auto px-8 py-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left — large quote + founder attribution */}
-            <div className="lg:col-span-7">
-              <p className="text-xl md:text-2xl font-medium text-white tracking-tight leading-snug font-serif">
-                &ldquo;Precision OEM fitment and instant diagnostics&mdash;built for real workshop speed.&rdquo;
-              </p>
-              <p className="text-sm text-zinc-400 mt-3">
-                Dhanesh Sheth — Founder &amp; Managing Director, Vira Auto, Vasai
-              </p>
-            </div>
+          {/* Quote + attribution */}
+          <div className="text-center mb-6">
+            <p className="text-lg md:text-xl font-medium text-white tracking-tight leading-snug font-serif">
+              &ldquo;Precision OEM fitment and instant diagnostics&mdash;built for real workshop speed.&rdquo;
+            </p>
+            <p className="text-sm text-zinc-400 mt-2">
+              Dhanesh Sheth — Founder &amp; Managing Director, Vira Auto, Vasai
+            </p>
+          </div>
 
-            {/* Right — three sleek service/motto tiles */}
-            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-              {[
-                'OEM FITMENT',
-                'ENGINE DIAGNOSTICS',
-                'THE EXACT SERVICE YOUR CAR NEEDS.',
-              ].map((tile, i) => (
-                <div
-                  key={i}
-                  className="bg-[#1e2028] border border-white/10 rounded-xl p-4 text-center hover:border-white/20 transition-colors"
-                >
-                  <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-200 leading-snug">
-                    {tile}
-                  </p>
-                </div>
-              ))}
-            </div>
+          {/* Divider line + motto */}
+          <div className="flex items-center justify-center gap-4 mt-4">
+            <div className="h-px flex-1 max-w-[120px] bg-white/15" />
+            <p className="text-xl md:text-2xl font-bold tracking-[0.12em] uppercase text-white">
+              The exact service your car needs.
+            </p>
+            <div className="h-px flex-1 max-w-[120px] bg-white/15" />
           </div>
         </div>
       </footer>
