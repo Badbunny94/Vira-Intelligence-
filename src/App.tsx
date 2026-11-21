@@ -111,8 +111,11 @@ export default function App() {
           {/* Right actions */}
           <div className="flex items-center gap-6 font-mono text-xs uppercase text-zinc-400">
             <a href="#" className="hover:text-white transition-colors duration-200">Workshop Login</a>
-            <button className="bg-white text-[#07090f] px-6 py-2 rounded-full font-bold hover:bg-zinc-200 transition-colors duration-200">
+            <button className="bg-white/95 text-[#07090f] px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wide hover:bg-white transition-colors duration-200 flex items-center gap-2 shadow-lg shadow-white/10">
               Get Started
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
             </button>
           </div>
         </div>
