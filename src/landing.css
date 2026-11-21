@@ -1,0 +1,483 @@
+/* ─────────────────────────────────────────────────────────────
+   Vira Intelligence — landing page (nav, hero, quote panel)
+   Everything is scoped under .vira-* so it can't leak into the
+   results list, which still uses Tailwind utility classes.
+   ───────────────────────────────────────────────────────────── */
+
+.vira-page,
+.vira-page *,
+.vira-page *::before,
+.vira-page *::after {
+  box-sizing: border-box;
+}
+
+.vira-page {
+  --vira-gutter: clamp(20px, 5vw, 96px);
+  --vira-ink: #f3f3f7;
+  --vira-line: rgba(255, 255, 255, 0.14);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--vira-ink);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(900px 620px at 88% 18%, rgba(52, 70, 200, 0.38), transparent 62%),
+    radial-gradient(700px 480px at 8% 6%, rgba(190, 30, 55, 0.2), transparent 62%),
+    linear-gradient(180deg, #070817 0%, #05060e 60%, #0a0b18 100%);
+  background-attachment: fixed;
+}
+
+.vira-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Navigation ---------- */
+.vira-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px var(--vira-gutter) 0;
+}
+
+.vira-brand {
+  font-weight: 700;
+  font-size: clamp(1rem, 2.2vw, 1.9rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--vira-ink);
+  text-shadow: 0 0 18px rgba(255, 90, 90, 0.35);
+}
+
+.vira-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.vira-nav-link {
+  color: var(--vira-ink);
+  font-size: 1rem;
+  text-decoration: none;
+  opacity: 0.92;
+  transition: opacity 0.2s;
+}
+.vira-nav-link:hover {
+  opacity: 1;
+}
+
+.vira-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 13px 18px 13px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--vira-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.vira-btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+}
+.vira-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #8b8d99 0 22%, #fff 25% 100%);
+}
+
+/* ---------- Hero ---------- */
+.vira-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vira-hero {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--vira-gutter);
+  min-height: clamp(640px, 46vw, 800px);
+}
+
+.vira-swoosh {
+  position: absolute;
+  left: 0;
+  top: 3%;
+  width: 78%;
+  height: 46%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.vira-hero-copy {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 0 clamp(40px, 5vw, 90px);
+}
+
+.vira-h1 {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  font-family: 'Playfair Display', 'Didot', 'Bodoni 72', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.7vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  background: linear-gradient(180deg, #ffffff 0%, #d4d5de 55%, #b9bac8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.55));
+}
+.vira-h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.vira-lede {
+  margin: clamp(22px, 3vw, 38px) 0 clamp(36px, 7vw, 120px);
+  max-width: 29em;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  line-height: 1.38;
+  color: var(--vira-ink);
+  opacity: 0.95;
+}
+
+/* ---------- Search ---------- */
+.vira-search {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  width: min(100%, 620px);
+}
+
+.vira-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  background: rgba(18, 20, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.vira-field:focus-within {
+  border-color: rgba(93, 123, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(93, 123, 255, 0.18);
+}
+
+.vira-field-icon {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d9dbea;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.vira-field-spark {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+}
+
+.vira-field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--vira-ink);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+.vira-field input::placeholder {
+  color: #8d90a3;
+}
+
+.vira-btn-solid {
+  flex: none;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 12px;
+  background: #2a2c3a;
+  color: var(--vira-ink);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.vira-btn-solid:hover {
+  background: #383b50;
+}
+.vira-btn-solid:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Exact-fitment selectors ---------- */
+.vira-fitment {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 620px);
+}
+.vira-fitment-label {
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8d90a3;
+}
+.vira-select {
+  color-scheme: dark;
+  padding: 8px 12px;
+  background: rgba(18, 20, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #c9cad6;
+  font: inherit;
+  font-size: 0.78rem;
+  outline: 0;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.vira-select:focus {
+  border-color: rgba(93, 123, 255, 0.8);
+}
+.vira-select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.vira-link-btn {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #8d90a3;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.vira-link-btn:hover {
+  color: #d4d5de;
+}
+
+/* ---------- Engine visual ---------- */
+.vira-hero-visual {
+  position: absolute;
+  z-index: 2;
+  right: 0; /* bleeds off the right edge */
+  bottom: -70px; /* pedestal tucks behind the quote panel */
+  width: min(48vw, 780px);
+  pointer-events: none;
+}
+/* when search results sit between hero and panel, end the image softly instead */
+.vira-hero--active .vira-hero-visual {
+  bottom: 0;
+}
+
+.vira-engine {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: vira-float 8s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent 100%);
+}
+
+@keyframes vira-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Search results wrapper ---------- */
+.vira-results {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  /* same side gutters as the hero so results line up with the headline */
+  padding-left: var(--vira-gutter);
+  padding-right: var(--vira-gutter);
+}
+
+/* ---------- Quote panel ---------- */
+.vira-panel {
+  position: relative;
+  z-index: 4;
+  margin: 0 clamp(0px, 1vw, 16px) clamp(0px, 1vw, 16px);
+  padding: clamp(36px, 4.5vw, 64px) 0 clamp(32px, 4vw, 52px);
+  background: linear-gradient(180deg, rgba(34, 35, 46, 0.98), rgba(24, 25, 33, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 44px 44px 28px 28px;
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.vira-quote {
+  margin: 0;
+  padding: 0 4vw;
+  font-family: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.85vw, 3.2rem);
+  line-height: 1.12;
+  color: #ececf1;
+  text-wrap: balance;
+}
+
+.vira-cite {
+  margin: 8px 0 0;
+  padding: 0 4vw;
+  font-family: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.65vw, 1.6rem);
+  color: #b8bac8;
+}
+
+.vira-tagline {
+  margin: clamp(22px, 3vw, 42px) 0 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 30px);
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.85vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ececf1;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+}
+.vira-rule {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 1px;
+  background: var(--vira-line);
+}
+.vira-tagline-text {
+  flex: 0 1 auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 960px) {
+  .vira-hero {
+    min-height: 0;
+  }
+  .vira-h1 {
+    width: auto;
+    font-size: clamp(1.9rem, 7.4vw, 3.4rem);
+  }
+  .vira-h1 span {
+    white-space: normal;
+  }
+  .vira-hero-copy {
+    padding-bottom: 8px;
+  }
+  .vira-lede {
+    margin-bottom: 36px;
+  }
+  .vira-swoosh {
+    width: 100%;
+    height: 30%;
+  }
+  .vira-hero-visual {
+    position: relative;
+    bottom: auto;
+    /* still bleeds off the right edge */
+    margin: 10px calc(var(--vira-gutter) * -1) -50px auto;
+    width: min(calc(100% + var(--vira-gutter)), 620px);
+  }
+  .vira-hero--active .vira-hero-visual {
+    bottom: auto;
+  }
+  .vira-tagline {
+    justify-content: center;
+  }
+  .vira-rule {
+    display: none;
+  }
+  .vira-quote,
+  .vira-cite {
+    padding: 0 var(--vira-gutter);
+  }
+}
+
+@media (max-width: 560px) {
+  .vira-nav {
+    padding-top: 20px;
+  }
+  .vira-nav-actions {
+    gap: 14px;
+  }
+  .vira-nav-link,
+  .vira-btn-outline {
+    font-size: 0.9rem;
+  }
+  .vira-btn-outline {
+    padding: 9px 14px;
+  }
+  .vira-dot {
+    display: none;
+  }
+  .vira-search {
+    flex-direction: column;
+  }
+  .vira-btn-solid {
+    padding: 14px;
+  }
+  .vira-panel {
+    margin: 0;
+    border-radius: 28px 28px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vira-engine {
+    animation: none;
+  }
+}
