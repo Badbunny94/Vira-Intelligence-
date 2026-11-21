@@ -15,7 +15,6 @@ export default function App() {
   const [selYear, setSelYear] = useState('');
   const [selEngine, setSelEngine] = useState('');
 
-  // Only active when there is an actual non-empty search / filter choice
   const hasActiveQuery = Boolean(
     query.trim().length > 0 ||
     selBrand ||
@@ -89,7 +88,6 @@ export default function App() {
     return results;
   }, [hasActiveQuery, query, fitment, selBrand, selModel, selYear, selEngine]);
 
-  // Build active query summary text for the results header
   const querySummary = (() => {
     const parts: string[] = [];
     if (selBrand) parts.push(selBrand);
@@ -101,20 +99,18 @@ export default function App() {
   })();
 
   return (
-    <div className="min-h-screen bg-[#07090f] text-slate-100 font-sans selection:bg-blue-500/30 flex flex-col">
+    <div className="min-h-screen flex flex-col" style={{ background: 'radial-gradient(circle at 72% 42%, #0d1b3e 0%, #060913 55%, #040509 100%)' }}>
 
       {/* ═══════════════════════════════════════════════════════════
           TOP NAVBAR
       ═══════════════════════════════════════════════════════════ */}
-      <nav className="w-full border-b border-white/10 bg-[#07090f]/80 backdrop-blur-md sticky top-0 z-50">
+      <nav className="w-full border-b border-white/10 bg-[#07090f]/70 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-          {/* Left: Logo badge with shimmer + nav links */}
+          {/* Left: Logo badge + nav links */}
           <div className="flex items-center gap-8">
-            {/* White pill logo badge */}
             <div className="bg-white text-black font-bold px-3.5 py-1.5 rounded-md flex items-center gap-2 shadow-lg">
               <span className="shimmer-text text-sm tracking-wide">VIRA INTELLIGENCE</span>
             </div>
-            {/* Muted nav links */}
             <div className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-400">
               <a href="#" className="hover:text-white transition-colors duration-200">Parts Catalog</a>
               <a href="#" className="hover:text-white transition-colors duration-200">Diagnostics</a>
@@ -137,44 +133,40 @@ export default function App() {
       </nav>
 
       {/* ═══════════════════════════════════════════════════════════
-          HERO SECTION — editorial layout, always visible
+          HERO — spacious split layout
       ═══════════════════════════════════════════════════════════ */}
       <main className="flex-1 max-w-7xl mx-auto px-8 w-full">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center py-16 min-h-[65vh]">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center py-20 min-h-[65vh]">
 
-          {/* ─── LEFT COLUMN ─── */}
+          {/* ── LEFT COLUMN ── */}
           <div className="max-w-xl space-y-0">
-            {/* Clean white H1 */}
+            {/* Headline */}
             <h1 className="text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
               Precision OEM Parts.<br />
               Engine Diagnostics.<br />
               <span className="text-zinc-400">Guaranteed.</span>
             </h1>
 
-            {/* Muted slate-gray paragraph */}
+            {/* Subtitle */}
             <p className="text-zinc-400 text-base leading-relaxed mt-5 max-w-md">
               Instant vehicle fitment locking, OEM part numbers, and real-time diagnostic intelligence engineered for modern workshops.
             </p>
 
-            {/* Single Unified Search Bar */}
+            {/* Search bar */}
             <div className="mt-8 flex items-center gap-2">
               <div className="relative flex-1">
-                {/* Small AI badge on the left */}
                 <div className="absolute left-3 top-1/2 -translate-y-1/2">
                   <span className="text-[9px] font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-1.5 py-0.5 rounded">AI</span>
                 </div>
                 <input
                   type="text"
                   placeholder="Enter car brand, model, year, CC or OEM part..."
-                  className="w-full bg-[#0b0f19] border border-white/15 text-white placeholder-zinc-500 h-12 pl-14 pr-4 rounded-lg text-sm outline-none focus:border-blue-500/60 transition-colors font-mono"
+                  className="w-full bg-[#0d121f] border border-white/15 text-white placeholder-zinc-500 h-12 pl-14 pr-4 rounded-lg text-sm outline-none focus:border-blue-500/60 transition-colors font-mono"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                 />
               </div>
-              <button
-                className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-12 px-5 rounded-lg flex items-center gap-2 transition-colors whitespace-nowrap"
-                onClick={() => {}}
-              >
+              <button className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-12 px-5 rounded-lg flex items-center gap-2 transition-colors whitespace-nowrap">
                 Search Parts
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -182,11 +174,11 @@ export default function App() {
               </button>
             </div>
 
-            {/* Compact dark dropdown row underneath */}
+            {/* Fitment selector row */}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest shrink-0">Exact Fitment →</span>
               <select
-                className="bg-[#0b0f19] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer"
+                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer"
                 value={selBrand}
                 onChange={e => { setSelBrand(e.target.value); setSelModel(''); setSelYear(''); setSelEngine(''); }}
               >
@@ -194,7 +186,7 @@ export default function App() {
                 {brands.map(b => <option key={b} value={b}>{b}</option>)}
               </select>
               <select
-                className="bg-[#0b0f19] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
                 value={selModel}
                 disabled={!selBrand}
                 onChange={e => { setSelModel(e.target.value); setSelYear(''); setSelEngine(''); }}
@@ -203,7 +195,7 @@ export default function App() {
                 {models.map(m => <option key={m} value={m}>{m}</option>)}
               </select>
               <select
-                className="bg-[#0b0f19] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
                 value={selYear}
                 disabled={!selModel}
                 onChange={e => { setSelYear(e.target.value); setSelEngine(''); }}
@@ -212,16 +204,14 @@ export default function App() {
                 {years.map(y => <option key={y} value={y}>{y}</option>)}
               </select>
               <select
-                className="bg-[#0b0f19] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
                 value={selEngine}
                 disabled={!selYear}
                 onChange={e => setSelEngine(e.target.value)}
               >
                 <option value="">Engine</option>
                 {engines.map((eng) => (
-                  <option key={eng.id} value={eng.id}>
-                    {eng.engine_family}
-                  </option>
+                  <option key={eng.id} value={eng.id}>{eng.engine_family}</option>
                 ))}
               </select>
               {(selBrand || selModel || selYear || selEngine) && (
@@ -235,33 +225,27 @@ export default function App() {
             </div>
           </div>
 
-          {/* ─── RIGHT COLUMN: Borderless engine sculpture ─── */}
+          {/* ── RIGHT COLUMN: Borderless engine sculpture ── */}
           <div className="hidden md:flex items-center justify-center">
             <EngineDiagnosticVisual />
           </div>
         </div>
 
         {/* Mobile: engine visual below hero */}
-        <div className="md:hidden my-8">
+        <div className="md:hidden my-10">
           <EngineDiagnosticVisual />
         </div>
 
-        {/* ═══════════════════════════════════════════════════════════
-            RESULTS SECTION — only when real query is active
-            (NO duplicate search box, NO old AI PARTS panel replacing hero)
-        ═══════════════════════════════════════════════════════════ */}
+        {/* ══ RESULTS — only on active query, no duplicate search bar ══ */}
         {hasActiveQuery && (
-          <section className="mt-8 space-y-6 pb-12">
-            {/* Results header with active filters + Clear Search button */}
+          <section className="mt-10 space-y-6 pb-12">
+            {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">Active Query</p>
                 <p className="text-sm text-zinc-300 font-mono">{querySummary}</p>
               </div>
-              <button
-                onClick={unlockSearch}
-                className="text-zinc-500 hover:text-white font-mono text-xs uppercase underline transition-colors"
-              >
+              <button onClick={unlockSearch} className="text-zinc-500 hover:text-white font-mono text-xs uppercase underline transition-colors">
                 Clear Search
               </button>
             </div>
@@ -275,7 +259,7 @@ export default function App() {
                   className={`px-4 py-2 rounded-lg font-mono text-[10px] font-bold uppercase whitespace-nowrap transition-all border ${
                     activeCategory === cat
                       ? 'bg-rose-600 border-rose-500 text-white'
-                      : 'bg-[#0b0f19] border-white/10 text-zinc-400 hover:border-white/20'
+                      : 'bg-[#0d121f] border-white/10 text-zinc-400 hover:border-white/20'
                   }`}
                 >
                   {cat}
@@ -291,18 +275,18 @@ export default function App() {
               )}
             </div>
 
-            {/* Matching vehicles & OEM parts — dark #0b101b cards, NO bordered box around them */}
+            {/* Results cards */}
             <div className="grid gap-4">
               {filteredResults.length === 0 ? (
-                <div className="text-center py-16 bg-[#0b101b] border border-white/10 rounded-2xl text-zinc-500 font-mono text-sm">
-                  No matching vehicles or parts found for your query.
+                <div className="text-center py-16 bg-[#0d121f] border border-white/10 rounded-2xl text-zinc-500 font-mono text-sm">
+                  No matching vehicles or parts found.
                 </div>
               ) : (
                 filteredResults.map(vehicle => (
-                  <div key={vehicle.id} className="bg-[#0b101b] border border-white/10 rounded-2xl p-6">
+                  <div key={vehicle.id} className="bg-[#0d121f] border border-white/10 rounded-2xl p-6">
                     <div className="flex justify-between items-center mb-5">
                       <div>
-                        <h3 className="text-lg font-bold text-white uppercase font-jakarta">{vehicle.brand} {vehicle.model}</h3>
+                        <h3 className="text-lg font-bold text-white uppercase">{vehicle.brand} {vehicle.model}</h3>
                         <p className="text-[10px] font-mono text-zinc-500 mt-1">
                           {vehicle.engine_family} · {vehicle.engine_cc} · {vehicle.model_years}
                         </p>
@@ -351,13 +335,13 @@ export default function App() {
       </main>
 
       {/* ═══════════════════════════════════════════════════════════
-          BOTTOM ANCHORED CHARCOAL SHOWCASE CARD
+          BOTTOM CHARCOAL SHOWCASE CARD
       ═══════════════════════════════════════════════════════════ */}
-      <footer className="border-t border-white/10 mt-10" style={{ background: '#16171d' }}>
+      <footer className="border-t border-white/10 mt-10" style={{ background: '#17181f' }}>
         <div className="max-w-7xl mx-auto px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: Quote + attribution (5 cols) */}
+          {/* Left — quote + attribution */}
           <div className="lg:col-span-5 space-y-3">
-            <p className="text-2xl md:text-3xl font-medium text-white tracking-tight font-jakarta leading-tight">
+            <p className="text-2xl md:text-3xl font-medium text-white tracking-tight leading-tight">
               &ldquo;Precision OEM fitment and instant diagnostics.&rdquo;
             </p>
             <p className="text-sm text-zinc-400">
@@ -365,20 +349,19 @@ export default function App() {
             </p>
           </div>
 
-          {/* Right: 3 sleek dark inner tiles (7 cols) */}
+          {/* Right — 3 service/motto tiles */}
           <div className="lg:col-span-7 grid grid-cols-3 gap-3">
             {[
-              { title: 'OEM FITMENT LOCK', icon: '🔒' },
-              { title: 'OBD-II DIAGNOSTICS', icon: '⚡' },
-              { title: 'THE EXACT SERVICE YOUR CAR NEEDS.', icon: '✓' },
+              'OEM FITMENT',
+              'ENGINE DIAGNOSTICS',
+              'THE EXACT SERVICE YOUR CAR NEEDS.',
             ].map((tile, i) => (
               <div
                 key={i}
-                className="bg-[#1e2028] border border-white/10 rounded-xl p-4 text-center hover:border-white/20 transition-colors"
+                className="bg-[#1e2028] border border-white/10 rounded-xl p-5 text-center hover:border-white/20 transition-colors"
               >
-                <div className="text-xl mb-2">{tile.icon}</div>
-                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-300 leading-snug">
-                  {tile.title}
+                <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-200 leading-snug">
+                  {tile}
                 </p>
               </div>
             ))}

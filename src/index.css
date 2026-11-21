@@ -2,19 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom keyframes for shimmer sweep & ambient pulse ── */
+/* ── Custom keyframes ── */
 @layer utilities {
   @keyframes shimmer-sweep {
     0%   { background-position: -200% center; }
     100% { background-position: 200% center; }
   }
-  @keyframes ambient-float {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(-6px); }
-  }
 }
 
-/* ── Base page background — obsidian → midnight navy gradient ── */
+/* ── Base page background — obsidian → midnight navy ── */
 body {
   background: radial-gradient(circle at 72% 42%, #0d1b3e 0%, #060913 55%, #040509 100%);
   color: #f8fafc;
@@ -22,31 +18,31 @@ body {
   min-height: 100vh;
 }
 
-/* ── Typography overrides ── */
-h1, h2, h3, h4, h5, h6 {
+/* ── Typography: use Plus Jakarta Sans for headings ── */
+h1, h2, h3, h4, h5, h6,
+.font-jakarta {
   font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: -0.02em;
 }
 
-/* ── Shimmer utility for logo badge ── */
+/* ── Shimmer sweep for logo badge text ── */
 .shimmer-text {
   background: linear-gradient(
     90deg,
-    #ffffff 0%,
-    #ffffff 40%,
+    #0f172a 0%,
+    #0f172a 35%,
     #3b82f6 50%,
-    #ef4444 60%,
-    #ffffff 70%,
-    #ffffff 100%
+    #ef4444 65%,
+    #0f172a 80%,
+    #0f172a 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: shimmer-sweep 4s linear infinite;
+  animation: shimmer-sweep 5s linear infinite;
 }
 
-/* Hide default spinner on number inputs */
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
   -webkit-appearance: none;
