@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import EngineDiagnosticVisual from './components/EngineDiagnosticVisual';
+import HeroSwoosh from './components/HeroSwoosh';
 import AIPartsAssistant from './components/AIPartsAssistant';
 import { partsDatabase, Vehicle } from './data/partsDatabase';
 import { categorizePart } from './utils/smartPartsSearch';
+import './landing.css';
 
 export default function App() {
   const [query, setQuery] = useState('');
@@ -98,92 +99,80 @@ export default function App() {
     return parts.join(' · ') || 'Search Results';
   })();
 
+  const handleAnalyze = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!hasActiveQuery) return;
+    // Results already filter live as the user types; on submit just bring them into view.
+    requestAnimationFrame(() => {
+      document.getElementById('vira-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
   return (
-    <div
-      className="min-h-screen flex flex-col text-slate-100 font-sans selection:bg-blue-500/30"
-      style={{ background: 'radial-gradient(ellipse at 70% 30%, #0d1b3e 0%, #060913 50%, #040509 100%)' }}
-    >
+    <div className="vira-page selection:bg-blue-500/30">
 
       {/* ════════════════════════════════════════════════════════════
           TOP NAVBAR
       ════════════════════════════════════════════════════════════ */}
-      <nav className="w-full border-b border-white/10 bg-[#060913]/75 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-8">
-            <span className="text-sm font-semibold tracking-[0.15em] uppercase text-white">
-              VIRA INTELLIGENCE
-            </span>
-            <div className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-400">
-              <a href="#" className="hover:text-white transition-colors duration-200">Parts Catalog</a>
-              <a href="#" className="hover:text-white transition-colors duration-200">Diagnostics</a>
-              <a href="#" className="hover:text-white transition-colors duration-200">Fitment Lock</a>
-              <a href="#" className="hover:text-white transition-colors duration-200">Vira Auto</a>
-            </div>
-          </div>
-          <div className="flex items-center gap-6 font-mono text-xs uppercase text-zinc-400">
-            <a href="#" className="text-zinc-300 hover:text-white transition-colors duration-200">Login</a>
-            <button className="border border-white/25 bg-white/5 text-white hover:bg-white/10 px-4 py-1.5 rounded-full flex items-center gap-2 transition-all duration-200">
-              Get started
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <header className="vira-nav">
+        <span className="vira-brand">Vira Intelligence</span>
+        <nav className="vira-nav-actions" aria-label="Account">
+          <a href="#" className="vira-nav-link">Login</a>
+          <button type="button" className="vira-btn-outline">
+            Get started
+            <span className="vira-dot" aria-hidden="true" />
+          </button>
+        </nav>
+      </header>
 
       {/* ════════════════════════════════════════════════════════════
-          HERO — split: editorial text left, engine sculpture right
+          HERO — editorial text left, engine sculpture bleeding off the right
       ════════════════════════════════════════════════════════════ */}
-      <main className="flex-1 max-w-7xl mx-auto px-8 w-full">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center py-20 min-h-[65vh]">
+      <main className="vira-main">
+        <section className={`vira-hero${hasActiveQuery ? ' vira-hero--active' : ''}`}>
+          <HeroSwoosh />
 
           {/* ── LEFT: Editorial copy ── */}
-          <div className="space-y-0">
-            {/* Small label above H1 */}
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-4">
-              VIRA INTELLIGENCE
-            </p>
-
-            {/* Large serif H1 — three stacked lines */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-white">
-              VIRA INTELLIGENCE<br />
-              <span className="text-zinc-300">SOLUTIONS. ADVANCED.</span><br />
-              <span className="text-zinc-500">RELIABLE.</span>
+          <div className="vira-hero-copy">
+            <h1 className="vira-h1">
+              <span>Vira Intelligence</span>
+              <span>Solutions. Advanced.</span>
+              <span>Reliable.</span>
             </h1>
 
-            {/* Two-line description */}
-            <p className="text-zinc-400 text-sm md:text-base leading-relaxed mt-5 max-w-md">
+            <p className="vira-lede">
               Engineering the future with state-of-the-art mechanical systems. Our patented designs ensure efficiency and longevity in every component.
             </p>
 
             {/* Single search bar */}
-            <div className="mt-8 flex items-center gap-2">
-              <div className="relative flex-1">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2">
-                  <span className="text-[9px] font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-1.5 py-0.5 rounded">AI</span>
-                </div>
+            <form className="vira-search" onSubmit={handleAnalyze} autoComplete="off">
+              <label className="vira-field">
+                <span className="vira-field-icon" aria-hidden="true">
+                  AI
+                  <svg className="vira-field-spark" width="9" height="9" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z" />
+                  </svg>
+                </span>
+                <span className="vira-sr-only">Mechanical part ID or need</span>
                 <input
                   type="text"
+                  name="q"
                   placeholder="Enter your specific mech part ID or need..."
-                  className="w-full bg-[#0d121f] border border-white/15 text-white placeholder-zinc-500 h-12 pl-12 pr-4 rounded-lg text-sm outline-none focus:border-blue-500/60 transition-colors font-mono"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                 />
-              </div>
-              <button className="bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium h-12 px-5 rounded-lg flex items-center gap-2 transition-colors whitespace-nowrap">
+              </label>
+              <button className="vira-btn-solid" type="submit">
                 Analyze Mech Data
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
               </button>
-            </div>
+            </form>
 
             {/* Compact fitment selector row */}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-mono uppercase text-zinc-500 tracking-widest shrink-0">Exact Fitment →</span>
+            <div className="vira-fitment">
+              <span className="vira-fitment-label">Exact Fitment →</span>
               <select
-                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer"
+                className="vira-select"
+                aria-label="Brand"
                 value={selBrand}
                 onChange={e => { setSelBrand(e.target.value); setSelModel(''); setSelYear(''); setSelEngine(''); }}
               >
@@ -191,7 +180,8 @@ export default function App() {
                 {brands.map(b => <option key={b} value={b}>{b}</option>)}
               </select>
               <select
-                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="vira-select"
+                aria-label="Model"
                 value={selModel}
                 disabled={!selBrand}
                 onChange={e => { setSelModel(e.target.value); setSelYear(''); setSelEngine(''); }}
@@ -200,7 +190,8 @@ export default function App() {
                 {models.map(m => <option key={m} value={m}>{m}</option>)}
               </select>
               <select
-                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="vira-select"
+                aria-label="Year"
                 value={selYear}
                 disabled={!selModel}
                 onChange={e => { setSelYear(e.target.value); setSelEngine(''); }}
@@ -209,7 +200,8 @@ export default function App() {
                 {years.map(y => <option key={y} value={y}>{y}</option>)}
               </select>
               <select
-                className="bg-[#0d121f] border border-white/10 text-zinc-300 text-xs rounded-md px-3 py-2 outline-none focus:border-blue-500/50 cursor-pointer disabled:opacity-40"
+                className="vira-select"
+                aria-label="Engine"
                 value={selEngine}
                 disabled={!selYear}
                 onChange={e => setSelEngine(e.target.value)}
@@ -221,8 +213,9 @@ export default function App() {
               </select>
               {(selBrand || selModel || selYear || selEngine) && (
                 <button
+                  type="button"
                   onClick={() => { setSelBrand(''); setSelModel(''); setSelYear(''); setSelEngine(''); }}
-                  className="ml-auto text-zinc-500 hover:text-zinc-300 text-xs font-mono underline transition-colors"
+                  className="vira-link-btn"
                 >
                   Clear
                 </button>
@@ -230,20 +223,22 @@ export default function App() {
             </div>
           </div>
 
-          {/* ── RIGHT: Borderless 3D engine sculpture ── */}
-          <div className="hidden md:flex items-center justify-center">
-            <EngineDiagnosticVisual />
+          {/* ── RIGHT: engine render, bleeds off the edge and tucks behind the quote panel ── */}
+          <div className="vira-hero-visual">
+            <img
+              className="vira-engine"
+              src="/engine.webp"
+              width={1017}
+              height={955}
+              alt="Illuminated engine on a display pedestal"
+              draggable={false}
+            />
           </div>
-        </div>
-
-        {/* Mobile: engine visual below hero */}
-        <div className="md:hidden my-10 flex justify-center">
-          <EngineDiagnosticVisual />
-        </div>
+        </section>
 
         {/* ══ RESULTS — only when active query, no duplicate search bar ══ */}
         {hasActiveQuery && (
-          <section className="mt-10 space-y-6 pb-12">
+          <section id="vira-results" className="vira-results mt-10 space-y-6 pb-12">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">Active Query</p>
@@ -337,29 +332,20 @@ export default function App() {
       </main>
 
       {/* ════════════════════════════════════════════════════════════
-          BOTTOM SHOWCASE CARD — wide dark banner, matching reference
+          BOTTOM QUOTE PANEL — wide dark rounded banner, matching the mockup
       ════════════════════════════════════════════════════════════ */}
-      <footer className="border-t border-white/10 mt-10" style={{ background: '#17181f' }}>
-        <div className="max-w-7xl mx-auto px-8 py-10">
-          {/* Quote + attribution */}
-          <div className="text-center mb-6">
-            <p className="text-lg md:text-xl font-medium text-white tracking-tight leading-snug font-serif">
-              &ldquo;Precision OEM fitment and instant diagnostics&mdash;built for real workshop speed.&rdquo;
-            </p>
-            <p className="text-sm text-zinc-400 mt-2">
-              Dhanesh Sheth — Founder &amp; Managing Director, Vira Auto, Vasai
-            </p>
-          </div>
-
-          {/* Divider line + motto */}
-          <div className="flex items-center justify-center gap-4 mt-4">
-            <div className="h-px flex-1 max-w-[120px] bg-white/15" />
-            <p className="text-xl md:text-2xl font-bold tracking-[0.12em] uppercase text-white">
-              The exact service your car needs.
-            </p>
-            <div className="h-px flex-1 max-w-[120px] bg-white/15" />
-          </div>
-        </div>
+      <footer className="vira-panel">
+        <blockquote className="vira-quote">
+          &ldquo;Precision OEM fitment and instant diagnostics&mdash;built for real workshop speed.&rdquo;
+        </blockquote>
+        <p className="vira-cite">
+          &mdash; Dhanesh Sheth, Founder &amp; Managing Director, Vira Auto, Vasai
+        </p>
+        <h2 className="vira-tagline">
+          <span className="vira-rule" aria-hidden="true" />
+          <span className="vira-tagline-text">The exact service your car needs.</span>
+          <span className="vira-rule" aria-hidden="true" />
+        </h2>
       </footer>
     </div>
   );
