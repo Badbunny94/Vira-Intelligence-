@@ -1,15 +1,118 @@
 import React, { useState, useMemo } from 'react';
 import HeroSwoosh from './components/HeroSwoosh';
-import AIPartsAssistant from './components/AIPartsAssistant';
-import { partsDatabase, Vehicle } from './data/partsDatabase';
+import { partsDatabase, Vehicle, VehiclePart } from './data/partsDatabase';
 import { categorizePart } from './utils/smartPartsSearch';
+import { searchCatalog, describeInterpretation, PartHit } from './search/engine';
 import './landing.css';
+
+const TOTAL_PARTS = partsDatabase.reduce((n, v) => n + v.parts.length, 0);
+
+/** One part with its OEM number and price. `hit` is set when it matched the search. */
+function PartCard({ part, hit, elsewhere = false }: { part: VehiclePart; hit?: PartHit; elsewhere?: boolean }) {
+  // Parts shown under "Also in the catalogue" belong to another year / vehicle, so never call them an exact match.
+  const exact = hit?.tier === 'exact' && !elsewhere;
+  return (
+    <div
+      className={`p-4 rounded-xl border space-y-2 ${
+        hit ? (exact ? 'bg-rose-500/5 border-rose-500/40' : 'bg-zinc-900/40 border-amber-400/30') : 'bg-zinc-900/40 border-white/5'
+      }`}
+    >
+      {hit && (
+        <span
+          className={`inline-block text-[9px] font-mono font-bold uppercase tracking-widest ${
+            exact ? 'text-rose-400' : 'text-amber-300'
+          }`}
+        >
+          {exact ? 'Exact match' : elsewhere && hit.tier === 'exact' ? 'Same part name' : 'Related'}
+        </span>
+      )}
+      <div className="flex justify-between gap-3">
+        <h4 className="text-xs font-bold text-white uppercase">{part.part_name}</h4>
+        <span className="text-rose-500 font-mono text-xs shrink-0">₹{part.price_inr.toLocaleString()}</span>
+      </div>
+      <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono">
+        <span className="break-all">OEM: {part.oem_part_number}</span>
+        <button
+          type="button"
+          onClick={() => navigator.clipboard?.writeText(part.oem_part_number)}
+          className="hover:text-white transition-colors ml-3 shrink-0"
+        >
+          COPY
+        </button>
+      </div>
+      {hit && hit.reasons.length > 0 && <p className="text-[10px] text-zinc-400 leading-snug">{hit.reasons.join(' · ')}</p>}
+    </div>
+  );
+}
+
+interface VehicleCardProps {
+  vehicle: Vehicle;
+  hits: PartHit[];
+  reason?: string;
+  open: boolean;
+  selected: boolean;
+  onToggle: () => void;
+  inCategory: (partName: string) => boolean;
+}
+
+/** A vehicle with the parts that matched the search; "View all parts" reveals the rest. */
+function VehicleCard({ vehicle, hits, reason, open, selected, onToggle, inCategory }: VehicleCardProps) {
+  const hitByOem = new Map(hits.map(h => [h.part.oem_part_number, h]));
+  const shownHits = hits.filter(h => inCategory(h.part.part_name));
+  const allParts = vehicle.parts
+    .filter(p => inCategory(p.part_name))
+    .sort((a, b) => Number(hitByOem.has(b.oem_part_number)) - Number(hitByOem.has(a.oem_part_number)));
+  const toggleLabel = open
+    ? 'Hide parts'
+    : hits.length > 0
+      ? `View all ${vehicle.parts.length} parts ↗`
+      : 'View Parts ↗';
+
+  return (
+    <div className="bg-[#0d121f] border border-white/10 rounded-2xl p-6">
+      <div className="flex justify-between items-center gap-4">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold text-white uppercase">{vehicle.brand} {vehicle.model}</h3>
+          <p className="text-[10px] font-mono text-zinc-500 mt-1">
+            {vehicle.engine_family} · {vehicle.engine_cc} · {vehicle.model_years} · {vehicle.fuel_type} {vehicle.transmission_type}
+          </p>
+          {reason && <p className="text-[10px] font-mono text-amber-300 mt-2">{reason}</p>}
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
+          {selected && <span className="text-[10px] font-mono text-blue-400 uppercase tracking-wider">Selected</span>}
+          <button
+            type="button"
+            onClick={onToggle}
+            className="text-rose-500 text-xs font-mono font-bold uppercase hover:text-rose-400 transition-colors"
+          >
+            {toggleLabel}
+          </button>
+        </div>
+      </div>
+
+      {!open && shownHits.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-white/10 pt-5 mt-5">
+          {shownHits.map(h => <PartCard key={h.part.oem_part_number} part={h.part} hit={h} elsewhere={Boolean(reason)} />)}
+        </div>
+      )}
+      {open && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-white/10 pt-5 mt-5">
+          {allParts.length === 0 ? (
+            <p className="text-xs font-mono text-zinc-500">No parts in this category for this vehicle.</p>
+          ) : (
+            allParts.map(p => <PartCard key={p.oem_part_number} part={p} hit={hitByOem.get(p.oem_part_number)} elsewhere={Boolean(reason)} />)
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [fitment, setFitment] = useState<Vehicle | null>(null);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const [selBrand, setSelBrand] = useState('');
   const [selModel, setSelModel] = useState('');
@@ -50,7 +153,7 @@ export default function App() {
     if (fitment?.id === vehicle.id) unlockSearch();
     else {
       setFitment(vehicle);
-      setExpandedId(vehicle.id);
+      setExpanded({ [vehicle.id]: true });
       setSelBrand(vehicle.brand);
       setSelModel(vehicle.model);
       setSelYear(vehicle.model_years);
@@ -65,39 +168,46 @@ export default function App() {
     setSelYear('');
     setSelEngine('');
     setQuery('');
-    setExpandedId(null);
+    setExpanded({});
     setActiveCategory('All');
   };
 
-  const filteredResults = useMemo(() => {
-    if (!hasActiveQuery) return [];
-    if (fitment && selEngine === fitment.id) return [fitment];
-    let results = partsDatabase;
-    if (selBrand) results = results.filter(v => v.brand === selBrand);
-    if (selModel) results = results.filter(v => v.model === selModel);
-    if (selYear) results = results.filter(v => v.model_years === selYear);
-    if (selEngine) results = results.filter(v => v.id === selEngine);
-    if (query.trim()) {
-      const q = query.toLowerCase().trim();
-      results = results.filter(
-        v =>
-          v.model.toLowerCase().includes(q) ||
-          v.brand.toLowerCase().includes(q) ||
-          v.parts.some(p => p.part_name.toLowerCase().includes(q) || p.oem_part_number.toLowerCase().includes(q)),
-      );
-    }
-    return results;
-  }, [hasActiveQuery, query, fitment, selBrand, selModel, selYear, selEngine]);
+  // The smart engine reads the typed text; the Exact Fitment dropdowns lock the vehicle.
+  const outcome = useMemo(
+    () =>
+      hasActiveQuery
+        ? searchCatalog(partsDatabase, query, {
+            brand: selBrand || undefined,
+            model: selModel || undefined,
+            year: selYear || undefined,
+            engineId: selEngine || undefined,
+          })
+        : null,
+    [hasActiveQuery, query, selBrand, selModel, selYear, selEngine],
+  );
 
-  const querySummary = (() => {
-    const parts: string[] = [];
-    if (selBrand) parts.push(selBrand);
-    if (selModel) parts.push(selModel);
-    if (selYear) parts.push(selYear);
-    if (selEngine) parts.push('Engine');
-    if (query.trim()) parts.push(`"${query.trim()}"`);
-    return parts.join(' · ') || 'Search Results';
-  })();
+  const inCategory = (partName: string) =>
+    activeCategory === 'All' || (categorizePart(partName) as string) === activeCategory;
+
+  // For part searches, a vehicle only stays listed if some matched part is in the chosen category.
+  const visibleResults = (outcome?.results ?? []).filter(
+    r => !outcome?.partSearch || r.partHits.some(h => inCategory(h.part.part_name)),
+  );
+  const visibleAlso = (outcome?.also ?? []).filter(
+    r => r.partHits.length === 0 || r.partHits.some(h => inCategory(h.part.part_name)),
+  );
+  const understood = outcome && query.trim() ? describeInterpretation(outcome.interpretation) : [];
+  const exactCount = outcome
+    ? outcome.partSearch
+      ? outcome.results.reduce((n, r) => n + r.partHits.filter(h => h.tier === 'exact').length, 0)
+      : outcome.results.length
+    : 0;
+
+  // Default: open the vehicle when it is the only result of a vehicle search.
+  const isOpen = (r: { vehicle: Vehicle; partHits: PartHit[] }) =>
+    expanded[r.vehicle.id] ?? (!outcome?.partSearch && visibleResults.length === 1 && r.partHits.length === 0);
+  const toggle = (r: { vehicle: Vehicle; partHits: PartHit[] }) =>
+    setExpanded(prev => ({ ...prev, [r.vehicle.id]: !isOpen(r) }));
 
   const handleAnalyze = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -239,15 +349,58 @@ export default function App() {
         {/* ══ RESULTS — only when active query, no duplicate search bar ══ */}
         {hasActiveQuery && (
           <section id="vira-results" className="vira-results mt-10 space-y-6 pb-12">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="min-w-0">
                 <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 mb-1">Active Query</p>
-                <p className="text-sm text-zinc-300 font-mono">{querySummary}</p>
+                <p className="text-sm text-zinc-300 font-mono break-words">
+                  {query.trim() ? `"${query.trim()}"` : [selBrand, selModel, selYear].filter(Boolean).join(' · ') || 'Search Results'}
+                </p>
               </div>
-              <button onClick={unlockSearch} className="text-zinc-500 hover:text-white font-mono text-xs uppercase underline transition-colors">
+              <button onClick={unlockSearch} className="text-zinc-500 hover:text-white font-mono text-xs uppercase underline transition-colors shrink-0">
                 Clear Search
               </button>
             </div>
+
+            {outcome && (
+              <div className="space-y-3" aria-live="polite">
+                {understood.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">Understood as</span>
+                    {understood.map(c => (
+                      <span
+                        key={c.label}
+                        className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-200"
+                      >
+                        <span className="text-zinc-500">{c.label}</span> {c.value}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <p
+                  className={`text-xs font-mono font-bold uppercase tracking-wider ${
+                    outcome.status === 'exact' ? 'text-emerald-400' : outcome.status === 'closest' ? 'text-amber-300' : 'text-zinc-400'
+                  }`}
+                >
+                  {outcome.status === 'exact' &&
+                    `${exactCount} exact ${outcome.partSearch ? (exactCount === 1 ? 'part match' : 'part matches') : exactCount === 1 ? 'vehicle' : 'vehicles'}`}
+                  {outcome.status === 'closest' && 'Closest matches, not an exact fit'}
+                  {outcome.status === 'none' && 'No match in the catalogue'}
+                </p>
+
+                {outcome.notes.length > 0 && (
+                  <div
+                    className={`rounded-xl border px-4 py-3 text-xs font-mono leading-relaxed space-y-1 ${
+                      outcome.status === 'exact'
+                        ? 'border-blue-400/20 bg-blue-400/5 text-blue-100'
+                        : 'border-amber-400/20 bg-amber-400/5 text-amber-100'
+                    }`}
+                  >
+                    {outcome.notes.map((n, i) => <p key={i}>{n}</p>)}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="flex items-center gap-2 overflow-x-auto pb-2">
               {categories.map(cat => (
@@ -265,7 +418,7 @@ export default function App() {
               ))}
               {(selBrand || selModel || selYear || selEngine || query.trim()) && (
                 <button
-                  onClick={() => { setActiveCategory('All'); setSelBrand(''); setSelModel(''); setSelYear(''); setSelEngine(''); setQuery(''); setFitment(null); setExpandedId(null); }}
+                  onClick={() => { setActiveCategory('All'); setSelBrand(''); setSelModel(''); setSelYear(''); setSelEngine(''); setQuery(''); setFitment(null); setExpanded({}); }}
                   className="ml-auto text-zinc-500 hover:text-zinc-300 text-xs font-mono underline transition-colors shrink-0"
                 >
                   Reset Filters
@@ -274,59 +427,58 @@ export default function App() {
             </div>
 
             <div className="grid gap-4">
-              {filteredResults.length === 0 ? (
-                <div className="text-center py-16 bg-[#0d121f] border border-white/10 rounded-2xl text-zinc-500 font-mono text-sm">
-                  No matching vehicles or parts found.
+              {visibleResults.length === 0 && visibleAlso.length === 0 ? (
+                <div className="py-14 px-6 text-center bg-[#0d121f] border border-white/10 rounded-2xl text-zinc-400 font-mono text-sm space-y-2">
+                  <p>
+                    {outcome && outcome.results.length > 0
+                      ? 'Nothing in this category. Try “All”.'
+                      : 'We could not find that in the catalogue.'}
+                  </p>
+                  {outcome?.suggestions.map((s, i) => <p key={i} className="text-xs text-zinc-500">{s}</p>)}
                 </div>
               ) : (
-                filteredResults.map(vehicle => (
-                  <div key={vehicle.id} className="bg-[#0d121f] border border-white/10 rounded-2xl p-6">
-                    <div className="flex justify-between items-center mb-5">
-                      <div>
-                        <h3 className="text-lg font-bold text-white uppercase">{vehicle.brand} {vehicle.model}</h3>
-                        <p className="text-[10px] font-mono text-zinc-500 mt-1">
-                          {vehicle.engine_family} · {vehicle.engine_cc} · {vehicle.model_years}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {fitment?.id === vehicle.id && (
-                          <span className="text-[10px] font-mono text-blue-400 uppercase tracking-wider">Selected</span>
-                        )}
-                        <button
-                          onClick={() => setExpandedId(expandedId === vehicle.id ? null : vehicle.id)}
-                          className="text-rose-500 text-xs font-mono font-bold uppercase hover:text-rose-400 transition-colors"
-                        >
-                          View Parts ↗
-                        </button>
-                      </div>
-                    </div>
-                    {expandedId === vehicle.id && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-white/10 pt-5">
-                        {vehicle.parts
-                          .filter(p => activeCategory === 'All' || (categorizePart(p.part_name) as string) === activeCategory)
-                          .map((p, i) => (
-                            <div key={i} className="bg-zinc-900/40 p-4 rounded-xl border border-white/5 space-y-2">
-                              <div className="flex justify-between">
-                                <h4 className="text-xs font-bold text-white uppercase">{p.part_name}</h4>
-                                <span className="text-rose-500 font-mono text-xs">₹{p.price_inr.toLocaleString()}</span>
-                              </div>
-                              <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono">
-                                <span>OEM: {p.oem_part_number}</span>
-                                <button
-                                  onClick={() => navigator.clipboard.writeText(p.oem_part_number)}
-                                  className="hover:text-white transition-colors"
-                                >
-                                  COPY
-                                </button>
-                              </div>
-                            </div>
-                          ))}
-                      </div>
-                    )}
-                  </div>
+                visibleResults.map(r => (
+                  <VehicleCard
+                    key={r.vehicle.id}
+                    vehicle={r.vehicle}
+                    hits={r.partHits}
+                    open={isOpen(r)}
+                    selected={fitment?.id === r.vehicle.id}
+                    onToggle={() => toggle(r)}
+                    inCategory={inCategory}
+                  />
                 ))
               )}
             </div>
+
+            {visibleAlso.length > 0 && (
+              <div className="space-y-4">
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                  {visibleResults.length > 0 ? 'Also in the catalogue' : 'You may be looking for'}
+                </p>
+                <div className="grid gap-4">
+                  {visibleAlso.map(r => (
+                    <VehicleCard
+                      key={`also-${r.vehicle.id}`}
+                      vehicle={r.vehicle}
+                      hits={r.partHits}
+                      reason={r.reason}
+                      open={isOpen(r)}
+                      selected={false}
+                      onToggle={() => toggle(r)}
+                      inCategory={inCategory}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {outcome && outcome.status !== 'empty' && (
+              <p className="text-[10px] font-mono text-zinc-600 leading-relaxed">
+                Results come only from the Vira catalogue ({partsDatabase.length} vehicles, {TOTAL_PARTS} parts). If something is not
+                listed, it is not in the catalogue yet. Part numbers and prices are shown exactly as stored there.
+              </p>
+            )}
           </section>
         )}
       </main>
