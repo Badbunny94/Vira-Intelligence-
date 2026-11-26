@@ -1,0 +1,39 @@
+# Porsche. Reference data written from general knowledge, not verified against manufacturer documents.
+Porsche|911|997|2005-2012|3.6L Carrera Flat-6|3596|Petrol|MT/DCT
+Porsche|911|997|2005-2012|3.8L Carrera S Flat-6|3824|Petrol|MT/DCT
+Porsche|911|991|2012-2016|3.4L Carrera Flat-6|3436|Petrol|MT/DCT
+Porsche|911|991|2012-2019|3.8L Carrera S / Turbo Flat-6|3800|Petrol|MT/DCT
+Porsche|911|991.2|2016-2019|3.0L Carrera Twin Turbo Flat-6|2981|Petrol|MT/DCT
+Porsche|911|992|2019-now|3.0L Carrera Twin Turbo Flat-6|2981|Petrol|MT/DCT
+Porsche|911 GT3|992|2021-now|4.0L Flat-6|3996|Petrol|MT/DCT
+Porsche|Cayenne|955 / 957|2007-2010|3.6L V6|3598|Petrol|AT
+Porsche|Cayenne|955 / 957|2007-2010|4.8L V8|4806|Petrol|AT
+Porsche|Cayenne|958|2011-2017|3.6L V6|3598|Petrol|AT
+Porsche|Cayenne|958|2011-2017|3.0L V6 Diesel|2967|Diesel|AT
+Porsche|Cayenne|958|2011-2017|4.2L V8 Diesel|4134|Diesel|AT
+Porsche|Cayenne|9YA|2018-now|3.0L V6 Turbo|2995|Petrol|AT
+Porsche|Cayenne|9YA|2018-now|4.0L V8 Twin Turbo|3996|Petrol|AT
+Porsche|Cayenne E-Hybrid|9YA|2018-now|3.0L V6 Plug-in Hybrid|2995|PHEV|AT
+Porsche|Macan|95B|2014-now|2.0L Turbo|1984|Petrol|DCT
+Porsche|Macan|95B|2014-2018|3.0L V6 Diesel S|2967|Diesel|DCT
+Porsche|Macan|95B|2014-2018|3.0L V6 S Turbo|2997|Petrol|DCT
+Porsche|Macan|95B|2019-now|2.9L V6 GTS Twin Turbo|2894|Petrol|DCT
+Porsche|Macan Electric|1st gen|2024-now|Dual motor 100 kWh|0|Electric|EV
+Porsche|Panamera|970|2010-2016|3.6L V6|3605|Petrol|DCT
+Porsche|Panamera|970|2010-2016|4.8L V8|4806|Petrol|DCT
+Porsche|Panamera|970|2011-2016|3.0L V6 Diesel|2967|Diesel|DCT
+Porsche|Panamera|971|2017-now|2.9L V6 Twin Turbo|2894|Petrol|DCT
+Porsche|Panamera|971|2017-now|4.0L V8 Twin Turbo|3996|Petrol|DCT
+Porsche|Taycan|J1|2020-now|Single motor 79 kWh|0|Electric|EV
+Porsche|Taycan|J1|2020-now|Dual motor 93 kWh|0|Electric|EV
+Porsche|Boxster|987|2005-2012|2.7L Flat-6|2687|Petrol|MT/AT
+Porsche|Boxster|987|2005-2012|3.4L S Flat-6|3436|Petrol|MT/AT
+Porsche|Boxster|981|2012-2016|2.7L Flat-6|2706|Petrol|MT/DCT
+Porsche|Boxster|981|2012-2016|3.4L S Flat-6|3436|Petrol|MT/DCT
+Porsche|718 Boxster|982|2016-now|2.0L Turbo Flat-4|1988|Petrol|MT/DCT
+Porsche|718 Boxster|982|2016-now|2.5L S Turbo Flat-4|2497|Petrol|MT/DCT
+Porsche|718 Boxster|982|2020-now|4.0L GTS Flat-6|3995|Petrol|MT/DCT
+Porsche|Cayman|987|2006-2012|2.7L Flat-6|2687|Petrol|MT/AT
+Porsche|Cayman|981|2013-2016|2.7L Flat-6|2706|Petrol|MT/DCT
+Porsche|718 Cayman|982|2016-now|2.0L Turbo Flat-4|1988|Petrol|MT/DCT
+Porsche|718 Cayman|982|2020-now|4.0L GTS Flat-6|3995|Petrol|MT/DCT

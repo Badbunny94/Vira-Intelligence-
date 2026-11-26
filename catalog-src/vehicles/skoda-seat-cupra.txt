@@ -1,0 +1,84 @@
+# Skoda, SEAT and Cupra. Reference data written from general knowledge, not verified against manufacturer documents.
+Skoda|Fabia|5J|2008-2014|1.2L HTP|1198|Petrol|MT
+Skoda|Fabia|5J|2008-2014|1.2L TSI|1197|Petrol|MT/DCT
+Skoda|Fabia|5J|2008-2014|1.6L TDI|1598|Diesel|MT
+Skoda|Fabia|NJ|2015-2021|1.0L MPI|999|Petrol|MT
+Skoda|Fabia|NJ|2015-2021|1.2L TSI|1197|Petrol|MT/DCT
+Skoda|Fabia|PJ|2022-now|1.0L TSI|999|Petrol|MT/DCT
+Skoda|Rapid|India|2011-2020|1.6L MPI|1598|Petrol|MT/AT
+Skoda|Rapid|India|2011-2014|1.6L TDI|1598|Diesel|MT
+Skoda|Rapid|India|2014-2020|1.5L TDI|1498|Diesel|MT/DCT
+Skoda|Rapid|India|2015-2020|1.2L TSI|1197|Petrol|MT/DCT
+Skoda|Slavia|India|2022-now|1.0L TSI|999|Petrol|MT/AT
+Skoda|Slavia|India|2022-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Skoda|Kushaq|India|2021-now|1.0L TSI|999|Petrol|MT/AT
+Skoda|Kushaq|India|2021-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Skoda|Octavia|1Z|2006-2013|1.4L TSI|1390|Petrol|MT/DCT
+Skoda|Octavia|1Z|2006-2013|1.6L MPI|1598|Petrol|MT/AT
+Skoda|Octavia|1Z|2006-2013|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Octavia|1Z|2006-2013|1.9L TDI|1896|Diesel|MT
+Skoda|Octavia|1Z|2006-2013|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Octavia|5E|2013-2020|1.4L TSI|1395|Petrol|MT/DCT
+Skoda|Octavia|5E|2013-2020|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Octavia|5E|2013-2020|1.6L TDI|1598|Diesel|MT/DCT
+Skoda|Octavia|5E|2013-2020|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Octavia|NX|2020-now|1.0L TSI|999|Petrol|MT/DCT
+Skoda|Octavia|NX|2020-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Skoda|Octavia|NX|2020-now|2.0L TSI|1984|Petrol|DCT
+Skoda|Octavia|NX|2020-now|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Superb|3T|2008-2015|1.4L TSI|1390|Petrol|MT/DCT
+Skoda|Superb|3T|2008-2015|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Superb|3T|2008-2015|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Superb|3V|2015-now|1.4L TSI|1395|Petrol|MT/DCT
+Skoda|Superb|3V|2015-now|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Superb|3V|2015-now|2.0L TSI|1984|Petrol|DCT
+Skoda|Superb|3V|2015-now|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Superb iV|3V|2019-now|1.4L TSI Plug-in Hybrid|1395|PHEV|DCT
+Skoda|Laura|1Z India|2009-2013|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Laura|1Z India|2009-2013|1.9L TDI|1896|Diesel|MT
+Skoda|Yeti|5L|2009-2017|1.2L TSI|1197|Petrol|MT/DCT
+Skoda|Yeti|5L|2009-2017|1.8L TSI|1798|Petrol|MT/DCT
+Skoda|Yeti|5L|2009-2017|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Karoq|NU|2017-now|1.0L TSI|999|Petrol|MT/DCT
+Skoda|Karoq|NU|2017-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Skoda|Karoq|NU|2017-now|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Kodiaq|NS|2017-now|1.4L TSI|1395|Petrol|MT/DCT
+Skoda|Kodiaq|NS|2017-now|2.0L TSI|1984|Petrol|DCT
+Skoda|Kodiaq|NS|2017-now|2.0L TDI|1968|Diesel|MT/DCT
+Skoda|Kamiq|NW|2019-now|1.0L TSI|999|Petrol|MT/DCT
+Skoda|Scala|NW|2019-now|1.0L TSI|999|Petrol|MT/DCT
+Skoda|Citigo|NF|2012-2020|1.0L MPI|999|Petrol|MT/AMT
+Skoda|Enyaq iV|1st gen|2021-now|Single motor 62 kWh|0|Electric|EV
+Skoda|Enyaq iV|1st gen|2021-now|Single motor 82 kWh|0|Electric|EV
+SEAT|Ibiza|6J|2008-2017|1.2L TSI|1197|Petrol|MT/DCT
+SEAT|Ibiza|6J|2008-2017|1.6L TDI|1598|Diesel|MT
+SEAT|Ibiza|6F|2017-now|1.0L MPI|999|Petrol|MT
+SEAT|Ibiza|6F|2017-now|1.0L TSI|999|Petrol|MT/DCT
+SEAT|Leon|1P|2006-2012|1.4L TSI|1390|Petrol|MT/DCT
+SEAT|Leon|1P|2006-2012|1.8L TSI|1798|Petrol|MT/DCT
+SEAT|Leon|1P|2006-2012|2.0L TDI|1968|Diesel|MT/DCT
+SEAT|Leon|5F|2013-2020|1.2L TSI|1197|Petrol|MT/DCT
+SEAT|Leon|5F|2013-2020|1.4L TSI|1395|Petrol|MT/DCT
+SEAT|Leon|5F|2013-2020|1.6L TDI|1598|Diesel|MT/DCT
+SEAT|Leon|5F|2013-2020|2.0L TDI|1968|Diesel|MT/DCT
+SEAT|Leon|KL|2020-now|1.0L TSI|999|Petrol|MT/DCT
+SEAT|Leon|KL|2020-now|1.5L TSI|1498|Petrol|MT/DCT
+SEAT|Leon|KL|2020-now|2.0L TDI|1968|Diesel|MT/DCT
+SEAT|Ateca|KH7|2016-now|1.0L TSI|999|Petrol|MT
+SEAT|Ateca|KH7|2016-now|1.5L TSI|1498|Petrol|MT/DCT
+SEAT|Ateca|KH7|2016-now|2.0L TDI|1968|Diesel|MT/DCT
+SEAT|Arona|KJ7|2017-now|1.0L TSI|999|Petrol|MT/DCT
+SEAT|Tarraco|KN|2018-now|1.5L TSI|1498|Petrol|MT/DCT
+SEAT|Tarraco|KN|2018-now|2.0L TSI|1984|Petrol|DCT
+SEAT|Tarraco|KN|2018-now|2.0L TDI|1968|Diesel|DCT
+SEAT|Alhambra|7N|2010-2020|1.4L TSI|1395|Petrol|MT/DCT
+SEAT|Alhambra|7N|2010-2020|2.0L TDI|1968|Diesel|MT/DCT
+Cupra|Formentor|KM7|2020-now|1.5L TSI|1498|Petrol|DCT
+Cupra|Formentor|KM7|2020-now|2.0L TSI|1984|Petrol|DCT
+Cupra|Formentor|KM7|2020-now|1.4L TSI e-Hybrid|1395|PHEV|DCT
+Cupra|Leon|KL|2020-now|2.0L TSI|1984|Petrol|DCT
+Cupra|Leon|KL|2020-now|1.4L TSI e-Hybrid|1395|PHEV|DCT
+Cupra|Ateca|KH7|2018-now|2.0L TSI|1984|Petrol|DCT
+Cupra|Born|K11|2021-now|Single motor 58 kWh|0|Electric|EV
+Cupra|Born|K11|2021-now|Single motor 77 kWh|0|Electric|EV
+Cupra|Tavascan|1st gen|2024-now|Single motor 77 kWh|0|Electric|EV
