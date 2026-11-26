@@ -1,0 +1,56 @@
+# Nissan and Datsun. Reference data written from general knowledge, not verified against manufacturer documents.
+Nissan|Micra|K12|2006-2010|1.2L CR12DE|1240|Petrol|MT/AT
+Nissan|Micra|K13 India|2010-2020|1.2L HR12DE|1198|Petrol|MT/CVT
+Nissan|Micra|K13 India|2010-2020|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Micra|K14|2017-2023|0.9L H4Bt Turbo|898|Petrol|MT
+Nissan|Micra|K14|2017-2023|1.0L Petrol|999|Petrol|MT/CVT
+Nissan|Sunny|N17 India|2011-2020|1.5L HR15DE|1498|Petrol|MT/AT
+Nissan|Sunny|N17 India|2011-2020|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Terrano|India|2013-2020|1.5L K9K dCi|1461|Diesel|MT/AMT
+Nissan|Evalia|India|2012-2018|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Magnite|India|2020-now|1.0L HRA0 Petrol|999|Petrol|MT/AMT
+Nissan|Magnite|India|2020-now|1.0L HRA0 Turbo|999|Petrol|MT/CVT
+Nissan|X-Trail|T31|2008-2013|2.0L MR20DE|1997|Petrol|MT/CVT
+Nissan|X-Trail|T31|2008-2013|2.0L M9R dCi|1995|Diesel|MT/AT
+Nissan|X-Trail|T32|2014-2021|2.5L QR25DE|2488|Petrol|CVT
+Nissan|X-Trail|T32|2014-2021|1.6L R9M dCi|1598|Diesel|MT
+Nissan|X-Trail|T33|2022-now|1.5L KR15DDT VC-Turbo|1498|Petrol|CVT
+Nissan|X-Trail|T33|2022-now|1.5L e-Power|1498|Hybrid|AT
+Nissan|Qashqai|J10|2007-2013|1.6L HR16DE|1598|Petrol|MT/CVT
+Nissan|Qashqai|J10|2007-2013|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Qashqai|J11|2014-2021|1.2L HRA2DDT Turbo|1197|Petrol|MT/CVT
+Nissan|Qashqai|J11|2014-2021|1.6L R9M dCi|1598|Diesel|MT
+Nissan|Qashqai|J12|2021-now|1.3L Turbo Mild Hybrid|1332|Petrol|MT/CVT
+Nissan|Juke|F15|2010-2019|1.6L HR16DE|1598|Petrol|MT/CVT
+Nissan|Juke|F15|2010-2019|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Juke|F16|2019-now|1.0L DIG-T Turbo|999|Petrol|MT/DCT
+Nissan|Leaf|ZE0|2011-2017|Single motor 24 kWh|0|Electric|EV
+Nissan|Leaf|ZE1|2018-now|Single motor 40 kWh|0|Electric|EV
+Nissan|Leaf|ZE1|2019-now|Single motor 62 kWh|0|Electric|EV
+Nissan|Ariya|FE0|2022-now|Single motor 63 kWh|0|Electric|EV
+Nissan|Ariya|FE0|2022-now|Single motor 87 kWh|0|Electric|EV
+Nissan|Note|E12|2013-2020|1.2L HR12DE|1198|Petrol|MT/CVT
+Nissan|Note|E12|2013-2020|1.5L K9K dCi|1461|Diesel|MT
+Nissan|Pulsar|C12|2014-2018|1.2L HRA2DDT Turbo|1197|Petrol|MT
+Nissan|Navara|D40|2005-2015|2.5L YD25DDTi|2488|Diesel|MT/AT
+Nissan|Navara|D23 / NP300|2015-now|2.3L YS23DDT|2298|Diesel|MT/AT
+Nissan|Patrol|Y61|2005-2012|4.8L TB48DE|4759|Petrol|MT/AT
+Nissan|Patrol|Y62|2010-now|5.6L VK56VD V8|5552|Petrol|AT
+Nissan|Patrol|Y62|2010-now|4.0L VK40 V6|3954|Petrol|AT
+Nissan|Pathfinder|R51|2005-2012|2.5L YD25DDTi|2488|Diesel|MT/AT
+Nissan|Pathfinder|R52|2013-2021|3.5L VQ35DE V6|3498|Petrol|CVT
+Nissan|Murano|Z51|2008-2014|3.5L VQ35DE V6|3498|Petrol|CVT
+Nissan|Altima|L33|2013-2018|2.5L QR25DE|2488|Petrol|CVT
+Nissan|Altima|L34|2019-now|2.5L PR25DD|2488|Petrol|CVT
+Nissan|Altima|L34|2019-now|2.0L KR20DDET VC-Turbo|1997|Petrol|CVT
+Nissan|Sentra|B17|2013-2019|1.8L MRA8DE|1798|Petrol|MT/CVT
+Nissan|Sentra|B18|2020-now|2.0L MR20DD|1997|Petrol|CVT
+Nissan|Rogue|T32|2014-2020|2.5L QR25DE|2488|Petrol|CVT
+Nissan|Rogue|T33|2021-now|1.5L KR15DDT VC-Turbo|1498|Petrol|CVT
+Nissan|370Z|Z34|2009-2020|3.7L VQ37VHR V6|3696|Petrol|MT/AT
+Nissan|Z|RZ34|2023-now|3.0L VR30DDTT V6 Twin Turbo|2997|Petrol|MT/AT
+Nissan|GT-R|R35|2009-now|3.8L VR38DETT V6 Twin Turbo|3799|Petrol|DCT
+Datsun|redi-GO|India|2016-2022|0.8L Petrol|799|Petrol|MT/AMT
+Datsun|redi-GO|India|2017-2022|1.0L Petrol|999|Petrol|MT/AMT
+Datsun|GO|India|2014-2022|1.2L HR12DE|1198|Petrol|MT/CVT
+Datsun|GO+|India|2015-2022|1.2L HR12DE|1198|Petrol|MT/CVT

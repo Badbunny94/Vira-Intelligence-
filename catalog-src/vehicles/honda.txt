@@ -1,0 +1,62 @@
+# Honda. Reference data written from general knowledge, not verified against manufacturer documents.
+Honda|City|4th gen (GM2)|2008-2013|1.5L i-VTEC|1497|Petrol|MT/AT
+Honda|City|5th gen (GM6)|2014-2019|1.5L i-VTEC|1497|Petrol|MT/CVT
+Honda|City|5th gen (GM6)|2014-2019|1.5L i-DTEC|1498|Diesel|MT
+Honda|City|6th gen|2020-now|1.5L i-VTEC|1498|Petrol|MT/CVT
+Honda|City|6th gen|2020-now|1.5L i-DTEC|1498|Diesel|MT
+Honda|City|6th gen|2022-now|1.5L e:HEV Atkinson|1498|Hybrid|CVT
+Honda|Amaze|1st gen|2013-2018|1.2L i-VTEC|1198|Petrol|MT/CVT
+Honda|Amaze|1st gen|2013-2018|1.5L i-DTEC|1498|Diesel|MT/CVT
+Honda|Amaze|2nd gen|2018-2024|1.2L i-VTEC|1199|Petrol|MT/CVT
+Honda|Amaze|2nd gen|2018-2024|1.5L i-DTEC|1498|Diesel|MT/CVT
+Honda|Amaze|3rd gen|2024-now|1.2L i-VTEC|1199|Petrol|MT/CVT
+Honda|Brio|1st gen|2011-2019|1.2L i-VTEC|1198|Petrol|MT/AT
+Honda|Jazz|GE|2009-2015|1.2L i-VTEC|1198|Petrol|MT/CVT
+Honda|Jazz|GE|2009-2015|1.5L i-VTEC|1497|Petrol|MT/AT
+Honda|Jazz|GE|2013-2015|1.5L i-DTEC|1498|Diesel|MT
+Honda|Jazz|GK|2015-2020|1.2L i-VTEC|1199|Petrol|MT/CVT
+Honda|Jazz|GK|2015-2020|1.5L i-DTEC|1498|Diesel|MT
+Honda|Jazz|GR|2020-now|1.5L e:HEV|1498|Hybrid|CVT
+Honda|WR-V|India|2017-2023|1.2L i-VTEC|1199|Petrol|MT
+Honda|WR-V|India|2017-2023|1.5L i-DTEC|1498|Diesel|MT
+Honda|BR-V|India|2016-2020|1.5L i-VTEC|1497|Petrol|MT/CVT
+Honda|BR-V|India|2016-2020|1.5L i-DTEC|1498|Diesel|MT
+Honda|Mobilio|India|2014-2017|1.5L i-VTEC|1497|Petrol|MT
+Honda|Mobilio|India|2014-2017|1.5L i-DTEC|1498|Diesel|MT
+Honda|Elevate|India|2023-now|1.5L i-VTEC|1498|Petrol|MT/CVT
+Honda|Civic|FD|2006-2012|1.8L R18A i-VTEC|1799|Petrol|MT/AT
+Honda|Civic|FB|2012-2015|1.8L R18Z i-VTEC|1798|Petrol|MT/AT
+Honda|Civic|FC|2016-2021|1.5L L15B7 Turbo|1498|Petrol|MT/CVT
+Honda|Civic|FC|2016-2021|2.0L K20C2|1996|Petrol|MT/CVT
+Honda|Civic|FC India|2019-2020|1.8L i-VTEC|1799|Petrol|CVT
+Honda|Civic|FC India|2019-2020|1.6L i-DTEC|1597|Diesel|MT
+Honda|Civic|FL|2022-now|1.5L L15CA Turbo|1498|Petrol|CVT
+Honda|Civic Type R|FK2|2015-2017|2.0L K20C1 Turbo|1996|Petrol|MT
+Honda|Civic Type R|FK8|2017-2021|2.0L K20C1 Turbo|1996|Petrol|MT
+Honda|Civic Type R|FL5|2023-now|2.0L K20C1 Turbo|1996|Petrol|MT
+Honda|Accord|8th gen|2008-2013|2.4L K24Z|2354|Petrol|MT/AT
+Honda|Accord|9th gen|2013-2017|2.4L K24W|2356|Petrol|AT
+Honda|Accord|9th gen|2014-2017|2.0L LFA Hybrid|1993|Hybrid|CVT
+Honda|Accord|10th gen|2018-2022|1.5L L15BE Turbo|1498|Petrol|CVT
+Honda|Accord|10th gen|2018-2022|2.0L K20C4 Turbo|1996|Petrol|AT/MT
+Honda|Accord|10th gen|2018-2022|2.0L LFC Hybrid|1993|Hybrid|CVT
+Honda|CR-V|RE|2007-2012|2.0L R20A|1997|Petrol|MT/AT
+Honda|CR-V|RE|2007-2012|2.4L K24Z|2354|Petrol|AT
+Honda|CR-V|RM|2012-2016|2.0L R20A|1997|Petrol|AT
+Honda|CR-V|RM|2012-2016|2.4L K24A|2356|Petrol|AT
+Honda|CR-V|RW|2017-2022|1.5L L15B7 Turbo|1498|Petrol|CVT
+Honda|CR-V|RW|2017-2022|2.0L R20Z|1997|Petrol|CVT
+Honda|CR-V|RW India|2018-2020|1.6L i-DTEC|1597|Diesel|AT
+Honda|CR-V|RW|2018-2022|2.0L LFB Hybrid|1993|Hybrid|CVT
+Honda|CR-V|6th gen|2023-now|1.5L L15CA Turbo|1498|Petrol|CVT
+Honda|CR-V|6th gen|2023-now|2.0L LFB Hybrid|1993|Hybrid|CVT
+Honda|HR-V|RU|2015-2021|1.8L R18Z|1799|Petrol|MT/CVT
+Honda|HR-V|RU|2015-2021|1.5L L15Z|1497|Petrol|MT/CVT
+Honda|Pilot|YF4|2009-2015|3.5L J35Z V6|3471|Petrol|AT
+Honda|Pilot|YF6|2016-2022|3.5L J35Y V6|3471|Petrol|AT
+Honda|Pilot|YF8|2023-now|3.5L J35Y V6|3471|Petrol|AT
+Honda|Odyssey|RL5|2018-2024|3.5L J35Y V6|3471|Petrol|AT
+Honda|Ridgeline|YK1|2017-now|3.5L J35Y V6|3471|Petrol|AT
+Honda|e|1st gen|2020-2023|Single motor 35.5 kWh|0|Electric|EV
+Honda|Prologue|1st gen|2024-now|Single motor 85 kWh|0|Electric|EV
+Honda|Prologue|1st gen|2024-now|Dual motor 85 kWh|0|Electric|EV

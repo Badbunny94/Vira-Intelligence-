@@ -1,0 +1,32 @@
+# Lexus. Reference data written from general knowledge, not verified against manufacturer documents.
+Lexus|IS|XE30|2013-2020|2.0L 8AR-FTS Turbo|1998|Petrol|AT
+Lexus|IS|XE30|2013-2020|2.5L 4GR-FSE V6|2499|Petrol|AT
+Lexus|IS|XE30|2013-2020|3.5L 2GR-FSE V6|3456|Petrol|AT
+Lexus|ES|XV60|2013-2018|2.5L 2AR-FXE Hybrid|2494|Hybrid|CVT
+Lexus|ES|XV60|2013-2018|3.5L 2GR-FE V6|3456|Petrol|AT
+Lexus|ES|XZ10|2018-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Lexus|NX|AZ10|2014-2021|2.0L 8AR-FTS Turbo|1998|Petrol|AT
+Lexus|NX|AZ10|2014-2021|2.5L 2AR-FXE Hybrid|2494|Hybrid|CVT
+Lexus|NX|AZ20|2022-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Lexus|NX|AZ20|2022-now|2.4L T24A-FTS Turbo|2393|Petrol|AT
+Lexus|RX|AL10|2009-2015|3.5L 2GR-FE V6|3456|Petrol|AT
+Lexus|RX|AL10|2009-2015|3.5L 2GR-FXE V6 Hybrid|3456|Hybrid|CVT
+Lexus|RX|AL20|2016-2022|2.0L 8AR-FTS Turbo|1998|Petrol|AT
+Lexus|RX|AL20|2016-2022|3.5L 2GR-FKS V6|3456|Petrol|AT
+Lexus|RX|AL20|2016-2022|3.5L 2GR-FXS V6 Hybrid|3456|Hybrid|CVT
+Lexus|RX|AL30|2023-now|2.4L T24A-FTS Turbo|2393|Petrol|AT
+Lexus|RX|AL30|2023-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Lexus|LX|J200|2008-2021|4.6L 1UR-FE V8|4608|Petrol|AT
+Lexus|LX|J200|2008-2021|5.7L 3UR-FE V8|5663|Petrol|AT
+Lexus|LX|J300|2022-now|3.5L V35A-FTS V6 Twin Turbo|3444|Petrol|AT
+Lexus|GX|J150|2010-2023|4.6L 1UR-FE V8|4608|Petrol|AT
+Lexus|GX|J250|2024-now|3.4L V35A-FTS V6 Twin Turbo|3445|Petrol|AT
+Lexus|LS|XF40|2007-2017|4.6L 1UR-FSE V8|4608|Petrol|AT
+Lexus|LS|XF50|2018-now|3.5L V35A-FTS V6 Twin Turbo|3444|Petrol|AT
+Lexus|LS|XF50|2018-now|3.5L 2GR-FXS V6 Hybrid|3456|Hybrid|CVT
+Lexus|UX|ZA10|2019-now|2.0L M20A-FKS|1986|Petrol|CVT
+Lexus|UX|ZA10|2019-now|2.0L M20A-FXS Hybrid|1986|Hybrid|CVT
+Lexus|LC|Z100|2017-now|5.0L 2UR-GSE V8|4969|Petrol|AT
+Lexus|LC|Z100|2017-now|3.5L 8GR-FXS V6 Hybrid|3456|Hybrid|CVT
+Lexus|RC F|C10|2015-now|5.0L 2UR-GSE V8|4969|Petrol|AT
+Lexus|LM|2nd gen|2024-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
