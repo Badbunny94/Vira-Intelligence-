@@ -1,0 +1,48 @@
+# Subaru. Reference data written from general knowledge, not verified against manufacturer documents.
+Subaru|Impreza|GE / GH|2008-2011|1.5L EL15|1498|Petrol|MT/AT
+Subaru|Impreza|GE / GH|2008-2011|2.0L EJ20|1994|Petrol|MT/AT
+Subaru|Impreza|GJ / GP|2012-2016|1.6L FB16|1599|Petrol|MT/CVT
+Subaru|Impreza|GJ / GP|2012-2016|2.0L FB20|1995|Petrol|MT/CVT
+Subaru|Impreza|GK / GT|2017-2023|1.6L FB16|1599|Petrol|MT/CVT
+Subaru|Impreza|GK / GT|2017-2023|2.0L FB20|1995|Petrol|MT/CVT
+Subaru|Impreza|GU|2024-now|2.0L FB20|1995|Petrol|CVT
+Subaru|Impreza|GU|2024-now|2.5L FB25|2498|Petrol|CVT
+Subaru|WRX STI|GR / GV|2008-2014|2.5L EJ257 Turbo|2457|Petrol|MT
+Subaru|WRX|VA|2015-2021|2.0L FA20DIT Turbo|1998|Petrol|MT/CVT
+Subaru|WRX STI|VA|2015-2021|2.5L EJ257 Turbo|2457|Petrol|MT
+Subaru|WRX|VB|2022-now|2.4L FA24F Turbo|2387|Petrol|MT/CVT
+Subaru|Legacy|BM / BR|2009-2014|2.5L EJ253|2457|Petrol|MT/CVT
+Subaru|Legacy|BM / BR|2009-2014|3.6L EZ36 H6|3630|Petrol|AT
+Subaru|Legacy|BN / BS|2015-2019|2.5L FB25|2498|Petrol|CVT
+Subaru|Legacy|BN / BS|2015-2019|3.6L EZ36 H6|3630|Petrol|CVT
+Subaru|Legacy|BW|2020-now|2.5L FB25D|2498|Petrol|CVT
+Subaru|Legacy|BW|2020-now|2.4L FA24F Turbo|2387|Petrol|CVT
+Subaru|Outback|BR|2010-2014|2.5L EJ253|2457|Petrol|MT/CVT
+Subaru|Outback|BR|2010-2014|3.6L EZ36 H6|3630|Petrol|AT
+Subaru|Outback|BS|2015-2019|2.5L FB25|2498|Petrol|CVT
+Subaru|Outback|BS|2015-2019|3.6L EZ36 H6|3630|Petrol|CVT
+Subaru|Outback|BT|2020-now|2.5L FB25D|2498|Petrol|CVT
+Subaru|Outback|BT|2020-now|2.4L FA24F Turbo|2387|Petrol|CVT
+Subaru|Forester|SH|2008-2012|2.0L EJ20|1994|Petrol|MT/AT
+Subaru|Forester|SH|2008-2012|2.5L EJ25|2457|Petrol|MT/AT
+Subaru|Forester|SH|2008-2013|2.0L EE20Z Boxer Diesel|1998|Diesel|MT
+Subaru|Forester|SJ|2013-2018|2.0L FB20|1995|Petrol|MT/CVT
+Subaru|Forester|SJ|2013-2018|2.5L FB25|2498|Petrol|CVT
+Subaru|Forester|SJ|2013-2018|2.0L FA20DIT Turbo|1998|Petrol|CVT
+Subaru|Forester|SJ|2013-2018|2.0L EE20 Boxer Diesel|1998|Diesel|MT/CVT
+Subaru|Forester|SK|2019-2024|2.5L FB25|2498|Petrol|CVT
+Subaru|Forester|SK|2019-2024|2.0L e-Boxer Hybrid|1995|Hybrid|CVT
+Subaru|Forester|SL|2025-now|2.5L FB25|2498|Petrol|CVT
+Subaru|XV|GP|2012-2017|2.0L FB20|1995|Petrol|MT/CVT
+Subaru|XV|GT|2018-2023|1.6L FB16|1599|Petrol|MT/CVT
+Subaru|XV|GT|2018-2023|2.0L FB20|1995|Petrol|CVT
+Subaru|XV|GT|2019-2023|2.0L e-Boxer Hybrid|1995|Hybrid|CVT
+Subaru|BRZ|ZC6|2012-2020|2.0L FA20|1998|Petrol|MT/AT
+Subaru|BRZ|ZD8|2022-now|2.4L FA24|2387|Petrol|MT/AT
+Subaru|Ascent|WM|2019-now|2.4L FA24F Turbo|2387|Petrol|CVT
+Subaru|Levorg|VM|2014-2020|1.6L FB16 DIT Turbo|1599|Petrol|CVT
+Subaru|Levorg|VM|2014-2020|2.0L FA20 DIT Turbo|1998|Petrol|CVT
+Subaru|Levorg|VN|2020-now|1.8L CB18 DIT Turbo|1795|Petrol|CVT
+Subaru|Tribeca|B9|2006-2014|3.0L EZ30 H6|2999|Petrol|AT
+Subaru|Tribeca|B9|2008-2014|3.6L EZ36 H6|3630|Petrol|AT
+Subaru|Solterra|1st gen|2023-now|Dual motor 71 kWh|0|Electric|EV

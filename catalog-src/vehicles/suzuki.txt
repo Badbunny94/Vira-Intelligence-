@@ -1,0 +1,32 @@
+# Suzuki (global models, outside the Maruti Suzuki range). Reference data written from general knowledge, not verified against manufacturer documents.
+Suzuki|Swift|ZC31S|2006-2010|1.6L M16A (Sport)|1586|Petrol|MT
+Suzuki|Swift|FZ / NZ|2010-2017|1.2L VVT|1242|Petrol|MT/CVT
+Suzuki|Swift|FZ / NZ|2010-2017|1.3L DDiS|1248|Diesel|MT
+Suzuki|Swift|ZC32S|2012-2017|1.6L M16A (Sport)|1586|Petrol|MT/AT
+Suzuki|Swift|AZ|2017-now|1.2L Dualjet|1242|Petrol|MT/CVT
+Suzuki|Swift|AZ|2017-now|1.0L K10C Boosterjet|998|Petrol|MT/AT
+Suzuki|Swift|AZ|2017-now|1.2L Dualjet Hybrid|1242|Hybrid|MT/CVT
+Suzuki|Swift|ZC33S (Sport)|2018-2022|1.4L K14C Boosterjet|1373|Petrol|MT/AT
+Suzuki|Vitara|LY|2015-now|1.6L M16A|1586|Petrol|MT/AT
+Suzuki|Vitara|LY|2015-now|1.0L K10C Boosterjet|998|Petrol|MT/AT
+Suzuki|Vitara|LY|2015-now|1.4L K14C Boosterjet|1373|Petrol|MT/AT
+Suzuki|Vitara|LY|2015-2018|1.6L DDiS|1598|Diesel|MT
+Suzuki|S-Cross|JY|2013-2021|1.6L M16A|1586|Petrol|MT/AT
+Suzuki|S-Cross|JY|2013-2021|1.0L K10C Boosterjet|998|Petrol|MT
+Suzuki|S-Cross|JY|2013-2021|1.4L K14C Boosterjet|1373|Petrol|MT/AT
+Suzuki|S-Cross|JY|2013-2016|1.6L DDiS|1598|Diesel|MT
+Suzuki|Jimny|JB43|2005-2018|1.3L M13A|1328|Petrol|MT/AT
+Suzuki|Jimny|JB74|2018-now|1.5L K15B|1462|Petrol|MT/AT
+Suzuki|Ignis|MF / FF|2016-now|1.2L Dualjet|1242|Petrol|MT/CVT
+Suzuki|Baleno|EW|2015-2022|1.0L K10C Boosterjet|998|Petrol|MT/AT
+Suzuki|Baleno|EW|2015-2022|1.2L Dualjet|1242|Petrol|MT/CVT
+Suzuki|SX4|EY / GY|2006-2013|1.6L M16A|1586|Petrol|MT/AT
+Suzuki|SX4|EY / GY|2006-2012|1.9L DDiS|1910|Diesel|MT
+Suzuki|Splash|EX|2008-2015|1.0L K10B|996|Petrol|MT
+Suzuki|Splash|EX|2008-2015|1.2L VVT|1242|Petrol|MT/AT
+Suzuki|Splash|EX|2008-2015|1.3L DDiS|1248|Diesel|MT
+Suzuki|Kizashi|FR|2010-2013|2.4L J24B|2393|Petrol|MT/CVT
+Suzuki|Grand Vitara|JT|2005-2015|2.4L J24B|2393|Petrol|MT/AT
+Suzuki|Grand Vitara|JT|2005-2015|3.2L N32A V6|3200|Petrol|AT
+Suzuki|e Vitara|1st gen|2025-now|Single motor 49 kWh|0|Electric|EV
+Suzuki|e Vitara|1st gen|2025-now|Single motor 61 kWh|0|Electric|EV

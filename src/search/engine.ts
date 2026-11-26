@@ -587,12 +587,14 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
   }
 
   // 2. Brand, then model
+  let brandTyped = '';
   for (let i = 0; i < toks.length && !parsed.brand; i++) {
     for (let len = 2; len >= 1; len--) {
       const w = window(i, len);
       const brand = w && idx.brandKeys.get(compact(w.map(t => t.text).join(' ')));
       if (w && brand) {
         parsed.brand = brand;
+        brandTyped = compact(w.map(t => t.text).join(' '));
         take(w);
         break;
       }
@@ -603,7 +605,9 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
       const w = window(i, len);
       if (!w) continue;
       const key = compact(w.map(t => t.text).join(' '));
-      const ids = idx.modelFull.get(key) ?? idx.modelPrefix.get(key) ?? (len === 1 ? idx.modelWord.get(key) : undefined);
+      // Some models carry the brand in their name: "mazda 3" is the model "Mazda3".
+      const joined = brandTyped && len <= 2 && key.length <= 3 ? idx.modelFull.get(brandTyped + key) : undefined;
+      const ids = joined ?? idx.modelFull.get(key) ?? idx.modelPrefix.get(key) ?? (len === 1 ? idx.modelWord.get(key) : undefined);
       // "spark plug": Chevrolet has a model called Spark. When the word is also a part word and the
       // query has other part words, read it as the part.
       const partish =
@@ -660,6 +664,11 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
     if (t.used) continue;
     if (FUEL_WORDS[t.text]) { parsed.fuels.push(FUEL_WORDS[t.text]); t.used = true; }
     else if (GEARBOX_WORDS[t.text]) { parsed.gearboxes.push(...GEARBOX_WORDS[t.text]); t.used = true; }
+    // "fortuner 2.8 diesel at": a last "at" means automatic, not the word "at".
+    else if (t.text === 'at' && toks.length > 1 && !toks.some(o => o.seg === t.seg && toks.indexOf(o) > toks.indexOf(t))) {
+      parsed.gearboxes.push(...GEARBOX_WORDS.automatic);
+      t.used = true;
+    }
     else if (POSITION_WORDS[t.text]) {
       const p = POSITION_WORDS[t.text];
       if (!parsed.positions.includes(p)) parsed.positions.push(p);

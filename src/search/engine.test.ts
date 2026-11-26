@@ -509,13 +509,38 @@ describe('the merged catalogue', () => {
   });
 });
 
+describe('models whose name includes the brand', () => {
+  const cars = [
+    mk({ id: 'm3', brand: 'Mazda', model: 'Mazda3', engine_cc: '1998 cc' }),
+    mk({ id: 'm6', brand: 'Mazda', model: 'Mazda6', engine_cc: '2488 cc' }),
+    mk({ id: 'cx5', brand: 'Mazda', model: 'CX-5', engine_cc: '2191 cc' }),
+  ];
+  it('reads "mazda 3" as the Mazda3', () => {
+    expect(searchCatalog(cars, 'mazda 3').results.map(r => r.vehicle.id)).toEqual(['m3']);
+    expect(searchCatalog(cars, 'mazda3').results.map(r => r.vehicle.id)).toEqual(['m3']);
+    expect(searchCatalog(cars, 'mazda 6 2015').results.map(r => r.vehicle.id)).toEqual(['m6']);
+  });
+});
+
+describe('automatic gearbox typed as "at"', () => {
+  const cars = [
+    mk({ id: 'mt', brand: 'Toyota', model: 'Fortuner', fuel_type: 'Diesel', transmission_type: 'MT' }),
+    mk({ id: 'at', brand: 'Toyota', model: 'Fortuner', fuel_type: 'Diesel', transmission_type: 'AT' }),
+  ];
+  it('reads a last "at" as automatic', () => {
+    const o = searchCatalog(cars, 'fortuner diesel at');
+    expect(o.results.map(r => r.vehicle.id)).toEqual(['at']);
+    expect(o.status).toBe('exact');
+  });
+});
+
 describe('generated vehicle data', () => {
   it('has the right shape in every row', () => {
     const fuels = new Set(['Petrol', 'Diesel', 'CNG', 'LPG', 'Hybrid', 'PHEV', 'Electric']);
     for (const [brand, model, , start, end, engine, cc, fuel, gearbox] of VEHICLE_ROWS) {
       const id = `${brand} ${model} ${start}`;
       expect(brand, id).toBeTruthy();
-      expect(model.toLowerCase().startsWith(brand.toLowerCase()), id).toBe(false);
+      expect(model.toLowerCase().startsWith(brand.toLowerCase() + ' '), id).toBe(false);
       expect(start, id).toBeGreaterThanOrEqual(1990);
       expect(end, id).toBeGreaterThanOrEqual(start);
       expect(end, id).toBeLessThanOrEqual(2026);
