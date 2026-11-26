@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { partsDatabase } from '../data/partsDatabase';
 import type { Vehicle } from '../data/partsDatabase';
 import { searchCatalog, describeInterpretation } from './engine';
+import { partsNeeded } from '../data/partNeeds';
+import { buildCatalog, catalog, CATALOG_STATS } from '../data/catalog';
+import { VEHICLE_ROWS } from '../data/vehicleCatalog.generated';
+import type { VehicleRow } from '../data/vehicleCatalog.generated';
 
 /** Small fixed catalogue so the behaviour tests do not break when real data changes. */
 const fixture: Vehicle[] = [
@@ -44,7 +48,12 @@ const fixture: Vehicle[] = [
 ];
 
 const names = (o: ReturnType<typeof searchCatalog>) => o.results.map(r => `${r.vehicle.brand} ${r.vehicle.model}`);
-const partNames = (o: ReturnType<typeof searchCatalog>) => o.results.flatMap(r => r.partHits.map(h => h.part.part_name));
+/** Names of parts that have a real catalogue entry (OEM number). Parts a car merely uses are not included. */
+const partNames = (o: ReturnType<typeof searchCatalog>) =>
+  o.results.flatMap(r => r.partHits.filter(h => !h.need).map(h => h.part.part_name));
+/** Names of parts the catalogue has no number for yet, but the car uses. */
+const neededNames = (o: ReturnType<typeof searchCatalog>) =>
+  o.results.flatMap(r => r.partHits.filter(h => h.need).map(h => h.part.part_name));
 
 describe('understanding the query', () => {
   it('extracts brand, model, year, position and part from plain English', () => {
@@ -103,7 +112,11 @@ describe('exactness', () => {
   it('does not mix the Swift petrol and diesel catalogue rows', () => {
     const o = searchCatalog(fixture, 'swift diesel fuel filter');
     expect(o.results.map(r => r.vehicle.id)).toEqual(['ms-swift-d']);
-    expect(searchCatalog(fixture, 'swift petrol fuel filter').status).toBe('none');
+    expect(partNames(o)).toEqual(['Fuel Filter']);
+    // The petrol Swift has no fuel filter number: it is only told that the car uses one.
+    const petrol = searchCatalog(fixture, 'swift petrol fuel filter');
+    expect(partNames(petrol)).toEqual([]);
+    expect(neededNames(petrol)).toEqual(['Fuel Filter']);
   });
 
   it('puts the plain part before a related component', () => {
@@ -218,14 +231,17 @@ describe('honesty: never invent, never mislead', () => {
     expect(o.also[0].reason).toMatch(/BMW model/);
   });
 
-  it('says a part is not listed for a vehicle and shows other vehicles only as labelled extras', () => {
-    const o = searchCatalog(fixture, 'creta oil filter');
+  it('says a recognised part has no number yet for a vehicle, instead of inventing one', () => {
+    const o = searchCatalog(fixture, 'creta alternator');
     expect(o.status).toBe('none');
     expect(o.results).toHaveLength(0);
-    expect(o.notes.join(' ')).toMatch(/not listed for Hyundai Creta/);
-    const elsewhere = o.also.filter(a => a.partHits.length > 0);
-    expect(elsewhere.length).toBeGreaterThan(0);
-    expect(elsewhere[0].reason).toMatch(/different vehicle/);
+    expect(o.notes.join(' ')).toMatch(/no part number for it has been added for Hyundai Creta/);
+    // A part the car does use is still answered, with its number marked as not added yet.
+    const pads = searchCatalog(fixture, 'creta front brake pad');
+    expect(pads.status).toBe('exact');
+    const need = pads.results.flatMap(r => r.partHits).find(h => h.need);
+    expect(need?.part.part_name).toBe('Front Brake Pad Set');
+    expect(need?.part.oem_part_number).toBe('');
   });
 
   it('points to the same model in another year instead of calling it a match', () => {
@@ -318,8 +334,203 @@ describe('the real catalogue', () => {
     for (const q of ['brake', 'oil', 'filter', 'bumper', 'light', 'belt', 'swift', 'diesel', 'front', 'clutch kit']) {
       const o = searchCatalog(partsDatabase, q);
       for (const r of [...o.results, ...o.also]) {
-        for (const h of r.partHits) expect(real.has(h.part.oem_part_number)).toBe(true);
+        for (const h of r.partHits) {
+          if (h.need) expect(h.part.oem_part_number).toBe('');
+          else expect(real.has(h.part.oem_part_number)).toBe(true);
+        }
       }
+    }
+  });
+});
+
+const mk = (over: Partial<Vehicle>): Vehicle => ({
+  id: 'x', brand: 'Maruti Suzuki', model: 'Test', series: '', engine_family: '', engine_cc: '1197 cc',
+  model_years: '2015–2020', fuel_type: 'Petrol', transmission_type: 'MT', power: '', torque: '', parts: [], ...over,
+} as unknown as Vehicle);
+const labels = (v: Vehicle) => partsNeeded(v).map(n => n.label);
+
+describe('parts a car needs (no part numbers)', () => {
+  it('gives a petrol manual car spark plugs and a clutch, but no glow plugs', () => {
+    const l = labels(mk({}));
+    expect(l).toContain('Spark Plug Set');
+    expect(l).toContain('Clutch Kit');
+    expect(l).toContain('Engine Oil Filter');
+    expect(l).not.toContain('Glow Plug Set');
+  });
+
+  it('gives a diesel glow plugs and no spark plugs', () => {
+    const l = labels(mk({ fuel_type: 'Diesel' }));
+    expect(l).toContain('Glow Plug Set');
+    expect(l).not.toContain('Spark Plug Set');
+  });
+
+  it('gives an electric car no engine parts at all', () => {
+    const l = labels(mk({ fuel_type: 'Electric', transmission_type: 'EV', engine_cc: 'Electric' }));
+    for (const engineOnly of ['Engine Oil Filter', 'Air Filter', 'Fuel Filter', 'Spark Plug Set', 'Glow Plug Set', 'Drive Belt', 'Timing Belt Kit', 'Clutch Kit']) {
+      expect(l).not.toContain(engineOnly);
+    }
+    expect(l).toContain('Front Brake Pad Set');
+    expect(l).toContain('12V Battery');
+  });
+
+  it('gives a clutch to manual and AMT cars only', () => {
+    expect(labels(mk({ transmission_type: 'AMT' }))).toContain('Clutch Kit');
+    expect(labels(mk({ transmission_type: 'MT/AT' }))).toContain('Clutch Kit');
+    expect(labels(mk({ transmission_type: 'AT' }))).not.toContain('Clutch Kit');
+    expect(labels(mk({ transmission_type: 'CVT' }))).not.toContain('Clutch Kit');
+  });
+
+  it('skips the cabin filter on cars that ended production before 2005', () => {
+    expect(labels(mk({ model_years: '1995–2001' }))).not.toContain('Cabin Filter');
+    expect(labels(mk({ model_years: '2010–2016' }))).toContain('Cabin Filter');
+  });
+
+  it('never carries a part number or a price', () => {
+    for (const n of partsNeeded(mk({}))) expect(Object.keys(n)).not.toContain('oem_part_number');
+  });
+});
+
+describe('needs-based answers', () => {
+  it('answers "swift petrol fuel filter" honestly: the car uses one, no number yet', () => {
+    const o = searchCatalog(fixture, 'swift petrol fuel filter');
+    expect(o.results.map(r => r.vehicle.id)).toEqual(['ms-swift-k']);
+    const h = o.results[0].partHits[0];
+    expect(h.need?.label).toBe('Fuel Filter');
+    expect(h.part.oem_part_number).toBe('');
+    expect(h.part.price_inr).toBe(0);
+  });
+
+  it('does not offer a diesel car a spark plug', () => {
+    const o = searchCatalog(fixture, 'creta diesel spark plug');
+    expect(neededNames(o)).not.toContain('Spark Plug Set');
+  });
+
+  it('does not offer an electric car an oil filter', () => {
+    const ev = [mk({ id: 'ev', brand: 'Tata Motors', model: 'Nexon EV', fuel_type: 'Electric', transmission_type: 'EV', engine_cc: 'Electric' })];
+    const o = searchCatalog(ev, 'nexon ev oil filter');
+    expect(neededNames(o)).toEqual([]);
+  });
+
+  it('a listed part wins over the generic one with the same name', () => {
+    const o = searchCatalog(fixture, 'swift diesel fuel filter');
+    expect(partNames(o)).toEqual(['Fuel Filter']);
+    expect(neededNames(o)).toEqual([]);
+  });
+
+  it('keeps "spark plug" apart from a vehicle called Spark', () => {
+    const cars = [
+      mk({ id: 'chev-spark', brand: 'Chevrolet', model: 'Spark', engine_cc: '995 cc' }),
+      mk({ id: 'swift', model: 'Swift' }),
+    ];
+    const plug = searchCatalog(cars, 'swift spark plug');
+    expect(plug.results.map(r => r.vehicle.id)).toEqual(['swift']);
+    const car = searchCatalog(cars, 'chevrolet spark');
+    expect(car.results.map(r => r.vehicle.id)).toContain('chev-spark');
+  });
+});
+
+describe('part types a car does not have', () => {
+  const ev = mk({ id: 'ev', brand: 'Tata Motors', model: 'Nexon EV', fuel_type: 'Electric', transmission_type: 'EV', engine_cc: 'Electric' });
+  const diesel = mk({ id: 'd', brand: 'Hyundai', model: 'Creta', fuel_type: 'Diesel' });
+  const petrolAuto = mk({ id: 'p', brand: 'Honda', model: 'City', transmission_type: 'CVT' });
+
+  it('says an electric car has no oil filter instead of "not found"', () => {
+    const o = searchCatalog([ev], 'nexon ev oil filter');
+    expect(o.status).toBe('none');
+    expect(o.notes.join(' ')).toMatch(/has no engine oil filter: it is an electric car/);
+    expect(o.also.every(a => a.partHits.length === 0)).toBe(true);
+  });
+
+  it('explains that diesels use glow plugs and petrols use spark plugs', () => {
+    expect(searchCatalog([diesel], 'creta spark plug').notes.join(' ')).toMatch(/diesel engines use glow plugs/);
+    expect(searchCatalog([mk({ id: 'q', model: 'Swift' })], 'swift glow plug').notes.join(' ')).toMatch(/petrol engines use spark plugs/);
+  });
+
+  it('explains that a CVT car has no ordinary clutch kit', () => {
+    expect(searchCatalog([petrolAuto], 'honda city clutch').notes.join(' ')).toMatch(/automatic gearbox/);
+  });
+
+  it('still answers for a car that does use the part', () => {
+    const o = searchCatalog([diesel], 'creta glow plug');
+    expect(neededNames(o)).toEqual(['Glow Plug Set']);
+  });
+});
+
+describe('the merged catalogue', () => {
+  it('keeps curated vehicles (with parts) and does not show the same car twice', () => {
+    const curatedIds = new Set(partsDatabase.map(v => v.id));
+    for (const id of curatedIds) expect(catalog.some(v => v.id === id)).toBe(true);
+    const ids = catalog.map(v => v.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('drops a reference row only when a curated vehicle is the same generation', () => {
+    const curated = [mk({ id: 'c', brand: 'Hyundai', model: 'Creta', engine_cc: '1493 cc', fuel_type: 'Diesel', model_years: '2016–2020' })];
+    const rows: VehicleRow[] = [
+      ['Hyundai', 'Creta', 'Facelift', 2016, 2020, '1.5L CRDi', 1493, 'Diesel', 'MT'],   // same car: dropped
+      ['Hyundai', 'Creta', 'Gen 2', 2020, 2023, '1.5L CRDi', 1493, 'Diesel', 'MT'],     // next generation: kept
+      ['Hyundai', 'Creta', 'Gen 1', 2015, 2017, '1.6L Petrol', 1591, 'Petrol', 'MT'],   // other engine: kept
+    ];
+    const out = buildCatalog(curated, rows);
+    expect(out).toHaveLength(3);
+    expect(out[0].id).toBe('c');
+    expect(out.slice(1).every(v => v.parts.length === 0)).toBe(true);
+  });
+
+  it('gives generated vehicles unique ids even when two rows look alike', () => {
+    const rows: VehicleRow[] = [
+      ['Kia', 'Seltos', 'A', 2020, 2023, '1.5L Petrol', 1497, 'Petrol', 'MT'],
+      ['Kia', 'Seltos', 'B', 2020, 2023, '1.5L Petrol', 1497, 'Petrol', 'AT'],
+    ];
+    const out = buildCatalog([], rows);
+    expect(new Set(out.map(v => v.id)).size).toBe(2);
+  });
+
+  it('reports statistics that match the data', () => {
+    expect(CATALOG_STATS.vehicles).toBe(catalog.length);
+    expect(CATALOG_STATS.withParts).toBe(partsDatabase.length);
+    expect(CATALOG_STATS.parts).toBe(partsDatabase.reduce((n, v) => n + v.parts.length, 0));
+  });
+
+  it('finds a generated car by brand, model, year and engine', () => {
+    const o = searchCatalog(catalog, 'maruti dzire 2020 diesel');
+    expect(o.results.length).toBeGreaterThan(0);
+    for (const r of o.results) {
+      expect(r.vehicle.fuel_type).toBe('Diesel');
+      expect(r.vehicle.model).toMatch(/Dzire/i);
+    }
+  });
+
+  it('treats Suzuki and Maruti Suzuki as the same maker', () => {
+    const a = searchCatalog(catalog, 'maruti swift');
+    const b = searchCatalog(catalog, 'suzuki swift');
+    expect(b.results.length).toBeGreaterThan(0);
+    expect(a.results.length).toBeGreaterThan(0);
+  });
+});
+
+describe('generated vehicle data', () => {
+  it('has the right shape in every row', () => {
+    const fuels = new Set(['Petrol', 'Diesel', 'CNG', 'LPG', 'Hybrid', 'PHEV', 'Electric']);
+    for (const [brand, model, , start, end, engine, cc, fuel, gearbox] of VEHICLE_ROWS) {
+      const id = `${brand} ${model} ${start}`;
+      expect(brand, id).toBeTruthy();
+      expect(model.toLowerCase().startsWith(brand.toLowerCase()), id).toBe(false);
+      expect(start, id).toBeGreaterThanOrEqual(1990);
+      expect(end, id).toBeGreaterThanOrEqual(start);
+      expect(end, id).toBeLessThanOrEqual(2026);
+      expect(engine, id).toBeTruthy();
+      expect(fuels.has(fuel), id).toBe(true);
+      expect(gearbox, id).toBeTruthy();
+      if (fuel === 'Electric') { expect(cc, id).toBe(0); expect(gearbox, id).toBe('EV'); }
+      else { expect(cc, id).toBeGreaterThanOrEqual(600); expect(cc, id).toBeLessThanOrEqual(8500); }
+    }
+  });
+
+  it('carries no part numbers or prices', () => {
+    for (const v of catalog) {
+      if (partsDatabase.some(c => c.id === v.id)) continue;
+      expect(v.parts, v.id).toHaveLength(0);
     }
   });
 });

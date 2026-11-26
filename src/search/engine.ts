@@ -17,6 +17,8 @@
  * Pure functions, no React, so it can be unit tested (see engine.test.ts).
  */
 import type { Vehicle, VehiclePart } from '../data/partsDatabase';
+import { ALL_PART_NEEDS, KNOWN_PART_TYPES, partsNeeded, whyNotNeeded } from '../data/partNeeds';
+import type { PartNeed } from '../data/partNeeds';
 
 /* ─────────────────────────────  public types  ───────────────────────────── */
 
@@ -29,6 +31,11 @@ export interface PartHit {
   reasons: string[];
   /** The part words from the query that this hit answers. */
   matched: string;
+  /**
+   * Set when the catalogue has no entry for this part yet, but this kind of car uses it.
+   * `part.oem_part_number` is empty and `part.price_inr` is 0 in that case: never show them.
+   */
+  need?: PartNeed;
 }
 
 export interface VehicleResult {
@@ -224,7 +231,7 @@ const POSITION_LABEL: Record<string, string> = { front: 'Front', rear: 'Rear', l
 
 const FUEL_WORDS: Record<string, string> = {
   petrol: 'Petrol', gasoline: 'Petrol', diesel: 'Diesel', cng: 'CNG', hybrid: 'Hybrid', hev: 'Hybrid',
-  electric: 'Electric', ev: 'Electric',
+  electric: 'Electric', ev: 'Electric', phev: 'PHEV', lpg: 'LPG',
 };
 const GEARBOX_WORDS: Record<string, string[]> = {
   manual: ['MT'], mt: ['MT'], automatic: ['AT', 'AMT', 'DCT', 'CVT'], auto: ['AT', 'AMT', 'DCT', 'CVT'],
@@ -236,7 +243,21 @@ const BRAND_ALIASES: Record<string, string> = {
   maruti: 'Maruti Suzuki', suzuki: 'Maruti Suzuki', msil: 'Maruti Suzuki', ms: 'Maruti Suzuki',
   merc: 'Mercedes-Benz', mercedes: 'Mercedes-Benz', benz: 'Mercedes-Benz',
   vw: 'Volkswagen', volks: 'Volkswagen', rover: 'Land Rover', landrover: 'Land Rover',
-  tata: 'Tata Motors',
+  tata: 'Tata Motors', chevy: 'Chevrolet', vauxhall: 'Opel', kgm: 'SsangYong', rolls: 'Rolls-Royce',
+};
+
+/** Trim / marketing words the catalogue does not track. Ignored (with a note) instead of searched. */
+const TRIM_WORDS = new Set([
+  'base', 'top', 'premium', 'luxury', 'titanium', 'ambiente', 'trendline', 'comfortline', 'highline',
+  'sportline', 'elegance', 'style', 'altis', 'signature', 'prestige', 'exclusive', 'executive',
+]);
+
+/** Older or colloquial model names → the catalogue's model name (both compacted). */
+const MODEL_ALIASES: Record<string, string> = {
+  swiftdzire: 'dzire',
+  vitarabrezza: 'brezza',
+  swiftdesire: 'dzire',
+  grandi10nios: 'grandi10nios',
 };
 
 /** Model words too generic to identify a model on their own. */
@@ -269,6 +290,7 @@ interface PartIdx {
   qualifiers: Set<string>;
   positions: Set<string>;
   oem: string;
+  need?: PartNeed;
 }
 
 interface VehicleIdx {
@@ -282,6 +304,8 @@ interface VehicleIdx {
   variant: Set<string>;
   fuelText: string;
   parts: PartIdx[];
+  /** Parts this kind of car uses (no part numbers). */
+  needs: PartIdx[];
 }
 
 interface Index {
@@ -295,6 +319,8 @@ interface Index {
   variantVocab: Set<string>;
   fuzzy: Map<string, number>;
   oems: string[];
+  /** Every kind of part a car can need, indexed once (no part numbers). */
+  allNeeds: PartIdx[];
 }
 
 const indexCache = new WeakMap<readonly Vehicle[], Index>();
@@ -337,16 +363,56 @@ function buildIndex(catalog: readonly Vehicle[]): Index {
     words.forEach(w => addFuzzy(w, 0));
   }
   for (const [alias, target] of Object.entries(BRAND_ALIASES)) {
-    if (brands.includes(target)) {
+    if (brands.includes(target) && !brandKeys.has(alias)) {
       brandKeys.set(alias, target);
       addFuzzy(alias, 0);
     }
   }
 
+  /** Split a part name into the words that identify it. Used for real parts and for "needed" parts alike. */
+  const indexPart = (part: VehiclePart, need?: PartNeed): PartIdx => {
+    // "Clutch Set with Bearing" / "Clutch Set & Pressure Plate": the main part, then what is bundled.
+    const [mainText, ...rest] = part.part_name.split(/\s+with\s+|\s+and\s+|\s*&\s*/i);
+    const bundledText = rest.join(' ');
+    const wholeTokens = canonTokens(part.part_name);
+    const positions = new Set(wholeTokens.filter(t => POSITION_TOKENS.has(t)));
+    const qualifiers = new Set<string>();
+    const sortWords = (text: string): string[] => {
+      const req: string[] = [];
+      for (const t of canonTokens(text)) {
+        if (POSITION_TOKENS.has(t) || STOP.has(t)) continue;
+        if (QUALIFIER.has(t)) qualifiers.add(t);
+        else req.push(t);
+      }
+      return req;
+    };
+    const required = sortWords(mainText);
+    const bundled = sortWords(bundledText);
+    required.concat(bundled).forEach(t => partVocab.add(t));
+    tokenize(part.part_name).forEach(w => {
+      addFuzzy(w, 1);
+      addFuzzy(stem(w), 1);
+    });
+    const oem = compact(part.oem_part_number).toUpperCase();
+    if (!need) oems.push(oem);
+    return { part, required, bundled, qualifiers, positions, oem, need };
+  };
+
+  // Parts a car of each kind uses, indexed once. They have no part number or price.
+  const needIdx = new Map<string, PartIdx>();
+  for (const n of ALL_PART_NEEDS) {
+    needIdx.set(n.key, indexPart({ part_name: n.label, oem_part_number: '', price_inr: 0 }, n));
+  }
+  // Known part types the catalogue has no numbers for yet: recognised as parts, never as unknown words.
+  for (const name of KNOWN_PART_TYPES) indexPart({ part_name: name, oem_part_number: '', price_inr: 0 }, { key: name, label: name, category: 'General' });
+
   const vehicles: VehicleIdx[] = catalog.map((v, order) => {
     const modelId = `${v.brand}|${v.model}`;
     const mWords = tokenize(v.model);
     pushMap(modelFull, compact(v.model), modelId);
+    for (const [alias, target] of Object.entries(MODEL_ALIASES)) {
+      if (compact(v.model) === target) pushMap(modelFull, alias, modelId);
+    }
     for (let k = 1; k < mWords.length; k++) {
       const key = mWords.slice(0, k).join('');
       if (key.length >= 2) pushMap(modelPrefix, key, modelId);
@@ -371,35 +437,10 @@ function buildIndex(catalog: readonly Vehicle[]): Index {
       variantVocab.add(stem(t));
     }
 
-    const parts: PartIdx[] = v.parts.map(part => {
-      // "Clutch Set with Bearing" / "Clutch Set & Pressure Plate": the main part, then what is bundled.
-      const [mainText, ...rest] = part.part_name.split(/\s+with\s+|\s+and\s+|\s*&\s*/i);
-      const bundledText = rest.join(' ');
-      const wholeTokens = canonTokens(part.part_name);
-      const positions = new Set(wholeTokens.filter(t => POSITION_TOKENS.has(t)));
-      const qualifiers = new Set<string>();
-      const sortWords = (text: string): string[] => {
-        const req: string[] = [];
-        for (const t of canonTokens(text)) {
-          if (POSITION_TOKENS.has(t) || STOP.has(t)) continue;
-          if (QUALIFIER.has(t)) qualifiers.add(t);
-          else req.push(t);
-        }
-        return req;
-      };
-      const required = sortWords(mainText);
-      const bundled = sortWords(bundledText);
-      required.concat(bundled).forEach(t => partVocab.add(t));
-      tokenize(part.part_name).forEach(w => {
-        addFuzzy(w, 1);
-        addFuzzy(stem(w), 1);
-      });
-      const oem = compact(part.oem_part_number).toUpperCase();
-      oems.push(oem);
-      return { part, required, bundled, qualifiers, positions, oem };
-    });
+    const parts: PartIdx[] = v.parts.map(part => indexPart(part));
+    const needs = partsNeeded(v).map(n => needIdx.get(n.key) as PartIdx);
 
-    return { v, order, modelId, start, end, litres, cc, variant, fuelText: normalize(v.engine_family), parts };
+    return { v, order, modelId, start, end, litres, cc, variant, fuelText: normalize(v.engine_family), parts, needs };
   });
 
   // Words the user may type that map onto vocabulary: keep them "known" for typo checks.
@@ -412,7 +453,7 @@ function buildIndex(catalog: readonly Vehicle[]): Index {
   misc.forEach(w => addFuzzy(w, 3));
   partVocab.forEach(w => addFuzzy(w, 1));
 
-  return { vehicles, brands, brandKeys, modelFull, modelPrefix, modelWord, partVocab, variantVocab, fuzzy, oems };
+  return { vehicles, brands, brandKeys, modelFull, modelPrefix, modelWord, partVocab, variantVocab, fuzzy, oems, allNeeds: Array.from(needIdx.values()) };
 }
 
 function getIndex(catalog: readonly Vehicle[]): Index {
@@ -563,7 +604,13 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
       if (!w) continue;
       const key = compact(w.map(t => t.text).join(' '));
       const ids = idx.modelFull.get(key) ?? idx.modelPrefix.get(key) ?? (len === 1 ? idx.modelWord.get(key) : undefined);
-      if (ids) {
+      // "spark plug": Chevrolet has a model called Spark. When the word is also a part word and the
+      // query has other part words, read it as the part.
+      const partish =
+        len === 1 &&
+        idx.partVocab.has(stem(w[0].text)) &&
+        toks.some(o => o !== w[0] && !o.used && idx.partVocab.has(stem(o.text)));
+      if (ids && !partish) {
         parsed.modelIds = ids;
         parsed.modelText = w.map(t => t.text).join(' ');
         take(w);
@@ -635,7 +682,10 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
         required.push(c);
         if (idx.variantVocab.has(c) && rest.some(t => t.text === c)) parsed.ambiguous.add(c);
       } else if (idx.variantVocab.has(c)) parsed.engineTerms.push(c);
-      else {
+      else if (TRIM_WORDS.has(c)) {
+        parsed.unknown.push(c);
+        parsed.unknownShort.push(c);
+      } else {
         parsed.unknown.push(c);
         // A long plain word is probably a part we do not list ("gearbox"); a short or
         // numeric one is probably a trim code ("vxi").
@@ -659,18 +709,25 @@ function yearsOverlap(v: VehicleIdx, range: [number, number]): boolean {
 
 type Constraint = 'year' | 'engine' | 'brand' | 'model';
 
+/** "Suzuki" also covers the Maruti Suzuki cars sold in India. */
+function sameBrand(vehicleBrand: string, wanted: string): boolean {
+  return vehicleBrand === wanted || (wanted === 'Suzuki' && vehicleBrand === 'Maruti Suzuki');
+}
+
 function vehicleMatches(v: VehicleIdx, p: Parsed, skip: Set<Constraint>): boolean {
-  if (!skip.has('brand') && p.brand && v.v.brand !== p.brand) return false;
+  if (!skip.has('brand') && p.brand && !sameBrand(v.v.brand, p.brand)) return false;
   if (!skip.has('model') && p.modelIds && !p.modelIds.includes(v.modelId)) return false;
   if (!skip.has('year') && p.year && !yearsOverlap(v, p.year)) return false;
   if (!skip.has('engine')) {
     if (p.litres !== undefined && !v.litres.some(l => Math.abs(l - p.litres!) < 0.05)) return false;
     if (p.cc !== undefined && Math.abs(v.cc - p.cc) > 25) return false;
     if (p.fuels.length) {
-      const ok = p.fuels.every(f => v.v.fuel_type === f || v.fuelText.includes(f.toLowerCase()));
+      const ok = p.fuels.every(
+        f => v.v.fuel_type === f || (f === 'Hybrid' && v.v.fuel_type === 'PHEV') || v.fuelText.includes(f.toLowerCase()),
+      );
       if (!ok) return false;
     }
-    if (p.gearboxes.length && !p.gearboxes.includes(v.v.transmission_type)) return false;
+    if (p.gearboxes.length && !v.v.transmission_type.split('/').some(g => p.gearboxes.includes(g))) return false;
     if (p.engineTerms.length && !p.engineTerms.every(t => v.variant.has(t))) return false;
   }
   return true;
@@ -752,6 +809,30 @@ function scorePart(pi: PartIdx, groups: Group[], positions: string[]): PartHit |
 
 function emptyInterpretation(): Interpretation {
   return { engine: [], parts: [], corrections: [] };
+}
+
+/** Up to this many vehicles, a part question also lists the parts those cars use. */
+const NEEDS_POOL_MAX = 30;
+
+/** True when a real catalogue part is the same part as this "needed" one (so we do not list it twice). */
+function coversNeed(real: PartIdx, need: PartIdx): boolean {
+  if (!need.required.every(t => tokenPresent(real.required, t))) return false;
+  const extras = real.required.filter(t => !need.required.some(r => t === r || (r.length >= 5 && t.endsWith(r))));
+  if (extras.some(t => DISTINCT.has(t))) return false;
+  for (const pos of need.positions) if (real.positions.size > 0 && !real.positions.has(pos)) return false;
+  return true;
+}
+
+/**
+ * The service and wear parts this vehicle uses that have no part number in the catalogue yet.
+ * Parts the catalogue already lists for the vehicle are left out, so nothing appears twice.
+ */
+export function unlistedNeeds(catalog: readonly Vehicle[], vehicle: Vehicle): PartNeed[] {
+  const vi = getIndex(catalog).vehicles.find(x => x.v === vehicle);
+  if (!vi) return [];
+  return vi.needs
+    .filter(ni => !vi.parts.some(real => coversNeed(real, ni)))
+    .map(ni => ni.need as PartNeed);
 }
 
 const quote = (xs: string[]) => xs.map(x => `“${x}”`).join(', ');
@@ -916,7 +997,10 @@ function run(
 
   // Vehicle-only search ("maruti swift diesel").
   if (!partSearch) {
-    const results = pool.map(v => ({ vehicle: v.v, score: 50 - v.order / 1000, partHits: [] as PartHit[] }));
+    const sorted = [...pool].sort(
+      (a, b) => a.v.brand.localeCompare(b.v.brand) || a.v.model.localeCompare(b.v.model) || b.end - a.end || a.cc - b.cc || a.order - b.order,
+    );
+    const results = sorted.map((v, i) => ({ vehicle: v.v, score: 50 - i / 10000, partHits: [] as PartHit[] }));
     if (!results.length) {
       notes.push(`No vehicle in the catalogue matches “${query}”.`);
       return finish('none', []);
@@ -977,13 +1061,34 @@ function run(
   }
 
   // Part-name search
-  const hitsFor = (vs: VehicleIdx[]): VehicleResult[] => {
+  // When the question is about specific cars, also say which matching parts those cars use even if
+  // the catalogue has no part number for them yet. Not for broad questions ("toyota oil filter").
+  const vehicleContext = Boolean(
+    p.brand || p.modelIds || p.year || p.litres || p.cc || p.fuels.length || p.gearboxes.length || p.engineTerms.length || hasScope,
+  );
+  const needsMode = vehicleContext && pool.length <= NEEDS_POOL_MAX;
+
+  const hitsFor = (vs: VehicleIdx[], withNeeds = false): VehicleResult[] => {
     const out: VehicleResult[] = [];
     for (const v of vs) {
       const hits = v.parts
         .map(pi => scorePart(pi, p.groups, p.positions))
-        .filter((h): h is PartHit => h !== null)
-        .sort((a, b) => b.score - a.score);
+        .filter((h): h is PartHit => h !== null);
+      if (withNeeds) {
+        for (const ni of v.needs) {
+          if (v.parts.some(real => coversNeed(real, ni))) continue;
+          const h = scorePart(ni, p.groups, p.positions);
+          // Only a clean match counts: a "Rear" pad is not offered to someone asking for a "Front" one.
+          if (!h || h.tier !== 'exact') continue;
+          hits.push({
+            ...h,
+            score: h.score - 1,
+            need: ni.need,
+            reasons: ['This car uses this part. No part number has been added yet.', ...(ni.need?.note ? [ni.need.note] : [])],
+          });
+        }
+      }
+      hits.sort((a, b) => b.score - a.score);
       if (hits.length) {
         out.push({ vehicle: v.v, score: hits[0].score + (p.modelIds ? 10 : 0) - v.order / 1000, partHits: hits });
       }
@@ -991,12 +1096,20 @@ function run(
     return out.sort((a, b) => b.score - a.score);
   };
 
-  const inPool = hitsFor(pool);
+  const inPool = hitsFor(pool, needsMode);
   const withExact = inPool.filter(r => r.partHits.some(h => h.tier === 'exact'));
   const relatedOnly = inPool.filter(r => !r.partHits.some(h => h.tier === 'exact'));
   const partText = p.groups.map(g => g.display).join(', ');
 
   if (withExact.length) {
+    const exactHits = withExact.flatMap(r => r.partHits.filter(h => h.tier === 'exact'));
+    if (exactHits.some(h => h.need)) {
+      notes.push(
+        exactHits.every(h => h.need)
+          ? 'No part number has been added to the catalogue yet for this part. These cars do use it.'
+          : 'Some parts below have no part number in the catalogue yet. These cars do use them.',
+      );
+    }
     also = relatedOnly.slice(0, 6).map(r => ({ ...r, reason: 'Related part (not the same component)' }));
     if (p.groups.length > 1) {
       const covered = new Set(withExact.flatMap(r => r.partHits.filter(h => h.tier === 'exact').map(h => h.matched)));
@@ -1027,9 +1140,31 @@ function run(
   // Nothing matched. Be specific about what the catalogue does list.
   const askedFor = [interp.brand, interp.model].filter(Boolean).join(' ');
   const poolNames = unique(pool.map(v => vehicleName(v.v)));
-  if (askedFor && pool.length > 0 && pool.length <= 4) {
-    const listed = unique(pool.flatMap(v => v.v.parts.map(pt => pt.part_name))).slice(0, 8).join(', ');
-    notes.push(`“${partText}” is not listed for ${poolNames.join(' / ')}. Listed parts include: ${listed}.`);
+  const knownPart = p.groups.every(g => g.required.every(r => idx.partVocab.has(r)));
+  const listedNames = unique(pool.flatMap(v => v.v.parts.map(pt => pt.part_name))).slice(0, 8).join(', ');
+  // Some part types simply do not exist on some cars (oil filter on an EV, spark plug on a diesel).
+  const notFitted: string[] = [];
+  if (askedFor && pool.length > 0 && pool.length <= NEEDS_POOL_MAX) {
+    for (const g of p.groups) {
+      const need = idx.allNeeds.find(ni => ni.need && scorePart(ni, [g], p.positions)?.tier === 'exact');
+      if (!need?.need) continue;
+      const reasons = pool.map(v => whyNotNeeded(need.need!.key, v.v));
+      if (reasons.every(r => r !== null)) {
+        const why = unique(reasons as string[]);
+        notFitted.push(
+          pool.length === 1
+            ? `${vehicleName(pool[0].v)} has no ${need.need.label.toLowerCase()}: ${why[0]}.`
+            : `These ${askedFor} cars have no ${need.need.label.toLowerCase()}: ${why.join('; ')}.`,
+        );
+      }
+    }
+  }
+  if (notFitted.length) {
+    notes.push(...notFitted);
+  } else if (askedFor && knownPart && pool.length > 0) {
+    notes.push(`“${partText}” is a part type we recognise, but no part number for it has been added for ${askedFor} yet.`);
+  } else if (askedFor && pool.length > 0 && pool.length <= 4 && listedNames) {
+    notes.push(`“${partText}” is not listed for ${poolNames.join(' / ')}. Listed parts include: ${listedNames}.`);
   } else {
     notes.push(`No part matching “${partText}” was found${askedFor ? ` for ${askedFor}` : ''} in the catalogue.`);
   }
@@ -1045,14 +1180,14 @@ function run(
   const poolCards: AlsoResult[] = askedFor && pool.length <= 4
     ? pool.map(v => ({ vehicle: v.v, score: 0, partHits: [], reason: 'Open to see every part listed for this vehicle' }))
     : [];
-  const elsewhereCards: AlsoResult[] = elsewhere.slice(0, 6).map(r => ({
+  const elsewhereCards: AlsoResult[] = (notFitted.length ? [] : elsewhere).slice(0, 6).map(r => ({
     ...r,
     reason: sameModel.has(`${r.vehicle.brand}|${r.vehicle.model}`)
       ? `Same model, different year or engine (${r.vehicle.model_years})`
       : `Listed for a different vehicle: not confirmed for the one you asked about`,
   }));
   also = [...poolCards, ...elsewhereCards];
-  if (!also.length) {
+  if (!also.length && !notFitted.length) {
     suggestions.push('Try the part name only (e.g. “oil filter”), or pick your car under Exact Fitment.');
   }
   return finish('none', []);

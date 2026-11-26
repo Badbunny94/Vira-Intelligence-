@@ -1,0 +1,93 @@
+# Maruti Suzuki, India market. Reference data, not verified against manufacturer documents.
+Maruti Suzuki|800|SS80 / 2nd gen|2000-2014|0.8L F8B|796|Petrol|MT
+Maruti Suzuki|Omni|Van|2000-2019|0.8L F8B|796|Petrol|MT
+Maruti Suzuki|Gypsy|King|2000-2018|1.3L G13BB|1298|Petrol|MT
+Maruti Suzuki|Zen|1st gen|2000-2006|1.0L|993|Petrol|MT
+Maruti Suzuki|Zen Estilo|1st gen|2006-2014|1.0L K10B|998|Petrol|MT
+Maruti Suzuki|A-Star|1st gen|2008-2014|1.0L K10B|998|Petrol|MT/AT
+Maruti Suzuki|Alto|1st gen|2000-2012|0.8L F8D|796|Petrol|MT
+Maruti Suzuki|Alto 800|2nd gen|2012-2023|0.8L F8D|796|Petrol|MT
+Maruti Suzuki|Alto K10|1st gen|2010-2014|1.0L K10B|998|Petrol|MT
+Maruti Suzuki|Alto K10|Facelift|2014-2020|1.0L K10B|998|Petrol|MT/AMT
+Maruti Suzuki|Alto K10|3rd gen|2022-now|1.0L K10C Dualjet|998|Petrol|MT/AMT
+Maruti Suzuki|Alto K10|3rd gen|2022-now|1.0L K10C S-CNG|998|CNG|MT
+Maruti Suzuki|S-Presso|1st gen|2019-2022|1.0L K10B|998|Petrol|MT/AMT
+Maruti Suzuki|S-Presso|Facelift|2022-now|1.0L K10C Dualjet|998|Petrol|MT/AMT
+Maruti Suzuki|S-Presso|Facelift|2020-now|1.0L S-CNG|998|CNG|MT
+Maruti Suzuki|WagonR|1st gen|2000-2010|1.0L|1061|Petrol|MT
+Maruti Suzuki|WagonR|2nd gen|2010-2019|1.0L K10B|998|Petrol|MT/AMT
+Maruti Suzuki|WagonR|2nd gen|2010-2019|1.0L K10B CNG|998|CNG|MT
+Maruti Suzuki|WagonR|3rd gen|2019-2022|1.0L K10B|998|Petrol|MT/AMT
+Maruti Suzuki|WagonR|3rd gen|2019-2022|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|WagonR|3rd gen|2019-2022|1.0L K10B CNG|998|CNG|MT
+Maruti Suzuki|WagonR|Facelift|2022-now|1.0L K10C Dualjet|998|Petrol|MT/AMT
+Maruti Suzuki|WagonR|Facelift|2022-now|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|WagonR|Facelift|2022-now|1.0L K10C S-CNG|998|CNG|MT
+Maruti Suzuki|Celerio|1st gen|2014-2021|1.0L K10B|998|Petrol|MT/AMT
+Maruti Suzuki|Celerio|1st gen|2018-2021|1.0L K10B CNG|998|CNG|MT
+Maruti Suzuki|Celerio|2nd gen|2021-now|1.0L K10C Dualjet|998|Petrol|MT/AMT
+Maruti Suzuki|Celerio|2nd gen|2021-now|1.0L K10C S-CNG|998|CNG|MT
+Maruti Suzuki|Swift|1st gen|2005-2011|1.3L G13BB|1298|Petrol|MT
+Maruti Suzuki|Swift|1st gen|2007-2011|1.3L DDiS Multijet|1248|Diesel|MT
+Maruti Suzuki|Swift|2nd gen|2011-2018|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|Swift|2nd gen|2011-2017|1.3L DDiS 190|1248|Diesel|MT/AMT
+Maruti Suzuki|Swift|3rd gen|2018-2021|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|Swift|3rd gen|2018-2020|1.3L DDiS 190|1248|Diesel|MT/AMT
+Maruti Suzuki|Swift|3rd gen facelift|2021-2023|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|Swift|4th gen|2024-now|1.2L Z12E|1197|Petrol|MT/AMT
+Maruti Suzuki|Swift|4th gen|2024-now|1.2L Z12E S-CNG|1197|CNG|MT
+Maruti Suzuki|Dzire|1st gen|2008-2012|1.2L K12M|1197|Petrol|MT
+Maruti Suzuki|Dzire|1st gen|2008-2012|1.3L DDiS Multijet|1248|Diesel|MT
+Maruti Suzuki|Dzire|2nd gen|2012-2017|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|Dzire|2nd gen|2012-2017|1.3L DDiS 190|1248|Diesel|MT/AMT
+Maruti Suzuki|Dzire|3rd gen|2017-2020|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|Dzire|3rd gen|2017-2020|1.3L DDiS 190|1248|Diesel|MT/AMT
+Maruti Suzuki|Dzire|3rd gen facelift|2020-2023|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|Dzire|3rd gen facelift|2022-2023|1.2L K12N S-CNG|1197|CNG|MT
+Maruti Suzuki|Dzire|4th gen|2024-now|1.2L Z12E|1197|Petrol|MT/AMT
+Maruti Suzuki|Dzire|4th gen|2024-now|1.2L Z12E S-CNG|1197|CNG|MT
+Maruti Suzuki|Ritz|1st gen|2009-2017|1.2L K12M|1197|Petrol|MT
+Maruti Suzuki|Ritz|1st gen|2009-2017|1.3L DDiS Multijet|1248|Diesel|MT
+Maruti Suzuki|Baleno|1st gen|2015-2022|1.2L K12B VVT|1197|Petrol|MT/CVT
+Maruti Suzuki|Baleno|1st gen|2017-2022|1.2L K12C Dualjet SHVS|1197|Petrol|MT
+Maruti Suzuki|Baleno|RS|2016-2019|1.0L K10C Boosterjet|998|Petrol|MT
+Maruti Suzuki|Baleno|1st gen|2015-2020|1.3L DDiS 190|1248|Diesel|MT
+Maruti Suzuki|Baleno|2nd gen|2022-now|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|Baleno|2nd gen|2023-now|1.2L K12N S-CNG|1197|CNG|MT
+Maruti Suzuki|Ignis|1st gen|2017-2020|1.2L K12M|1197|Petrol|MT/AMT
+Maruti Suzuki|Ignis|1st gen|2017-2019|1.3L DDiS 190|1248|Diesel|MT
+Maruti Suzuki|Ignis|Facelift|2020-now|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|SX4|1st gen|2007-2012|1.6L M16A|1586|Petrol|MT/AT
+Maruti Suzuki|Ciaz|1st gen|2014-2018|1.4L K14B|1373|Petrol|MT/AT
+Maruti Suzuki|Ciaz|1st gen|2014-2018|1.3L DDiS 200 SHVS|1248|Diesel|MT
+Maruti Suzuki|Ciaz|Facelift|2018-2023|1.5L K15B SHVS|1462|Petrol|MT/AT
+Maruti Suzuki|Ciaz|Facelift|2018-2020|1.5L DDiS 225 SHVS|1498|Diesel|MT
+Maruti Suzuki|S-Cross|1st gen|2015-2020|1.6L DDiS 320|1598|Diesel|MT
+Maruti Suzuki|S-Cross|1st gen|2015-2020|1.3L DDiS 200 SHVS|1248|Diesel|MT
+Maruti Suzuki|S-Cross|BS6|2020-2022|1.5L K15B SHVS|1462|Petrol|MT/AT
+Maruti Suzuki|Ertiga|1st gen|2012-2018|1.4L K14B|1373|Petrol|MT
+Maruti Suzuki|Ertiga|1st gen|2012-2018|1.3L DDiS 200|1248|Diesel|MT
+Maruti Suzuki|Ertiga|2nd gen|2018-2022|1.5L K15B SHVS|1462|Petrol|MT/AT
+Maruti Suzuki|Ertiga|2nd gen|2018-2020|1.3L DDiS 200|1248|Diesel|MT
+Maruti Suzuki|Ertiga|2nd gen facelift|2022-now|1.5L K15C Dualjet|1462|Petrol|MT/AT
+Maruti Suzuki|Ertiga|2nd gen|2019-now|1.5L S-CNG|1462|CNG|MT
+Maruti Suzuki|XL6|1st gen|2019-2022|1.5L K15B SHVS|1462|Petrol|MT/AT
+Maruti Suzuki|XL6|Facelift|2022-now|1.5L K15C Dualjet|1462|Petrol|MT/AT
+Maruti Suzuki|XL6|Facelift|2023-now|1.5L S-CNG|1462|CNG|MT
+Maruti Suzuki|Brezza|Vitara Brezza|2016-2020|1.3L DDiS 200 SHVS|1248|Diesel|MT/AMT
+Maruti Suzuki|Brezza|Vitara Brezza|2018-2022|1.5L K15B SHVS|1462|Petrol|MT/AT
+Maruti Suzuki|Brezza|2nd gen|2022-now|1.5L K15C Dualjet|1462|Petrol|MT/AT
+Maruti Suzuki|Brezza|2nd gen|2023-now|1.5L S-CNG|1462|CNG|MT
+Maruti Suzuki|Grand Vitara|2nd gen|2022-now|1.5L K15C Smart Hybrid|1462|Petrol|MT/AT
+Maruti Suzuki|Grand Vitara|2nd gen|2022-now|1.5L M15D Strong Hybrid|1490|Hybrid|CVT
+Maruti Suzuki|Grand Vitara|2nd gen|2023-now|1.5L K15C S-CNG|1462|CNG|MT
+Maruti Suzuki|Fronx|1st gen|2023-now|1.2L K12N Dualjet|1197|Petrol|MT/AMT
+Maruti Suzuki|Fronx|1st gen|2023-now|1.0L K10C Boosterjet|998|Petrol|MT/AT
+Maruti Suzuki|Fronx|1st gen|2024-now|1.2L K12N S-CNG|1197|CNG|MT
+Maruti Suzuki|Jimny|5-door|2023-now|1.5L K15B|1462|Petrol|MT/AT
+Maruti Suzuki|Invicto|1st gen|2023-now|2.0L M20A-FXS Strong Hybrid|1987|Hybrid|CVT
+Maruti Suzuki|Victoris|1st gen|2025-now|1.5L K15C Smart Hybrid|1462|Petrol|MT/AT
+Maruti Suzuki|Victoris|1st gen|2025-now|1.5L Strong Hybrid|1490|Hybrid|CVT
+Maruti Suzuki|Victoris|1st gen|2025-now|1.5L S-CNG|1462|CNG|MT
+Maruti Suzuki|Eeco|1st gen|2010-2022|1.2L G12B|1196|Petrol|MT
+Maruti Suzuki|Eeco|Facelift|2022-now|1.2L K12N|1197|Petrol|MT

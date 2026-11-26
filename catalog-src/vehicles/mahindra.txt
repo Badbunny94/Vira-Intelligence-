@@ -1,0 +1,41 @@
+# Mahindra, India market. Reference data, not verified against manufacturer documents.
+Mahindra|Scorpio|1st gen|2002-2009|2.6L m2DiCR|2523|Diesel|MT
+Mahindra|Scorpio|1st gen|2009-2014|2.2L mHawk|2179|Diesel|MT
+Mahindra|Scorpio|Facelift|2014-2022|2.2L mHawk|2179|Diesel|MT/AT
+Mahindra|Scorpio Classic|2nd gen|2022-now|2.2L mHawk|2184|Diesel|MT
+Mahindra|Scorpio-N|1st gen|2022-now|2.0L mStallion|1997|Petrol|MT/AT
+Mahindra|Scorpio-N|1st gen|2022-now|2.2L mHawk|2184|Diesel|MT/AT
+Mahindra|XUV300|1st gen|2019-2023|1.2L mStallion Turbo|1197|Petrol|MT/AMT
+Mahindra|XUV300|1st gen|2019-2024|1.5L mHawk|1497|Diesel|MT/AMT
+Mahindra|XUV 3XO|1st gen|2024-now|1.2L mStallion TCMPFi|1197|Petrol|MT/AT
+Mahindra|XUV 3XO|1st gen|2024-now|1.2L mStallion TGDi|1197|Petrol|MT/AT
+Mahindra|XUV 3XO|1st gen|2024-now|1.5L mHawk|1497|Diesel|MT/AMT
+Mahindra|XUV400|1st gen|2023-now|34.5 kWh single motor|0|Electric|EV
+Mahindra|XUV400|1st gen|2023-now|39.4 kWh single motor|0|Electric|EV
+Mahindra|XUV500|1st gen|2011-2021|2.2L mHawk|2179|Diesel|MT/AT
+Mahindra|XUV500|1st gen|2018-2021|2.2L mFalcon|2198|Petrol|AT
+Mahindra|XUV700|1st gen|2021-now|2.0L mStallion|1999|Petrol|MT/AT
+Mahindra|XUV700|1st gen|2021-now|2.2L mHawk|2184|Diesel|MT/AT
+Mahindra|Thar|CRDe|2010-2020|2.5L CRDe|2498|Diesel|MT
+Mahindra|Thar|2nd gen|2020-now|2.0L mStallion|1997|Petrol|MT/AT
+Mahindra|Thar|2nd gen|2020-now|2.2L mHawk|2184|Diesel|MT/AT
+Mahindra|Thar|2nd gen RWD|2023-now|1.5L D117|1497|Diesel|MT
+Mahindra|Thar Roxx|1st gen|2024-now|2.0L mStallion|1997|Petrol|MT/AT
+Mahindra|Thar Roxx|1st gen|2024-now|2.2L mHawk|2184|Diesel|MT/AT
+Mahindra|Bolero|SLX|2000-2019|2.5L DI / CRDe|2523|Diesel|MT
+Mahindra|Bolero|BS6|2020-now|1.5L mHawk D75|1493|Diesel|MT
+Mahindra|Bolero Neo|1st gen|2021-now|1.5L mHawk100|1493|Diesel|MT
+Mahindra|Marazzo|1st gen|2018-2022|1.5L D15|1497|Diesel|MT
+Mahindra|KUV100|1st gen|2016-2020|1.2L mFalcon|1198|Petrol|MT
+Mahindra|KUV100|1st gen|2016-2020|1.2L mFalcon D75|1198|Diesel|MT
+Mahindra|TUV300|1st gen|2015-2019|1.5L mHawk80|1493|Diesel|MT/AMT
+Mahindra|TUV300 Plus|1st gen|2018-2020|2.2L mHawk|2179|Diesel|MT
+Mahindra|Quanto|1st gen|2012-2016|1.5L mHawk80|1493|Diesel|MT
+Mahindra|Xylo|1st gen|2009-2014|2.5L m2DiCR|2489|Diesel|MT
+Mahindra|Xylo|Facelift|2012-2019|2.2L mHawk|2179|Diesel|MT
+Mahindra|Verito|1st gen|2007-2019|1.5L dCi|1461|Diesel|MT
+Mahindra|Verito|1st gen|2007-2019|1.4L Petrol|1390|Petrol|MT
+Mahindra|BE 6|1st gen|2025-now|59 kWh single motor|0|Electric|EV
+Mahindra|BE 6|1st gen|2025-now|79 kWh single motor|0|Electric|EV
+Mahindra|XEV 9e|1st gen|2025-now|59 kWh single motor|0|Electric|EV
+Mahindra|XEV 9e|1st gen|2025-now|79 kWh single motor|0|Electric|EV

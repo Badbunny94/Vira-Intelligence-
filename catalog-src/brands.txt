@@ -1,0 +1,64 @@
+# Allowed brand spellings (one per line). Use these exactly.
+Maruti Suzuki
+Suzuki
+Hyundai
+Kia
+Genesis
+Tata Motors
+Mahindra
+SsangYong
+MG
+BYD
+Chery
+Geely
+Great Wall
+Tesla
+Toyota
+Lexus
+Honda
+Nissan
+Datsun
+Mazda
+Subaru
+Mitsubishi
+Isuzu
+Daihatsu
+Volkswagen
+Audi
+Skoda
+SEAT
+Cupra
+Porsche
+BMW
+Mercedes-Benz
+Mini
+Smart
+Opel
+Ford
+Chevrolet
+Buick
+Cadillac
+GMC
+Dodge
+Chrysler
+Ram
+Jeep
+Land Rover
+Jaguar
+Bentley
+Rolls-Royce
+Aston Martin
+Lotus
+McLaren
+Renault
+Peugeot
+Citroen
+DS
+Dacia
+Fiat
+Alfa Romeo
+Ferrari
+Lamborghini
+Maserati
+Volvo
+Polestar
