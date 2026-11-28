@@ -1,0 +1,85 @@
+# Peugeot, Citroen and DS. Reference data written from general knowledge, not verified against manufacturer documents.
+Peugeot|207|WA|2006-2012|1.4L|1360|Petrol|MT
+Peugeot|207|WA|2006-2012|1.6L|1587|Petrol|MT/AT
+Peugeot|207|WA|2006-2012|1.4L HDi|1398|Diesel|MT
+Peugeot|207|WA|2006-2012|1.6L HDi|1560|Diesel|MT
+Peugeot|208|A9|2012-2019|1.0L VTi|999|Petrol|MT
+Peugeot|208|A9|2012-2019|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|208|A9|2012-2019|1.6L THP (GTi)|1598|Petrol|MT
+Peugeot|208|A9|2012-2019|1.6L HDi|1560|Diesel|MT
+Peugeot|208|P21|2019-now|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|208|P21|2019-now|1.5L BlueHDi|1499|Diesel|MT
+Peugeot|e-208|P21|2019-now|Single motor 50 kWh|0|Electric|EV
+Peugeot|308|T7|2007-2013|1.6L THP|1598|Petrol|MT/AT
+Peugeot|308|T7|2007-2013|1.6L HDi|1560|Diesel|MT
+Peugeot|308|T7|2007-2013|2.0L HDi|1997|Diesel|MT/AT
+Peugeot|308|T9|2013-2021|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|308|T9|2013-2021|1.6L THP (GTi)|1598|Petrol|MT
+Peugeot|308|T9|2013-2021|1.6L BlueHDi|1560|Diesel|MT/AT
+Peugeot|308|T9|2013-2021|2.0L BlueHDi|1997|Diesel|MT/AT
+Peugeot|308|P5|2021-now|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|308|P5|2021-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Peugeot|308|P5|2021-now|1.6L Plug-in Hybrid|1598|PHEV|AT
+Peugeot|508|R8|2011-2018|1.6L THP|1598|Petrol|AT
+Peugeot|508|R8|2011-2018|1.6L e-HDi|1560|Diesel|MT/AT
+Peugeot|508|R8|2011-2018|2.0L HDi|1997|Diesel|MT/AT
+Peugeot|508|R8|2011-2018|2.2L HDi|2179|Diesel|AT
+Peugeot|508|R8|2018-now|1.6L PureTech|1598|Petrol|AT
+Peugeot|508|R8|2018-now|1.5L BlueHDi|1499|Diesel|AT
+Peugeot|508|R8|2018-now|1.6L Plug-in Hybrid|1598|PHEV|AT
+Peugeot|2008|A94|2013-2019|1.2L PureTech|1199|Petrol|MT
+Peugeot|2008|A94|2013-2019|1.6L HDi|1560|Diesel|MT
+Peugeot|2008|P24|2019-now|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|2008|P24|2019-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Peugeot|e-2008|P24|2019-now|Single motor 50 kWh|0|Electric|EV
+Peugeot|3008|T84|2009-2016|1.6L THP|1598|Petrol|MT/AT
+Peugeot|3008|T84|2009-2016|1.6L HDi|1560|Diesel|MT
+Peugeot|3008|T84|2009-2016|2.0L HDi|1997|Diesel|MT/AT
+Peugeot|3008|P84|2016-now|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|3008|P84|2016-now|1.6L PureTech|1598|Petrol|AT
+Peugeot|3008|P84|2016-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Peugeot|3008|P84|2016-now|2.0L BlueHDi|1997|Diesel|AT
+Peugeot|5008|T87|2009-2017|1.6L THP|1598|Petrol|MT/AT
+Peugeot|5008|T87|2009-2017|1.6L HDi|1560|Diesel|MT
+Peugeot|5008|T87|2009-2017|2.0L HDi|1997|Diesel|MT/AT
+Peugeot|5008|P87|2017-now|1.2L PureTech|1199|Petrol|MT/AT
+Peugeot|5008|P87|2017-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Peugeot|5008|P87|2017-now|2.0L BlueHDi|1997|Diesel|AT
+Peugeot|Partner|B9|2008-2018|1.6L HDi|1560|Diesel|MT
+Citroen|C3|India|2022-now|1.2L PureTech|1199|Petrol|MT
+Citroen|C3|India|2022-now|1.2L PureTech Turbo|1199|Petrol|MT/AT
+Citroen|C3 Aircross|India|2023-now|1.2L PureTech Turbo|1199|Petrol|MT/AT
+Citroen|eC3|India|2023-now|Single motor 29 kWh|0|Electric|EV
+Citroen|C3|SC|2009-2016|1.0L VTi|999|Petrol|MT
+Citroen|C3|SC|2009-2016|1.2L VTi|1199|Petrol|MT
+Citroen|C3|SC|2009-2016|1.6L VTi|1598|Petrol|MT/AT
+Citroen|C3|SC|2009-2016|1.4L HDi|1398|Diesel|MT
+Citroen|C3|SC|2009-2016|1.6L HDi|1560|Diesel|MT
+Citroen|C3|SX|2016-2024|1.2L PureTech|1199|Petrol|MT/AT
+Citroen|C3|SX|2016-2024|1.5L BlueHDi|1499|Diesel|MT
+Citroen|C4|B7|2010-2018|1.6L VTi|1598|Petrol|MT/AT
+Citroen|C4|B7|2010-2018|1.6L THP|1598|Petrol|MT/AT
+Citroen|C4|B7|2010-2018|1.6L e-HDi|1560|Diesel|MT
+Citroen|C4|B7|2010-2018|2.0L HDi|1997|Diesel|MT/AT
+Citroen|C4|C41|2021-now|1.2L PureTech|1199|Petrol|MT/AT
+Citroen|C4|C41|2021-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Citroen|e-C4|C41|2021-now|Single motor 50 kWh|0|Electric|EV
+Citroen|C5 Aircross|C84|2018-now|1.2L PureTech|1199|Petrol|MT/AT
+Citroen|C5 Aircross|C84|2018-now|1.6L PureTech|1598|Petrol|AT
+Citroen|C5 Aircross|C84|2018-now|1.5L BlueHDi|1499|Diesel|MT/AT
+Citroen|C5 Aircross|C84|2018-now|2.0L BlueHDi|1997|Diesel|AT
+Citroen|C5 Aircross|India|2021-now|2.0L BlueHDi|1997|Diesel|AT
+Citroen|C1|1st gen|2005-2014|1.0L|998|Petrol|MT/AMT
+Citroen|C1|2nd gen|2014-2021|1.0L VTi|998|Petrol|MT/AMT
+DS|3|1st gen|2010-2019|1.2L PureTech|1199|Petrol|MT
+DS|3|1st gen|2010-2019|1.6L THP|1598|Petrol|MT
+DS|3|1st gen|2010-2019|1.6L BlueHDi|1560|Diesel|MT
+DS|3 Crossback|1st gen|2019-now|1.2L PureTech|1199|Petrol|MT/AT
+DS|3 Crossback|1st gen|2019-now|1.5L BlueHDi|1499|Diesel|MT/AT
+DS|3 Crossback|1st gen|2019-now|E-Tense Single motor 50 kWh|0|Electric|EV
+DS|7 Crossback|1st gen|2018-now|1.6L PureTech|1598|Petrol|AT
+DS|7 Crossback|1st gen|2018-now|1.5L BlueHDi|1499|Diesel|AT
+DS|7 Crossback|1st gen|2018-now|2.0L BlueHDi|1997|Diesel|AT
+DS|7 Crossback|1st gen|2019-now|E-Tense 1.6L Plug-in Hybrid|1598|PHEV|AT
+DS|9|1st gen|2020-now|1.6L PureTech|1598|Petrol|AT
+DS|9|1st gen|2020-now|E-Tense 1.6L Plug-in Hybrid|1598|PHEV|AT

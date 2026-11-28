@@ -1,0 +1,83 @@
+# Renault and Dacia. Reference data written from general knowledge, not verified against manufacturer documents.
+Renault|Kwid|India|2015-now|0.8L|799|Petrol|MT/AMT
+Renault|Kwid|India|2017-now|1.0L|999|Petrol|MT/AMT
+Renault|Duster|India gen 1|2012-2016|1.6L K4M|1598|Petrol|MT
+Renault|Duster|India gen 1|2012-2022|1.5L K9K dCi|1461|Diesel|MT/AMT
+Renault|Duster|India gen 1|2017-2020|1.5L H4K|1498|Petrol|MT/CVT
+Renault|Duster|India facelift|2020-2022|1.3L TCe Turbo|1333|Petrol|MT/CVT
+Renault|Kiger|India|2021-now|1.0L|999|Petrol|MT/AMT
+Renault|Kiger|India|2021-now|1.0L Turbo|999|Petrol|MT/CVT
+Renault|Triber|India|2019-now|1.0L|999|Petrol|MT/AMT
+Renault|Captur|India|2017-2020|1.5L|1498|Petrol|MT/CVT
+Renault|Captur|India|2017-2020|1.5L dCi|1461|Diesel|MT
+Renault|Lodgy|India|2015-2019|1.5L dCi|1461|Diesel|MT
+Renault|Pulse|India|2012-2017|1.2L|1198|Petrol|MT
+Renault|Pulse|India|2012-2017|1.5L dCi|1461|Diesel|MT
+Renault|Scala|India|2012-2020|1.5L|1498|Petrol|MT/CVT
+Renault|Scala|India|2012-2020|1.5L dCi|1461|Diesel|MT
+Renault|Fluence|India|2011-2014|2.0L|1998|Petrol|MT/CVT
+Renault|Fluence|India|2011-2014|1.5L dCi|1461|Diesel|MT
+Renault|Koleos|1st gen|2008-2016|2.5L|2488|Petrol|MT/CVT
+Renault|Koleos|1st gen|2008-2016|2.0L dCi|1995|Diesel|MT/AT
+Renault|Koleos|2nd gen|2017-now|2.5L|2488|Petrol|CVT
+Renault|Koleos|2nd gen|2017-now|2.0L dCi|1995|Diesel|MT/CVT
+Renault|Clio|III|2005-2012|1.2L|1149|Petrol|MT
+Renault|Clio|III|2005-2012|1.6L|1598|Petrol|MT/AT
+Renault|Clio|III|2005-2012|1.5L dCi|1461|Diesel|MT
+Renault|Clio|IV|2012-2019|0.9L TCe|898|Petrol|MT
+Renault|Clio|IV|2012-2019|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Clio|V|2019-now|1.0L TCe|999|Petrol|MT
+Renault|Clio|V|2019-now|1.3L TCe|1333|Petrol|MT/DCT
+Renault|Clio|V|2019-now|1.5L Blue dCi|1461|Diesel|MT
+Renault|Clio|V|2020-now|1.6L E-Tech Hybrid|1598|Hybrid|AT
+Renault|Megane|III|2008-2016|1.6L|1598|Petrol|MT/CVT
+Renault|Megane|III|2008-2016|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Megane|IV|2016-now|1.2L TCe|1197|Petrol|MT/DCT
+Renault|Megane|IV|2016-now|1.3L TCe|1332|Petrol|MT/DCT
+Renault|Megane|IV|2016-now|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Megane RS|IV|2018-now|1.8L TCe|1798|Petrol|MT/DCT
+Renault|Megane E-Tech|1st gen|2022-now|Single motor 60 kWh|0|Electric|EV
+Renault|Captur|J87|2013-2019|0.9L TCe|898|Petrol|MT
+Renault|Captur|J87|2013-2019|1.2L TCe|1197|Petrol|DCT
+Renault|Captur|J87|2013-2019|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Captur|HJB|2020-now|1.0L TCe|999|Petrol|MT
+Renault|Captur|HJB|2020-now|1.3L TCe|1333|Petrol|MT/DCT
+Renault|Captur|HJB|2020-now|1.6L E-Tech Plug-in Hybrid|1598|PHEV|AT
+Renault|Kadjar|HA|2015-2022|1.2L TCe|1197|Petrol|MT/DCT
+Renault|Kadjar|HA|2015-2022|1.3L TCe|1332|Petrol|MT/DCT
+Renault|Kadjar|HA|2015-2022|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Arkana|1st gen|2021-now|1.3L TCe|1332|Petrol|DCT
+Renault|Arkana|1st gen|2021-now|1.6L E-Tech Hybrid|1598|Hybrid|AT
+Renault|Austral|1st gen|2022-now|1.2L E-Tech Hybrid|1199|Hybrid|AT
+Renault|Zoe|Gen 1|2012-2023|Single motor 22 kWh|0|Electric|EV
+Renault|Zoe|Gen 1|2016-2023|Single motor 41 kWh|0|Electric|EV
+Renault|Zoe|Gen 1|2019-2023|Single motor 52 kWh|0|Electric|EV
+Renault|Twingo|II|2007-2014|1.2L|1149|Petrol|MT
+Renault|Twingo|III|2014-2023|0.9L TCe|898|Petrol|MT
+Renault|Twingo|III|2014-2023|1.0L SCe|999|Petrol|MT
+Renault|Talisman|LFD|2015-2022|1.6L TCe|1618|Petrol|DCT
+Renault|Talisman|LFD|2015-2022|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Talisman|LFD|2015-2022|2.0L dCi|1997|Diesel|DCT
+Renault|Trafic|X82|2014-now|1.6L dCi|1598|Diesel|MT
+Renault|Trafic|X82|2014-now|2.0L dCi|1997|Diesel|MT/DCT
+Renault|Master|X62|2010-now|2.3L dCi|2298|Diesel|MT
+Renault|Scenic|IV|2016-2022|1.3L TCe|1332|Petrol|MT/DCT
+Renault|Scenic|IV|2016-2022|1.5L dCi|1461|Diesel|MT/DCT
+Renault|Espace|V|2015-2022|1.6L dCi|1598|Diesel|MT/DCT
+Renault|Espace|V|2015-2022|2.0L dCi|1997|Diesel|DCT
+Dacia|Duster|1st gen|2010-2017|1.6L|1598|Petrol|MT
+Dacia|Duster|1st gen|2010-2017|1.5L dCi|1461|Diesel|MT
+Dacia|Duster|2nd gen|2018-now|1.0L TCe|999|Petrol|MT
+Dacia|Duster|2nd gen|2018-now|1.3L TCe|1332|Petrol|MT/DCT
+Dacia|Duster|2nd gen|2018-now|1.5L Blue dCi|1461|Diesel|MT
+Dacia|Sandero|2nd gen|2012-2020|0.9L TCe|898|Petrol|MT
+Dacia|Sandero|2nd gen|2012-2020|1.5L dCi|1461|Diesel|MT
+Dacia|Sandero|3rd gen|2021-now|1.0L SCe|999|Petrol|MT
+Dacia|Sandero|3rd gen|2021-now|1.0L TCe|999|Petrol|MT/CVT
+Dacia|Logan|2nd gen|2012-2020|0.9L TCe|898|Petrol|MT
+Dacia|Logan|3rd gen|2021-now|1.0L SCe|999|Petrol|MT
+Dacia|Jogger|1st gen|2022-now|1.0L TCe|999|Petrol|MT
+Dacia|Jogger|1st gen|2023-now|1.6L Hybrid|1598|Hybrid|AT
+Dacia|Spring|1st gen|2021-now|Single motor 27 kWh|0|Electric|EV
+Dacia|Lodgy|1st gen|2012-2022|1.2L TCe|1198|Petrol|MT
+Dacia|Lodgy|1st gen|2012-2022|1.5L dCi|1461|Diesel|MT
