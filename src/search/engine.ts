@@ -565,6 +565,19 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
     }
   });
 
+  // Badges are written together but typed apart: "e 220 d" → "e220d", "gle 450" → "gle450".
+  // Only joined when the result is a real badge in the catalogue, so ordinary words are untouched.
+  for (let i = 0; i < toks.length; i++) {
+    for (let len = 3; len >= 2; len--) {
+      const w = toks.slice(i, i + len);
+      if (w.length < len || w.some(t => t.seg !== w[0].seg || t.text.length > 6)) continue;
+      const joined = w.map(t => t.text).join('');
+      if (!idx.variantVocab.has(joined)) continue;
+      toks.splice(i, len, { text: joined, seg: w[0].seg, used: false });
+      break;
+    }
+  }
+
   const window = (i: number, len: number): Tok[] | null => {
     const w = toks.slice(i, i + len);
     if (w.length < len || w.some(t => t.used) || w.some(t => t.seg !== w[0].seg)) return null;

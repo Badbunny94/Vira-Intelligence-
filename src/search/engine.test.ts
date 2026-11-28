@@ -522,6 +522,30 @@ describe('models whose name includes the brand', () => {
   });
 });
 
+describe('badges typed with spaces', () => {
+  const cars = [
+    mk({ id: 'e220d', brand: 'Mercedes-Benz', model: 'E-Class', engine_family: 'E220d 2.0L', fuel_type: 'Diesel', engine_cc: '1950 cc', transmission_type: 'AT' }),
+    mk({ id: 'e300', brand: 'Mercedes-Benz', model: 'E-Class', engine_family: 'E300 2.0L', engine_cc: '1991 cc', transmission_type: 'AT' }),
+    mk({ id: 'gle450', brand: 'Mercedes-Benz', model: 'GLE', engine_family: 'GLE450 3.0L', engine_cc: '2999 cc', transmission_type: 'AT' }),
+    mk({ id: 'gle300d', brand: 'Mercedes-Benz', model: 'GLE', engine_family: 'GLE300d 2.0L', fuel_type: 'Diesel', engine_cc: '1950 cc', transmission_type: 'AT' }),
+    mk({ id: '320d', brand: 'BMW', model: '3 Series', engine_family: '320d 2.0L B47', fuel_type: 'Diesel', engine_cc: '1995 cc', transmission_type: 'AT' }),
+  ];
+  const ids = (q: string) => searchCatalog(cars, q).results.map(r => r.vehicle.id);
+  it('joins "e 220 d" and "e220d" to the same badge', () => {
+    expect(ids('e 220 d')).toEqual(['e220d']);
+    expect(ids('mercedes e220d')).toEqual(['e220d']);
+  });
+  it('joins a model and a number: "gle 450"', () => {
+    expect(ids('gle 450')).toEqual(['gle450']);
+  });
+  it('joins "320 d" to the 320d', () => {
+    expect(ids('bmw 320 d')).toEqual(['320d']);
+  });
+  it('does not join words that are not a badge in the catalogue', () => {
+    expect(ids('e 999 d')).not.toContain('e220d');
+  });
+});
+
 describe('automatic gearbox typed as "at"', () => {
   const cars = [
     mk({ id: 'mt', brand: 'Toyota', model: 'Fortuner', fuel_type: 'Diesel', transmission_type: 'MT' }),
