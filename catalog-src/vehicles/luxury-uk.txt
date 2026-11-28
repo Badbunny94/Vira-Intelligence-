@@ -1,0 +1,53 @@
+# Bentley, Rolls-Royce, Aston Martin, Lotus and McLaren. Reference data written from general knowledge, not verified against manufacturer documents.
+Bentley|Continental GT|1st gen|2005-2010|6.0L W12 Twin Turbo|5998|Petrol|AT
+Bentley|Continental GT|2nd gen|2011-2018|6.0L W12 Twin Turbo|5998|Petrol|AT
+Bentley|Continental GT|2nd gen|2012-2018|4.0L V8 Twin Turbo|3993|Petrol|AT
+Bentley|Continental GT|3rd gen|2018-now|6.0L W12 Twin Turbo|5950|Petrol|DCT
+Bentley|Continental GT|3rd gen|2019-now|4.0L V8 Twin Turbo|3996|Petrol|DCT
+Bentley|Flying Spur|1st gen|2006-2012|6.0L W12 Twin Turbo|5998|Petrol|AT
+Bentley|Flying Spur|2nd gen|2013-2019|6.0L W12 Twin Turbo|5998|Petrol|AT
+Bentley|Flying Spur|2nd gen|2014-2019|4.0L V8 Twin Turbo|3993|Petrol|AT
+Bentley|Flying Spur|3rd gen|2020-now|6.0L W12 Twin Turbo|5950|Petrol|DCT
+Bentley|Flying Spur|3rd gen|2020-now|4.0L V8 Twin Turbo|3996|Petrol|DCT
+Bentley|Flying Spur Hybrid|3rd gen|2021-now|2.9L V6 Plug-in Hybrid|2894|PHEV|DCT
+Bentley|Bentayga|1st gen|2016-now|6.0L W12 Twin Turbo|5950|Petrol|AT
+Bentley|Bentayga|1st gen|2018-now|4.0L V8 Twin Turbo|3996|Petrol|AT
+Bentley|Bentayga|1st gen|2018-2020|4.0L V8 Twin Turbo Diesel|3993|Diesel|AT
+Bentley|Bentayga Hybrid|1st gen|2019-now|3.0L V6 Plug-in Hybrid|2995|PHEV|AT
+Bentley|Mulsanne|1st gen|2010-2020|6.75L V8 Twin Turbo|6752|Petrol|AT
+Rolls-Royce|Ghost|RR4|2010-2020|6.6L V12 Twin Turbo|6592|Petrol|AT
+Rolls-Royce|Ghost|RR21|2021-now|6.75L V12 Twin Turbo|6749|Petrol|AT
+Rolls-Royce|Phantom|RR1 (VII)|2005-2016|6.75L V12|6749|Petrol|AT
+Rolls-Royce|Phantom|RR11 (VIII)|2018-now|6.75L V12 Twin Turbo|6749|Petrol|AT
+Rolls-Royce|Wraith|RR5|2014-2023|6.6L V12 Twin Turbo|6592|Petrol|AT
+Rolls-Royce|Dawn|RR6|2016-2022|6.6L V12 Twin Turbo|6592|Petrol|AT
+Rolls-Royce|Cullinan|RR31|2019-now|6.75L V12 Twin Turbo|6749|Petrol|AT
+Rolls-Royce|Spectre|RR25|2024-now|Dual motor 102 kWh|0|Electric|EV
+Aston Martin|DB9|1st gen|2005-2016|5.9L V12|5935|Petrol|AT
+Aston Martin|V8 Vantage|1st gen|2006-2017|4.3L V8|4280|Petrol|MT/AMT
+Aston Martin|V8 Vantage|1st gen|2009-2017|4.7L V8|4735|Petrol|MT/AMT
+Aston Martin|V12 Vantage|1st gen|2010-2017|5.9L V12|5935|Petrol|MT/AMT
+Aston Martin|Vantage|2nd gen|2018-now|4.0L V8 Twin Turbo|3982|Petrol|AT
+Aston Martin|Rapide|1st gen|2010-2019|5.9L V12|5935|Petrol|AT
+Aston Martin|Vanquish|2nd gen|2012-2018|5.9L V12|5935|Petrol|AT
+Aston Martin|DB11|1st gen|2017-2023|4.0L V8 Twin Turbo|3982|Petrol|AT
+Aston Martin|DB11|1st gen|2017-2023|5.2L V12 Twin Turbo|5204|Petrol|AT
+Aston Martin|DBS Superleggera|1st gen|2019-2023|5.2L V12 Twin Turbo|5204|Petrol|AT
+Aston Martin|DBX|1st gen|2020-now|4.0L V8 Twin Turbo|3982|Petrol|AT
+Aston Martin|DB12|1st gen|2023-now|4.0L V8 Twin Turbo|3982|Petrol|AT
+Lotus|Elise|S2 / S3|2005-2010|1.8L 2ZZ-GE|1796|Petrol|MT
+Lotus|Elise|S3|2011-2021|1.6L|1598|Petrol|MT
+Lotus|Exige|S2 / S3|2005-2011|1.8L|1796|Petrol|MT
+Lotus|Exige|S3|2012-2021|3.5L V6 Supercharged|3456|Petrol|MT/AT
+Lotus|Evora|1st gen|2009-2021|3.5L V6|3456|Petrol|MT/AT
+Lotus|Evora|1st gen|2012-2021|3.5L V6 Supercharged|3456|Petrol|MT/AT
+Lotus|Emira|1st gen|2022-now|3.5L V6 Supercharged|3456|Petrol|MT/AT
+Lotus|Emira|1st gen|2023-now|2.0L Turbo|1991|Petrol|MT/DCT
+Lotus|Eletre|1st gen|2023-now|Dual motor 112 kWh|0|Electric|EV
+McLaren|12C|MP4-12C|2011-2014|3.8L V8 Twin Turbo|3799|Petrol|DCT
+McLaren|650S|1st gen|2014-2017|3.8L V8 Twin Turbo|3799|Petrol|DCT
+McLaren|570S|1st gen|2015-2021|3.8L V8 Twin Turbo|3799|Petrol|DCT
+McLaren|720S|1st gen|2017-2023|4.0L V8 Twin Turbo|3994|Petrol|DCT
+McLaren|GT|1st gen|2019-2024|4.0L V8 Twin Turbo|3994|Petrol|DCT
+McLaren|Artura|1st gen|2021-now|3.0L V6 Twin Turbo Hybrid|2993|PHEV|DCT
+McLaren|P1|1st gen|2013-2015|3.8L V8 Twin Turbo Hybrid|3799|PHEV|DCT

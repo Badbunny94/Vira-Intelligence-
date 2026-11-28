@@ -604,7 +604,9 @@ function parseQuery(rawQuery: string, idx: Index, forceEngine: ReadonlySet<strin
   for (let i = 0; i < toks.length && !parsed.brand; i++) {
     for (let len = 2; len >= 1; len--) {
       const w = window(i, len);
-      const brand = w && idx.brandKeys.get(compact(w.map(t => t.text).join(' ')));
+      let brand = w && idx.brandKeys.get(compact(w.map(t => t.text).join(' ')));
+      // "range rover sport": here "rover" belongs to the model name, not to the brand Land Rover.
+      if (w && brand && len === 1 && w[0].text === 'rover' && i > 0 && toks[i - 1].text === 'range') brand = undefined;
       if (w && brand) {
         parsed.brand = brand;
         brandTyped = compact(w.map(t => t.text).join(' '));

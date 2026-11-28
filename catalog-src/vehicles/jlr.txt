@@ -1,0 +1,108 @@
+# Land Rover and Jaguar. Reference data written from general knowledge, not verified against manufacturer documents.
+Land Rover|Defender|L316|2007-2011|2.4L Puma Diesel|2402|Diesel|MT
+Land Rover|Defender|L316|2012-2016|2.2L Puma Diesel|2198|Diesel|MT
+Land Rover|Defender|L663|2020-now|P300 2.0L Turbo|1997|Petrol|AT
+Land Rover|Defender|L663|2020-now|D200 2.0L Diesel|1999|Diesel|AT
+Land Rover|Defender|L663|2020-now|D250 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Defender|L663|2020-now|D300 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Defender|L663|2020-now|P400 3.0L Mild Hybrid|2996|Petrol|AT
+Land Rover|Defender|L663|2021-now|P525 5.0L V8 Supercharged|4999|Petrol|AT
+Land Rover|Defender|L663|2021-now|P400e 2.0L Plug-in Hybrid|1997|PHEV|AT
+Land Rover|Discovery 3|L319|2005-2009|2.7L TDV6|2720|Diesel|AT
+Land Rover|Discovery 3|L319|2005-2009|4.0L V6|3950|Petrol|AT
+Land Rover|Discovery 3|L319|2005-2009|4.4L V8|4394|Petrol|AT
+Land Rover|Discovery 4|L319|2010-2016|3.0L TDV6|2993|Diesel|AT
+Land Rover|Discovery 4|L319|2010-2016|3.0L SDV6|2993|Diesel|AT
+Land Rover|Discovery 4|L319|2010-2016|5.0L V8|4999|Petrol|AT
+Land Rover|Discovery|L462|2017-now|2.0L SD4|1999|Diesel|AT
+Land Rover|Discovery|L462|2017-now|3.0L Td6|2993|Diesel|AT
+Land Rover|Discovery|L462|2017-now|3.0L Si6 Supercharged|2995|Petrol|AT
+Land Rover|Discovery|L462|2017-now|2.0L Si4|1999|Petrol|AT
+Land Rover|Discovery|L462|2020-now|D300 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Discovery Sport|L550|2015-2019|2.0L TD4|1999|Diesel|MT/AT
+Land Rover|Discovery Sport|L550|2015-2016|2.2L SD4|2179|Diesel|AT
+Land Rover|Discovery Sport|L550|2015-now|2.0L Si4|1999|Petrol|AT
+Land Rover|Discovery Sport|L550|2019-now|D150 2.0L|1999|Diesel|MT/AT
+Land Rover|Discovery Sport|L550|2019-now|D180 2.0L|1999|Diesel|AT
+Land Rover|Discovery Sport|L550|2019-now|P250 2.0L|1997|Petrol|AT
+Land Rover|Freelander 2|L359|2007-2014|2.2L TD4|2179|Diesel|MT/AT
+Land Rover|Freelander 2|L359|2007-2014|2.2L SD4|2179|Diesel|AT
+Land Rover|Freelander 2|L359|2007-2012|3.2L i6|3192|Petrol|AT
+Land Rover|Range Rover Evoque|L538|2011-2018|2.0L Si4|1999|Petrol|AT
+Land Rover|Range Rover Evoque|L538|2011-2018|2.2L SD4|2179|Diesel|MT/AT
+Land Rover|Range Rover Evoque|L538|2011-2018|2.2L eD4|2179|Diesel|MT
+Land Rover|Range Rover Evoque|L538|2015-2018|2.0L TD4|1999|Diesel|MT/AT
+Land Rover|Range Rover Evoque|L551|2019-now|P200 2.0L|1997|Petrol|AT
+Land Rover|Range Rover Evoque|L551|2019-now|P250 2.0L|1997|Petrol|AT
+Land Rover|Range Rover Evoque|L551|2019-now|D150 2.0L|1999|Diesel|MT/AT
+Land Rover|Range Rover Evoque|L551|2019-now|D180 2.0L|1999|Diesel|AT
+Land Rover|Range Rover Velar|L560|2017-now|P250 2.0L|1997|Petrol|AT
+Land Rover|Range Rover Velar|L560|2017-now|D180 2.0L|1999|Diesel|AT
+Land Rover|Range Rover Velar|L560|2017-now|D240 2.0L|1999|Diesel|AT
+Land Rover|Range Rover Velar|L560|2017-now|P380 3.0L Supercharged|2995|Petrol|AT
+Land Rover|Range Rover Velar|L560|2017-now|D300 3.0L|2993|Diesel|AT
+Land Rover|Range Rover Sport|L320|2005-2013|2.7L TDV6|2720|Diesel|AT
+Land Rover|Range Rover Sport|L320|2009-2013|3.0L TDV6|2993|Diesel|AT
+Land Rover|Range Rover Sport|L320|2006-2013|3.6L TDV8|3630|Diesel|AT
+Land Rover|Range Rover Sport|L320|2010-2013|5.0L V8|4999|Petrol|AT
+Land Rover|Range Rover Sport|L320|2010-2013|5.0L V8 Supercharged|4999|Petrol|AT
+Land Rover|Range Rover Sport|L494|2014-2022|3.0L TDV6|2993|Diesel|AT
+Land Rover|Range Rover Sport|L494|2014-2022|3.0L SDV6|2993|Diesel|AT
+Land Rover|Range Rover Sport|L494|2014-2022|4.4L SDV8|4367|Diesel|AT
+Land Rover|Range Rover Sport|L494|2014-2022|3.0L V6 Supercharged|2995|Petrol|AT
+Land Rover|Range Rover Sport|L494|2014-2022|5.0L V8 Supercharged|4999|Petrol|AT
+Land Rover|Range Rover Sport|L494|2017-2022|2.0L Si4|1999|Petrol|AT
+Land Rover|Range Rover Sport|L494|2018-2022|P400e 2.0L Plug-in Hybrid|1997|PHEV|AT
+Land Rover|Range Rover Sport|L461|2023-now|D250 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Range Rover Sport|L461|2023-now|D300 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Range Rover Sport|L461|2023-now|P400 3.0L Mild Hybrid|2996|Petrol|AT
+Land Rover|Range Rover Sport|L461|2023-now|P530 4.4L V8 Twin Turbo|4395|Petrol|AT
+Land Rover|Range Rover|L322|2006-2012|3.6L TDV8|3630|Diesel|AT
+Land Rover|Range Rover|L322|2005-2012|4.4L V8|4394|Petrol|AT
+Land Rover|Range Rover|L322|2005-2009|4.2L V8 Supercharged|4197|Petrol|AT
+Land Rover|Range Rover|L322|2010-2012|5.0L V8|4999|Petrol|AT
+Land Rover|Range Rover|L405|2013-2021|3.0L TDV6|2993|Diesel|AT
+Land Rover|Range Rover|L405|2013-2021|3.0L SDV6|2993|Diesel|AT
+Land Rover|Range Rover|L405|2013-2021|4.4L SDV8|4367|Diesel|AT
+Land Rover|Range Rover|L405|2013-2021|3.0L V6 Supercharged|2995|Petrol|AT
+Land Rover|Range Rover|L405|2013-2021|5.0L V8 Supercharged|4999|Petrol|AT
+Land Rover|Range Rover|L405|2018-2021|P400e 2.0L Plug-in Hybrid|1997|PHEV|AT
+Land Rover|Range Rover|L460|2022-now|D250 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Range Rover|L460|2022-now|D350 3.0L Mild Hybrid|2993|Diesel|AT
+Land Rover|Range Rover|L460|2022-now|P360 3.0L Mild Hybrid|2996|Petrol|AT
+Land Rover|Range Rover|L460|2022-now|P400 3.0L Mild Hybrid|2996|Petrol|AT
+Land Rover|Range Rover|L460|2022-now|P530 4.4L V8 Twin Turbo|4395|Petrol|AT
+Land Rover|Range Rover|L460|2023-now|P440e 3.0L Plug-in Hybrid|2996|PHEV|AT
+Jaguar|XE|X760|2015-2019|2.0L Ingenium Petrol|1999|Petrol|MT/AT
+Jaguar|XE|X760|2015-2019|2.0L Ingenium Diesel|1999|Diesel|MT/AT
+Jaguar|XE|X760|2019-now|P250 2.0L|1997|Petrol|AT
+Jaguar|XE|X760|2019-now|D180 2.0L|1999|Diesel|AT
+Jaguar|XF|X250|2008-2015|2.2L Diesel|2179|Diesel|MT/AT
+Jaguar|XF|X250|2008-2015|3.0L V6 Diesel|2993|Diesel|AT
+Jaguar|XF|X250|2012-2015|2.0L Turbo|1999|Petrol|AT
+Jaguar|XF|X250|2008-2015|5.0L V8|4999|Petrol|AT
+Jaguar|XF|X260|2016-now|2.0L Ingenium Diesel|1999|Diesel|AT
+Jaguar|XF|X260|2016-now|P250 2.0L|1997|Petrol|AT
+Jaguar|XF|X260|2016-now|3.0L V6 Supercharged|2995|Petrol|AT
+Jaguar|XF|X260|2016-now|3.0L V6 Diesel|2993|Diesel|AT
+Jaguar|XJ|X351|2010-2019|3.0L V6 Diesel|2993|Diesel|AT
+Jaguar|XJ|X351|2010-2019|3.0L V6 Supercharged|2995|Petrol|AT
+Jaguar|XJ|X351|2010-2019|5.0L V8|4999|Petrol|AT
+Jaguar|XJ|X351|2010-2019|5.0L V8 Supercharged|4999|Petrol|AT
+Jaguar|XJ|X351|2016-2019|2.0L Turbo|1999|Petrol|AT
+Jaguar|XK|X150|2006-2014|4.2L V8|4196|Petrol|AT
+Jaguar|XK|X150|2009-2014|5.0L V8|4999|Petrol|AT
+Jaguar|XKR|X150|2009-2014|5.0L V8 Supercharged|4999|Petrol|AT
+Jaguar|F-Pace|X761|2016-now|2.0L Ingenium Diesel|1999|Diesel|MT/AT
+Jaguar|F-Pace|X761|2016-now|2.0L Ingenium Petrol|1997|Petrol|AT
+Jaguar|F-Pace|X761|2016-now|3.0L V6 Supercharged|2995|Petrol|AT
+Jaguar|F-Pace|X761|2016-now|3.0L V6 Diesel|2993|Diesel|AT
+Jaguar|F-Pace SVR|X761|2018-now|5.0L V8 Supercharged|4999|Petrol|AT
+Jaguar|E-Pace|X540|2018-now|P200 2.0L|1997|Petrol|AT
+Jaguar|E-Pace|X540|2018-now|P250 2.0L|1997|Petrol|AT
+Jaguar|E-Pace|X540|2018-now|D150 2.0L|1999|Diesel|MT/AT
+Jaguar|E-Pace|X540|2018-now|D180 2.0L|1999|Diesel|AT
+Jaguar|I-Pace|X590|2018-now|Dual motor 90 kWh|0|Electric|EV
+Jaguar|F-Type|X152|2013-now|3.0L V6 Supercharged|2995|Petrol|MT/AT
+Jaguar|F-Type|X152|2013-now|5.0L V8 Supercharged|4999|Petrol|AT
+Jaguar|F-Type|X152|2017-now|2.0L Turbo|1997|Petrol|AT

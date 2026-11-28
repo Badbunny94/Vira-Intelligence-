@@ -522,6 +522,23 @@ describe('models whose name includes the brand', () => {
   });
 });
 
+describe('Range Rover is a model, not just the brand Land Rover', () => {
+  const cars = [
+    mk({ id: 'rr', brand: 'Land Rover', model: 'Range Rover', engine_family: 'D350 3.0L', fuel_type: 'Diesel' }),
+    mk({ id: 'rrs', brand: 'Land Rover', model: 'Range Rover Sport', engine_family: 'D300 3.0L', fuel_type: 'Diesel' }),
+    mk({ id: 'evoque', brand: 'Land Rover', model: 'Range Rover Evoque', engine_family: 'D150 2.0L', fuel_type: 'Diesel' }),
+    mk({ id: 'disco', brand: 'Land Rover', model: 'Discovery', engine_family: 'D300 3.0L', fuel_type: 'Diesel' }),
+  ];
+  const ids = (q: string) => searchCatalog(cars, q).results.map(r => r.vehicle.id);
+  it('finds the Sport from "range rover sport d300"', () => {
+    expect(ids('range rover sport d300')).toEqual(['rrs']);
+  });
+  it('still reads "rover discovery" and "land rover" as the brand', () => {
+    expect(ids('rover discovery')).toEqual(['disco']);
+    expect(ids('land rover discovery d300')).toEqual(['disco']);
+  });
+});
+
 describe('badges typed with spaces', () => {
   const cars = [
     mk({ id: 'e220d', brand: 'Mercedes-Benz', model: 'E-Class', engine_family: 'E220d 2.0L', fuel_type: 'Diesel', engine_cc: '1950 cc', transmission_type: 'AT' }),
