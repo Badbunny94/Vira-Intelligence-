@@ -1,0 +1,58 @@
+# GMC, Buick and Cadillac. Reference data written from general knowledge, not verified against manufacturer documents.
+GMC|Sierra 1500|K2XX|2014-2018|4.3L V6|4300|Petrol|AT
+GMC|Sierra 1500|K2XX|2014-2018|5.3L V8|5328|Petrol|AT
+GMC|Sierra 1500|K2XX|2014-2018|6.2L V8|6162|Petrol|AT
+GMC|Sierra 1500|T1XX|2019-now|2.7L Turbo|2693|Petrol|AT
+GMC|Sierra 1500|T1XX|2019-now|5.3L V8|5328|Petrol|AT
+GMC|Sierra 1500|T1XX|2019-now|6.2L V8|6162|Petrol|AT
+GMC|Sierra 1500|T1XX|2020-now|3.0L Duramax Diesel|2993|Diesel|AT
+GMC|Yukon|K2XX|2015-2020|5.3L V8|5328|Petrol|AT
+GMC|Yukon|K2XX|2015-2020|6.2L V8|6162|Petrol|AT
+GMC|Yukon|T1XX|2021-now|5.3L V8|5328|Petrol|AT
+GMC|Yukon|T1XX|2021-now|6.2L V8|6162|Petrol|AT
+GMC|Yukon|T1XX|2021-now|3.0L Duramax Diesel|2993|Diesel|AT
+GMC|Acadia|C1XX|2017-now|2.5L|2457|Petrol|AT
+GMC|Acadia|C1XX|2017-now|3.6L V6|3564|Petrol|AT
+GMC|Acadia|C1XX|2017-now|2.0L Turbo|1998|Petrol|AT
+GMC|Terrain|D2XX|2018-now|1.5L Turbo|1498|Petrol|AT
+GMC|Terrain|D2XX|2018-now|2.0L Turbo|1998|Petrol|AT
+GMC|Canyon|GMT31XX|2015-2022|2.5L|2457|Petrol|MT/AT
+GMC|Canyon|GMT31XX|2015-2022|3.6L V6|3564|Petrol|AT
+GMC|Canyon|GMT31XX|2016-2022|2.8L Duramax Diesel|2776|Diesel|AT
+Buick|Enclave|C1UL|2018-now|3.6L V6|3564|Petrol|AT
+Buick|Encore|GMT165|2013-2022|1.4L Turbo|1364|Petrol|AT
+Buick|Encore GX|GMX|2020-now|1.2L Turbo|1199|Petrol|CVT/AT
+Buick|Encore GX|GMX|2020-now|1.3L Turbo|1332|Petrol|AT
+Buick|Envision|D2XX|2016-now|2.0L Turbo|1998|Petrol|AT
+Buick|Envision|D2XX|2016-now|2.5L|2457|Petrol|AT
+Buick|LaCrosse|Gen 2|2010-2016|2.4L|2384|Petrol|AT
+Buick|LaCrosse|Gen 3|2017-2019|2.5L|2457|Petrol|AT
+Buick|LaCrosse|Gen 3|2017-2019|3.6L V6|3564|Petrol|AT
+Buick|Regal|Gen 5|2011-2017|2.0L Turbo|1998|Petrol|MT/AT
+Buick|Envista|1st gen|2024-now|1.2L Turbo|1199|Petrol|AT
+Cadillac|CTS|Gen 2|2008-2013|3.0L V6|2997|Petrol|AT
+Cadillac|CTS|Gen 2|2008-2013|3.6L V6|3564|Petrol|AT
+Cadillac|CTS-V|Gen 2|2009-2014|6.2L V8 Supercharged|6162|Petrol|MT/AT
+Cadillac|CTS|Gen 3|2014-2019|2.0L Turbo|1998|Petrol|AT
+Cadillac|CTS|Gen 3|2014-2019|3.6L V6|3564|Petrol|AT
+Cadillac|ATS|A1SL|2013-2019|2.0L Turbo|1998|Petrol|MT/AT
+Cadillac|ATS|A1SL|2013-2019|2.5L|2457|Petrol|AT
+Cadillac|ATS|A1SL|2013-2019|3.6L V6|3564|Petrol|MT/AT
+Cadillac|CT4|1st gen|2020-now|2.0L Turbo|1998|Petrol|AT
+Cadillac|CT4|1st gen|2020-now|2.7L Turbo|2685|Petrol|AT
+Cadillac|CT5|1st gen|2020-now|2.0L Turbo|1998|Petrol|AT
+Cadillac|CT5|1st gen|2020-now|3.0L V6 Twin Turbo|2997|Petrol|AT
+Cadillac|CT5-V Blackwing|1st gen|2022-now|6.2L V8 Supercharged|6162|Petrol|MT/AT
+Cadillac|CT6|O1SL|2016-2020|2.0L Turbo|1998|Petrol|AT
+Cadillac|CT6|O1SL|2016-2020|3.6L V6|3649|Petrol|AT
+Cadillac|CT6|O1SL|2016-2020|3.0L V6 Twin Turbo|2997|Petrol|AT
+Cadillac|XT4|1st gen|2019-now|2.0L Turbo|1998|Petrol|AT
+Cadillac|XT5|C1XX|2017-now|2.0L Turbo|1998|Petrol|AT
+Cadillac|XT5|C1XX|2017-now|3.6L V6|3564|Petrol|AT
+Cadillac|XT6|C1XX|2020-now|2.0L Turbo|1998|Petrol|AT
+Cadillac|XT6|C1XX|2020-now|3.6L V6|3564|Petrol|AT
+Cadillac|Escalade|GMT K2XL|2015-2020|6.2L V8|6162|Petrol|AT
+Cadillac|Escalade|T1XL|2021-now|6.2L V8|6162|Petrol|AT
+Cadillac|Escalade|T1XL|2021-now|3.0L Duramax Diesel|2993|Diesel|AT
+Cadillac|Lyriq|A2XX|2023-now|Single motor 102 kWh|0|Electric|EV
+Cadillac|Lyriq|A2XX|2023-now|Dual motor 102 kWh|0|Electric|EV
