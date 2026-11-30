@@ -1,0 +1,109 @@
+# Toyota and Lexus. Reference data written from general knowledge, not verified against manufacturer documents.
+Toyota|Corolla|E140 / E150 (Altis)|2007-2013|1.6L 1ZR-FE|1598|Petrol|MT/AT
+Toyota|Corolla|E140 / E150 (Altis)|2008-2013|1.8L 2ZR-FE|1798|Petrol|MT/AT
+Toyota|Corolla|E140 / E150 (Altis)|2008-2013|1.4L 1ND-TV D-4D|1364|Diesel|MT
+Toyota|Corolla|E170 / E180|2013-2019|1.6L 1ZR-FAE|1598|Petrol|MT/CVT
+Toyota|Corolla|E170 / E180|2013-2019|1.8L 2ZR-FE|1798|Petrol|MT/CVT
+Toyota|Corolla|E210 / 12th gen|2018-2022|1.2L 8NR-FTS Turbo|1197|Petrol|MT/CVT
+Toyota|Corolla|E210 / 12th gen|2018-now|2.0L M20A-FKS|1986|Petrol|CVT
+Toyota|Corolla|E210 / 12th gen|2018-2022|1.8L 2ZR-FXE Hybrid|1798|Hybrid|CVT
+Toyota|Corolla|E210 / 12th gen|2022-now|2.0L M20A-FXS Hybrid|1986|Hybrid|CVT
+Toyota|Corolla Cross|XG10|2021-now|1.8L 2ZR-FAE|1798|Petrol|CVT
+Toyota|Corolla Cross|XG10|2021-now|1.8L 2ZR-FXE Hybrid|1798|Hybrid|CVT
+Toyota|Camry|XV40|2006-2011|2.4L 2AZ-FE|2362|Petrol|MT/AT
+Toyota|Camry|XV40|2006-2011|3.5L 2GR-FE V6|3456|Petrol|AT
+Toyota|Camry|XV50|2011-2017|2.5L 2AR-FE|2494|Petrol|AT
+Toyota|Camry|XV50|2012-2017|2.5L 2AR-FXE Hybrid|2494|Hybrid|CVT
+Toyota|Camry|XV50|2011-2017|3.5L 2GR-FE V6|3456|Petrol|AT
+Toyota|Camry|XV70|2017-now|2.5L A25A-FKS|2487|Petrol|AT
+Toyota|Camry|XV70|2017-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Toyota|Camry|XV70|2017-2024|3.5L 2GR-FKS V6|3456|Petrol|AT
+Toyota|Yaris|XP90|2005-2013|1.3L 2NZ-FE|1298|Petrol|MT/AT
+Toyota|Yaris|XP130|2011-2020|1.0L 1KR-FE|998|Petrol|MT
+Toyota|Yaris|XP130|2011-2020|1.33L 1NR-FE|1329|Petrol|MT/CVT
+Toyota|Yaris|XP210|2020-now|1.5L M15A-FKS|1490|Petrol|MT/CVT
+Toyota|Yaris|XP210|2020-now|1.5L M15A-FXE Hybrid|1490|Hybrid|CVT
+Toyota|GR Yaris|XP210|2020-now|1.6L G16E-GTS Turbo|1618|Petrol|MT
+Toyota|Aygo|AB10|2005-2014|1.0L 1KR-FE|998|Petrol|MT/AMT
+Toyota|Aygo|AB40|2014-2022|1.0L 1KR-FE|998|Petrol|MT/AMT
+Toyota|Etios|India|2010-2020|1.5L Petrol|1496|Petrol|MT
+Toyota|Etios|India|2010-2020|1.4L D-4D|1364|Diesel|MT
+Toyota|Etios Liva|India|2011-2020|1.2L Petrol|1197|Petrol|MT
+Toyota|Etios Liva|India|2011-2017|1.4L D-4D|1364|Diesel|MT
+Toyota|Glanza|India|2019-2022|1.2L VVT|1197|Petrol|MT/AMT
+Toyota|Glanza|India facelift|2022-now|1.2L Dualjet|1197|Petrol|MT/AMT
+Toyota|Urban Cruiser|India|2020-2022|1.5L Smart Hybrid|1462|Petrol|MT/AT
+Toyota|Urban Cruiser Hyryder|India|2022-now|1.5L Mild Hybrid|1462|Petrol|MT/AT
+Toyota|Urban Cruiser Hyryder|India|2022-now|1.5L M15D-FXE Strong Hybrid|1490|Hybrid|CVT
+Toyota|Urban Cruiser Hyryder|India|2023-now|1.5L CNG|1462|CNG|MT
+Toyota|Rumion|India|2023-now|1.5L Smart Hybrid|1462|Petrol|MT/AT
+Toyota|Rumion|India|2023-now|1.5L CNG|1462|CNG|MT
+Toyota|Innova|AN40|2005-2015|2.0L 1TR-FE|1998|Petrol|MT
+Toyota|Innova|AN40|2005-2015|2.5L 2KD-FTV|2494|Diesel|MT
+Toyota|Innova Crysta|AN140|2016-now|2.4L 2GD-FTV|2393|Diesel|MT/AT
+Toyota|Innova Crysta|AN140|2016-2023|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Innova Crysta|AN140|2016-2020|2.8L 1GD-FTV|2755|Diesel|AT
+Toyota|Innova Hycross|1st gen|2022-now|2.0L M20A-FKS|1986|Petrol|CVT
+Toyota|Innova Hycross|1st gen|2022-now|2.0L M20A-FXS Hybrid|1986|Hybrid|CVT
+Toyota|Fortuner|AN50 / AN60|2009-2015|2.5L 2KD-FTV|2494|Diesel|MT
+Toyota|Fortuner|AN50 / AN60|2009-2015|3.0L 1KD-FTV|2982|Diesel|MT/AT
+Toyota|Fortuner|AN50 / AN60|2009-2015|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Fortuner|AN150 / AN160|2016-now|2.8L 1GD-FTV|2755|Diesel|MT/AT
+Toyota|Fortuner|AN150 / AN160|2016-now|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Fortuner|AN150 / AN160|2016-now|2.4L 2GD-FTV|2393|Diesel|MT/AT
+Toyota|Hilux|AN10 / AN20 / AN30|2005-2015|2.5L 2KD-FTV|2494|Diesel|MT
+Toyota|Hilux|AN10 / AN20 / AN30|2005-2015|3.0L 1KD-FTV|2982|Diesel|MT/AT
+Toyota|Hilux|AN10 / AN20 / AN30|2005-2015|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Hilux|AN120 / AN130|2016-now|2.4L 2GD-FTV|2393|Diesel|MT/AT
+Toyota|Hilux|AN120 / AN130|2016-now|2.8L 1GD-FTV|2755|Diesel|MT/AT
+Toyota|Hilux|AN120 / AN130|2016-now|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Land Cruiser|J200|2008-2021|4.5L 1VD-FTV V8|4461|Diesel|AT
+Toyota|Land Cruiser|J200|2008-2021|4.6L 1UR-FE V8|4608|Petrol|AT
+Toyota|Land Cruiser|J200|2008-2021|5.7L 3UR-FE V8|5663|Petrol|AT
+Toyota|Land Cruiser|J300|2021-now|3.3L V35A-FTS V6 Twin Turbo|3346|Diesel|AT
+Toyota|Land Cruiser|J300|2021-now|3.5L V35A-FTS V6 Twin Turbo|3444|Petrol|AT
+Toyota|Land Cruiser|J70|2007-now|4.5L 1VD-FTV V8|4461|Diesel|MT
+Toyota|Land Cruiser Prado|J150|2009-now|2.7L 2TR-FE|2694|Petrol|AT
+Toyota|Land Cruiser Prado|J150|2009-now|4.0L 1GR-FE V6|3956|Petrol|AT
+Toyota|Land Cruiser Prado|J150|2009-2015|3.0L 1KD-FTV|2982|Diesel|MT/AT
+Toyota|Land Cruiser Prado|J150|2015-now|2.8L 1GD-FTV|2755|Diesel|AT
+Toyota|RAV4|XA30|2006-2012|2.0L 3ZR-FE|1987|Petrol|MT/CVT
+Toyota|RAV4|XA30|2006-2012|2.4L 2AZ-FE|2362|Petrol|AT
+Toyota|RAV4|XA30|2006-2012|2.2L 2AD-FTV|2231|Diesel|MT
+Toyota|RAV4|XA40|2013-2018|2.5L 2AR-FE|2494|Petrol|AT
+Toyota|RAV4|XA40|2015-2018|2.5L 2AR-FXE Hybrid|2494|Hybrid|CVT
+Toyota|RAV4|XA50|2018-now|2.5L A25A-FKS|2487|Petrol|AT
+Toyota|RAV4|XA50|2018-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Toyota|RAV4|XA50|2020-now|2.5L A25A-FXS Plug-in Hybrid|2487|PHEV|CVT
+Toyota|Highlander|XU50|2013-2019|3.5L 2GR-FKS V6|3456|Petrol|AT
+Toyota|Highlander|XU70|2020-2022|3.5L 2GR-FKS V6|3456|Petrol|AT
+Toyota|Highlander|XU70|2023-now|2.4L T24A-FTS Turbo|2393|Petrol|AT
+Toyota|Prius|XW30|2009-2015|1.8L 2ZR-FXE Hybrid|1798|Hybrid|CVT
+Toyota|Prius|XW50|2016-2022|1.8L 2ZR-FXE Hybrid|1798|Hybrid|CVT
+Toyota|Prius|XW60|2023-now|2.0L M20A-FXS Hybrid|1986|Hybrid|CVT
+Toyota|C-HR|AX10|2017-2023|1.2L 8NR-FTS Turbo|1197|Petrol|MT/CVT
+Toyota|C-HR|AX10|2017-2023|1.8L 2ZR-FXE Hybrid|1798|Hybrid|CVT
+Toyota|Avensis|T270|2009-2018|1.8L 2ZR-FAE|1798|Petrol|MT/CVT
+Toyota|Avensis|T270|2009-2018|2.0L 1AD-FTV D-4D|1998|Diesel|MT/AT
+Toyota|Hiace|H200|2005-2019|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Hiace|H200|2005-2019|2.5L 2KD-FTV|2494|Diesel|MT
+Toyota|Hiace|H300|2019-now|2.8L 1GD-FTV|2755|Diesel|MT/AT
+Toyota|Vellfire|AH30|2015-2022|2.5L 2AR-FE|2494|Petrol|CVT
+Toyota|Vellfire|AH30|2020-2022|2.5L 2AR-FXE Hybrid|2494|Hybrid|CVT
+Toyota|Vellfire|AH40|2023-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Toyota|Tundra|XK50|2007-2021|4.6L 1UR-FE V8|4608|Petrol|AT
+Toyota|Tundra|XK50|2007-2021|5.7L 3UR-FE V8|5663|Petrol|AT
+Toyota|Tundra|XK70|2022-now|3.4L V35A-FTS V6 Twin Turbo|3445|Petrol|AT
+Toyota|Tacoma|N300|2016-2023|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Tacoma|N300|2016-2023|3.5L 2GR-FKS V6|3456|Petrol|MT/AT
+Toyota|Tacoma|N400|2024-now|2.4L T24A-FTS Turbo|2393|Petrol|MT/AT
+Toyota|Sienna|XL30|2011-2020|3.5L 2GR-FE V6|3456|Petrol|AT
+Toyota|Sienna|XL40|2021-now|2.5L A25A-FXS Hybrid|2487|Hybrid|CVT
+Toyota|Supra|A90|2019-now|3.0L B58 Twin-scroll Turbo|2998|Petrol|AT/MT
+Toyota|Supra|A90|2019-now|2.0L B48 Turbo|1998|Petrol|AT
+Toyota|86|ZN6|2012-2021|2.0L FA20|1998|Petrol|MT/AT
+Toyota|GR86|ZN8|2022-now|2.4L FA24|2387|Petrol|MT/AT
+Toyota|Sequoia|XK60|2008-2022|5.7L 3UR-FE V8|5663|Petrol|AT
+Toyota|Sequoia|XK80|2023-now|3.4L V35A-FTS V6 Twin Turbo Hybrid|3445|Hybrid|AT
+Toyota|bZ4X|1st gen|2022-now|Single motor 71 kWh|0|Electric|EV
+Toyota|bZ4X|1st gen|2022-now|Dual motor 71 kWh|0|Electric|EV

@@ -1,0 +1,92 @@
+# Volkswagen. Reference data written from general knowledge, not verified against manufacturer documents.
+Volkswagen|Polo|9N3|2005-2009|1.2L 12V|1198|Petrol|MT
+Volkswagen|Polo|9N3|2005-2009|1.4L 16V|1390|Petrol|MT/AT
+Volkswagen|Polo|9N3|2005-2009|1.4L TDI|1422|Diesel|MT
+Volkswagen|Polo|6R India|2010-2022|1.2L MPI|1198|Petrol|MT
+Volkswagen|Polo|6R India|2010-2017|1.6L MPI|1598|Petrol|MT/AT
+Volkswagen|Polo|6R India|2010-2014|1.2L TDI|1199|Diesel|MT
+Volkswagen|Polo|6R India|2014-2019|1.5L TDI|1498|Diesel|MT/DCT
+Volkswagen|Polo|6R India|2015-2018|1.2L TSI GT|1197|Petrol|DCT
+Volkswagen|Polo|AW|2018-now|1.0L TSI|999|Petrol|MT/AT
+Volkswagen|Polo|AW|2018-now|1.0L MPI|999|Petrol|MT
+Volkswagen|Vento|India|2010-2022|1.6L MPI|1598|Petrol|MT/AT
+Volkswagen|Vento|India|2010-2015|1.6L TDI|1598|Diesel|MT
+Volkswagen|Vento|India|2014-2019|1.2L TSI|1197|Petrol|MT/DCT
+Volkswagen|Vento|India|2015-2019|1.5L TDI|1498|Diesel|MT/DCT
+Volkswagen|Virtus|India|2022-now|1.0L TSI|999|Petrol|MT/AT
+Volkswagen|Virtus|India|2022-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|Taigun|India|2021-now|1.0L TSI|999|Petrol|MT/AT
+Volkswagen|Taigun|India|2021-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|Tiguan|5N|2008-2016|1.4L TSI|1390|Petrol|MT/DCT
+Volkswagen|Tiguan|5N|2008-2016|2.0L TSI|1984|Petrol|AT/DCT
+Volkswagen|Tiguan|5N|2008-2016|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Tiguan|AD|2016-now|1.4L TSI|1395|Petrol|MT/DCT
+Volkswagen|Tiguan|AD|2016-now|2.0L TSI|1984|Petrol|DCT
+Volkswagen|Tiguan|AD|2016-now|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Tiguan|AD|2018-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|Tiguan Allspace|AD India|2021-now|2.0L TSI|1984|Petrol|DCT
+Volkswagen|T-Roc|A1|2017-now|1.0L TSI|999|Petrol|MT/DCT
+Volkswagen|T-Roc|A1|2017-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|T-Roc|A1|2017-now|2.0L TSI|1984|Petrol|DCT
+Volkswagen|T-Roc|A1|2017-now|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|T-Cross|C1|2019-now|1.0L TSI|999|Petrol|MT/DCT
+Volkswagen|Golf|Mk5|2005-2008|1.4L TSI|1390|Petrol|MT/DCT
+Volkswagen|Golf|Mk5|2005-2008|1.9L TDI|1896|Diesel|MT
+Volkswagen|Golf|Mk5|2005-2008|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Golf|Mk6|2009-2013|1.2L TSI|1197|Petrol|MT/DCT
+Volkswagen|Golf|Mk6|2009-2013|1.4L TSI|1390|Petrol|MT/DCT
+Volkswagen|Golf|Mk6|2009-2013|1.6L TDI|1598|Diesel|MT
+Volkswagen|Golf|Mk6|2009-2013|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Golf GTI|Mk6|2009-2013|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2013-2020|1.0L TSI|999|Petrol|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2013-2016|1.2L TSI|1197|Petrol|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2013-2020|1.4L TSI|1395|Petrol|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2017-2020|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2013-2020|1.6L TDI|1598|Diesel|MT/DCT
+Volkswagen|Golf|Mk7 / Mk7.5|2013-2020|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Golf GTI|Mk7 / Mk7.5|2013-2020|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Golf R|Mk7 / Mk7.5|2014-2020|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Golf|Mk8|2020-now|1.0L TSI|999|Petrol|MT/DCT
+Volkswagen|Golf|Mk8|2020-now|1.5L TSI Evo|1498|Petrol|MT/DCT
+Volkswagen|Golf|Mk8|2020-now|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Golf GTI|Mk8|2020-now|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Golf R|Mk8|2021-now|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Golf GTE|Mk8|2020-now|1.4L TSI Plug-in Hybrid|1395|PHEV|DCT
+Volkswagen|e-Golf|Mk7|2014-2020|Single motor 24 kWh|0|Electric|EV
+Volkswagen|Jetta|Mk5 / Mk6 India|2008-2018|1.4L TSI|1390|Petrol|DCT
+Volkswagen|Jetta|Mk5 / Mk6 India|2008-2018|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Jetta|Mk6 US|2011-2018|2.5L Petrol|2480|Petrol|MT/AT
+Volkswagen|Jetta|A7|2019-now|1.4L TSI|1395|Petrol|MT/AT
+Volkswagen|Passat|B6|2005-2010|1.8L TSI|1798|Petrol|MT/DCT
+Volkswagen|Passat|B6|2005-2010|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Passat|B7|2011-2014|1.8L TSI|1798|Petrol|MT/DCT
+Volkswagen|Passat|B7|2011-2014|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Passat|B8|2015-2023|1.4L TSI|1395|Petrol|MT/DCT
+Volkswagen|Passat|B8|2015-2023|2.0L TSI|1984|Petrol|DCT
+Volkswagen|Passat|B8|2015-2023|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Passat GTE|B8|2015-2023|1.4L TSI Plug-in Hybrid|1395|PHEV|DCT
+Volkswagen|Arteon|3H|2017-now|2.0L TSI|1984|Petrol|DCT
+Volkswagen|Arteon|3H|2017-now|2.0L TDI|1968|Diesel|DCT
+Volkswagen|Touareg|7L|2005-2010|2.5L R5 TDI|2461|Diesel|AT
+Volkswagen|Touareg|7L|2005-2010|3.0L V6 TDI|2967|Diesel|AT
+Volkswagen|Touareg|7P|2011-2018|3.0L V6 TDI|2967|Diesel|AT
+Volkswagen|Touareg|7P|2011-2018|3.6L FSI V6|3597|Petrol|AT
+Volkswagen|Touareg|CR|2019-now|3.0L V6 TDI|2967|Diesel|AT
+Volkswagen|Touareg|CR|2019-now|3.0L V6 TSI|2995|Petrol|AT
+Volkswagen|Amarok|2H|2010-2022|2.0L BiTDI|1968|Diesel|MT/AT
+Volkswagen|Amarok|2H|2016-2022|3.0L V6 TDI|2967|Diesel|AT
+Volkswagen|Beetle|A5|2012-2019|1.2L TSI|1197|Petrol|MT/DCT
+Volkswagen|Beetle|A5|2012-2019|1.4L TSI|1390|Petrol|DCT
+Volkswagen|Beetle|A5|2012-2019|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|up!|121|2012-2023|1.0L MPI|999|Petrol|MT/AMT
+Volkswagen|Scirocco|137|2009-2017|1.4L TSI|1390|Petrol|MT/DCT
+Volkswagen|Scirocco|137|2009-2017|2.0L TSI|1984|Petrol|MT/DCT
+Volkswagen|Scirocco|137|2009-2017|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|ID.3|1st gen|2020-now|Single motor 58 kWh|0|Electric|EV
+Volkswagen|ID.3|1st gen|2020-now|Single motor 77 kWh|0|Electric|EV
+Volkswagen|ID.4|1st gen|2020-now|Single motor 77 kWh|0|Electric|EV
+Volkswagen|ID.4|1st gen|2021-now|Dual motor 77 kWh|0|Electric|EV
+Volkswagen|ID. Buzz|1st gen|2022-now|Single motor 77 kWh|0|Electric|EV
+Volkswagen|ID.7|1st gen|2023-now|Single motor 77 kWh|0|Electric|EV
+Volkswagen|Transporter|T6|2015-2019|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Transporter|T6.1|2019-now|2.0L TDI|1968|Diesel|MT/DCT

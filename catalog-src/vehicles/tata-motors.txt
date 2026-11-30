@@ -1,0 +1,45 @@
+# Tata Motors, India market. Reference data, not verified against manufacturer documents.
+Tata Motors|Indica|V2|2004-2018|1.4L DiCOR|1396|Diesel|MT
+Tata Motors|Indigo|eCS|2010-2018|1.4L DiCOR|1396|Diesel|MT
+Tata Motors|Nano|1st gen|2008-2018|0.6L MPFi|624|Petrol|MT/AMT
+Tata Motors|Manza|1st gen|2009-2015|1.4L Safire|1368|Petrol|MT
+Tata Motors|Manza|1st gen|2009-2015|1.3L Quadrajet|1248|Diesel|MT
+Tata Motors|Vista|1st gen|2008-2018|1.2L Safire|1193|Petrol|MT
+Tata Motors|Vista|1st gen|2008-2018|1.3L Quadrajet|1248|Diesel|MT
+Tata Motors|Bolt|1st gen|2014-2019|1.2L Revotron Turbo|1193|Petrol|MT
+Tata Motors|Bolt|1st gen|2014-2019|1.05L Quadrajet|1047|Diesel|MT
+Tata Motors|Zest|1st gen|2014-2019|1.2L Revotron Turbo|1193|Petrol|MT/AMT
+Tata Motors|Zest|1st gen|2014-2019|1.3L Quadrajet|1248|Diesel|MT/AMT
+Tata Motors|Zest|1st gen|2014-2019|1.05L Quadrajet|1047|Diesel|MT
+Tata Motors|Tiago|1st gen|2016-now|1.2L Revotron|1199|Petrol|MT/AMT
+Tata Motors|Tiago|1st gen|2016-2020|1.05L Revotorq|1047|Diesel|MT
+Tata Motors|Tiago|1st gen|2022-now|1.2L Revotron iCNG|1199|CNG|MT/AMT
+Tata Motors|Tigor|1st gen|2017-now|1.2L Revotron|1199|Petrol|MT/AMT
+Tata Motors|Tigor|1st gen|2017-2020|1.05L Revotorq|1047|Diesel|MT
+Tata Motors|Tigor|1st gen|2022-now|1.2L Revotron iCNG|1199|CNG|MT/AMT
+Tata Motors|Altroz|1st gen|2020-now|1.2L Revotron|1199|Petrol|MT/DCT
+Tata Motors|Altroz|1st gen|2020-now|1.5L Revotorq|1497|Diesel|MT
+Tata Motors|Altroz|1st gen|2022-2023|1.2L Revotron Turbo|1199|Petrol|MT
+Tata Motors|Altroz|1st gen|2023-now|1.2L Revotron iCNG|1199|CNG|MT
+Tata Motors|Punch|1st gen|2021-now|1.2L Revotron|1199|Petrol|MT/AMT
+Tata Motors|Punch|1st gen|2023-now|1.2L Revotron iCNG|1199|CNG|MT/AMT
+Tata Motors|Nexon|1st gen|2017-2023|1.2L Revotron Turbo|1198|Petrol|MT/AMT
+Tata Motors|Nexon|1st gen|2017-2023|1.5L Revotorq|1497|Diesel|MT/AMT
+Tata Motors|Nexon|Facelift|2023-now|1.2L Revotron Turbo|1199|Petrol|MT/AMT/DCT
+Tata Motors|Nexon|Facelift|2023-now|1.5L Revotorq|1497|Diesel|MT/AMT
+Tata Motors|Nexon|Facelift|2024-now|1.2L Revotron Turbo iCNG|1199|CNG|MT
+Tata Motors|Harrier|1st gen|2019-now|2.0L Kryotec|1956|Diesel|MT/AT
+Tata Motors|Safari|2nd gen|2021-now|2.0L Kryotec|1956|Diesel|MT/AT
+Tata Motors|Safari|Storme|2012-2019|2.2L Varicor 400|2179|Diesel|MT
+Tata Motors|Hexa|1st gen|2017-2020|2.2L Varicor 400|2179|Diesel|MT/AT
+Tata Motors|Aria|1st gen|2010-2017|2.2L DiCOR|2179|Diesel|MT
+Tata Motors|Curvv|1st gen|2024-now|1.2L Hyperion GDi|1199|Petrol|MT/DCT
+Tata Motors|Curvv|1st gen|2024-now|1.5L Kryojet|1497|Diesel|MT/DCT
+Tata Motors|Curvv EV|1st gen|2024-now|45 kWh single motor|0|Electric|EV
+Tata Motors|Curvv EV|1st gen|2024-now|55 kWh single motor|0|Electric|EV
+Tata Motors|Nexon EV|1st gen|2020-now|30.2 kWh single motor|0|Electric|EV
+Tata Motors|Punch EV|1st gen|2024-now|25 kWh single motor|0|Electric|EV
+Tata Motors|Tigor EV|1st gen|2019-now|26 kWh single motor|0|Electric|EV
+Tata Motors|Tiago EV|1st gen|2022-now|19.2 kWh single motor|0|Electric|EV
+Tata Motors|Sierra|2nd gen|2025-now|1.5L Hyperion GDi|1498|Petrol|MT/DCT
+Tata Motors|Sierra|2nd gen|2025-now|1.5L Kryojet|1497|Diesel|MT/AT

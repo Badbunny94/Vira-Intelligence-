@@ -1,0 +1,29 @@
+# Isuzu and Daihatsu. Reference data written from general knowledge, not verified against manufacturer documents.
+Isuzu|D-Max|TFR / TFS|2002-2011|2.5L 4JA1 Diesel|2499|Diesel|MT
+Isuzu|D-Max|TFR / TFS|2002-2011|3.0L 4JJ1 Diesel|2999|Diesel|MT/AT
+Isuzu|D-Max|RT50|2012-2019|2.5L 4JK1 Diesel|2499|Diesel|MT/AT
+Isuzu|D-Max|RT50|2012-2019|3.0L 4JJ1 Diesel|2999|Diesel|MT/AT
+Isuzu|D-Max|RT50|2016-2019|1.9L RZ4E-TC Diesel|1898|Diesel|MT/AT
+Isuzu|D-Max|RG|2020-now|1.9L RZ4E-TC Diesel|1898|Diesel|MT/AT
+Isuzu|D-Max|RG|2020-now|3.0L 4JJ3-TCX Diesel|2999|Diesel|MT/AT
+Isuzu|D-Max V-Cross|India|2016-2020|2.5L 4JK1 Diesel|2499|Diesel|MT
+Isuzu|D-Max V-Cross|India|2021-now|1.9L RZ4E-TC Diesel|1898|Diesel|MT/AT
+Isuzu|MU-X|UC|2013-2020|3.0L 4JJ1 Diesel|2999|Diesel|MT/AT
+Isuzu|MU-X|UC|2013-2020|2.5L 4JK1 Diesel|2499|Diesel|MT/AT
+Isuzu|MU-X|RF|2021-now|1.9L RZ4E-TC Diesel|1898|Diesel|AT
+Isuzu|MU-X|RF|2021-now|3.0L 4JJ3-TCX Diesel|2999|Diesel|AT
+Daihatsu|Terios|J200|2006-2017|1.5L 3SZ-VE|1495|Petrol|MT/AT
+Daihatsu|Sirion|M300|2005-2017|1.0L 1KR-FE|998|Petrol|MT/AT
+Daihatsu|Sirion|M300|2005-2017|1.3L K3-VE|1298|Petrol|MT/AT
+Daihatsu|Sirion|M300|2005-2017|1.5L 3SZ-VE|1495|Petrol|MT/AT
+Daihatsu|Ayla|1st gen|2013-now|1.0L 1KR-DE|998|Petrol|MT/AT
+Daihatsu|Ayla|1st gen|2013-now|1.2L 3NR-VE|1197|Petrol|MT/AT
+Daihatsu|Xenia|1st gen|2012-2021|1.0L 1KR-DE|998|Petrol|MT
+Daihatsu|Xenia|1st gen|2012-2021|1.3L 1NR-VE|1329|Petrol|MT/AT
+Daihatsu|Xenia|1st gen|2012-2021|1.5L 2NR-VE|1496|Petrol|MT/AT
+Daihatsu|Rocky|A200|2021-now|1.0L 1KR-VET Turbo|998|Petrol|CVT
+Daihatsu|Rocky|A200|2021-now|1.2L 3NR-VE|1197|Petrol|MT/CVT
+Daihatsu|Gran Max|1st gen|2007-now|1.3L K3-VE|1298|Petrol|MT
+Daihatsu|Gran Max|1st gen|2007-now|1.5L 3SZ-VE|1495|Petrol|MT
+Daihatsu|Sigra|1st gen|2016-now|1.0L 1KR-DE|998|Petrol|MT/AT
+Daihatsu|Sigra|1st gen|2016-now|1.2L 3NR-VE|1197|Petrol|MT/AT

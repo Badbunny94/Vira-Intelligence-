@@ -1,0 +1,125 @@
+# Ford. Reference data written from general knowledge, not verified against manufacturer documents.
+Ford|Fiesta|Classic India|2007-2012|1.4L Duratec|1388|Petrol|MT
+Ford|Fiesta|Classic India|2007-2012|1.4L Duratorq TDCi|1399|Diesel|MT
+Ford|Fiesta|Mk6.5 India|2011-2016|1.5L Ti-VCT|1499|Petrol|MT/DCT
+Ford|Fiesta|Mk6.5 India|2011-2014|1.6L Duratec|1596|Petrol|MT
+Ford|Fiesta|Mk6.5 India|2011-2016|1.5L TDCi|1498|Diesel|MT
+Ford|Fiesta|Mk7|2008-2017|1.25L Duratec|1242|Petrol|MT
+Ford|Fiesta|Mk7|2008-2017|1.6L Duratec|1596|Petrol|MT/DCT
+Ford|Fiesta|Mk7|2012-2017|1.0L EcoBoost|999|Petrol|MT
+Ford|Fiesta|Mk7|2008-2017|1.6L TDCi|1560|Diesel|MT
+Ford|Fiesta ST|Mk7|2013-2017|1.6L EcoBoost|1596|Petrol|MT
+Ford|Fiesta|Mk8|2017-2023|1.0L EcoBoost|999|Petrol|MT/AT
+Ford|Fiesta|Mk8|2017-2023|1.1L Ti-VCT|1084|Petrol|MT
+Ford|Fiesta|Mk8|2017-2023|1.5L TDCi|1499|Diesel|MT
+Ford|Fiesta ST|Mk8|2018-2023|1.5L EcoBoost|1497|Petrol|MT
+Ford|Figo|Gen 1 India|2010-2015|1.2L Duratec|1196|Petrol|MT
+Ford|Figo|Gen 1 India|2010-2015|1.4L Duratorq|1399|Diesel|MT
+Ford|Figo|Gen 2 India|2015-2019|1.2L Ti-VCT|1196|Petrol|MT
+Ford|Figo|Gen 2 India|2015-2019|1.5L Ti-VCT|1499|Petrol|MT/AT
+Ford|Figo|Gen 2 India|2015-2019|1.5L TDCi|1498|Diesel|MT
+Ford|Figo Aspire|India|2015-2021|1.2L Ti-VCT|1196|Petrol|MT
+Ford|Figo Aspire|India|2015-2021|1.5L Ti-VCT|1499|Petrol|MT/AT
+Ford|Figo Aspire|India|2015-2021|1.5L TDCi|1498|Diesel|MT
+Ford|Freestyle|India|2018-2021|1.2L Ti-VCT|1196|Petrol|MT
+Ford|Freestyle|India|2018-2021|1.5L Ti-VCT|1499|Petrol|MT/AT
+Ford|Freestyle|India|2018-2021|1.5L TDCi|1498|Diesel|MT
+Ford|EcoSport|India|2013-2021|1.5L Ti-VCT|1499|Petrol|MT/DCT
+Ford|EcoSport|India|2013-2021|1.0L EcoBoost|999|Petrol|MT
+Ford|EcoSport|India|2013-2021|1.5L TDCi|1498|Diesel|MT
+Ford|EcoSport|India facelift|2019-2021|1.5L Dragon|1496|Petrol|AT
+Ford|Endeavour|2nd gen India|2009-2015|2.5L Duratorq TDCi|2499|Diesel|MT
+Ford|Endeavour|2nd gen India|2009-2015|3.0L Duratorq TDCi|2953|Diesel|MT/AT
+Ford|Endeavour|3rd gen India|2016-2020|2.2L Duratorq TDCi|2198|Diesel|MT/AT
+Ford|Endeavour|3rd gen India|2016-2022|3.2L Duratorq TDCi|3198|Diesel|AT
+Ford|Endeavour|3rd gen India|2020-2022|2.0L EcoBlue Bi-Turbo|1996|Diesel|AT
+Ford|Ranger|T6|2012-2022|2.2L Duratorq TDCi|2198|Diesel|MT/AT
+Ford|Ranger|T6|2012-2022|3.2L Duratorq TDCi|3198|Diesel|MT/AT
+Ford|Ranger|T6|2012-2018|2.5L Duratec|2488|Petrol|MT
+Ford|Ranger|T6|2018-2022|2.0L EcoBlue|1996|Diesel|MT/AT
+Ford|Ranger Raptor|T6|2018-2022|2.0L EcoBlue Bi-Turbo|1996|Diesel|AT
+Ford|Ranger|T6.2|2022-now|2.0L EcoBlue|1996|Diesel|MT/AT
+Ford|Ranger|T6.2|2022-now|3.0L V6 Turbo Diesel|2993|Diesel|AT
+Ford|Ranger|T6.2|2022-now|2.3L EcoBoost|2261|Petrol|AT
+Ford|Ranger Raptor|T6.2|2022-now|3.0L V6 EcoBoost|2956|Petrol|AT
+Ford|Everest|U375|2015-2022|2.2L Duratorq TDCi|2198|Diesel|MT/AT
+Ford|Everest|U375|2015-2022|3.2L Duratorq TDCi|3198|Diesel|AT
+Ford|Everest|U375|2018-2022|2.0L EcoBlue|1996|Diesel|AT
+Ford|Everest|U704|2022-now|3.0L V6 Turbo Diesel|2993|Diesel|AT
+Ford|Focus|Mk2|2005-2011|1.6L Duratec|1596|Petrol|MT/AT
+Ford|Focus|Mk2|2005-2011|1.8L Duratec|1798|Petrol|MT/AT
+Ford|Focus|Mk2|2005-2011|2.0L Duratec|1999|Petrol|MT/AT
+Ford|Focus|Mk2|2005-2011|1.6L TDCi|1560|Diesel|MT
+Ford|Focus|Mk2|2005-2011|1.8L TDCi|1753|Diesel|MT
+Ford|Focus|Mk2|2005-2011|2.0L TDCi|1997|Diesel|MT/AT
+Ford|Focus|Mk3|2011-2018|1.0L EcoBoost|999|Petrol|MT
+Ford|Focus|Mk3|2011-2018|1.5L EcoBoost|1498|Petrol|MT/AT
+Ford|Focus|Mk3|2011-2018|1.6L Ti-VCT|1596|Petrol|MT/DCT
+Ford|Focus|Mk3|2011-2018|2.0L Duratec|1999|Petrol|MT/DCT
+Ford|Focus|Mk3|2011-2018|1.6L TDCi|1560|Diesel|MT
+Ford|Focus|Mk3|2011-2018|2.0L TDCi|1997|Diesel|MT/DCT
+Ford|Focus ST|Mk3|2012-2018|2.0L EcoBoost|1999|Petrol|MT
+Ford|Focus RS|Mk3|2016-2018|2.3L EcoBoost|2261|Petrol|MT
+Ford|Focus|Mk4|2018-now|1.0L EcoBoost|999|Petrol|MT/AT
+Ford|Focus|Mk4|2018-now|1.5L EcoBoost|1498|Petrol|MT/AT
+Ford|Focus|Mk4|2018-now|1.5L EcoBlue|1499|Diesel|MT/AT
+Ford|Focus ST|Mk4|2019-now|2.3L EcoBoost|2261|Petrol|MT/AT
+Ford|Mondeo|Mk4|2007-2014|1.6L Duratec|1596|Petrol|MT
+Ford|Mondeo|Mk4|2007-2014|2.0L Duratec|1999|Petrol|MT/AT
+Ford|Mondeo|Mk4|2007-2014|2.0L TDCi|1997|Diesel|MT/AT
+Ford|Mondeo|Mk4|2007-2014|2.2L TDCi|2179|Diesel|MT/AT
+Ford|Mondeo|Mk5|2015-2022|1.0L EcoBoost|999|Petrol|MT
+Ford|Mondeo|Mk5|2015-2022|1.5L EcoBoost|1498|Petrol|MT/AT
+Ford|Mondeo|Mk5|2015-2022|2.0L TDCi|1997|Diesel|MT/AT
+Ford|Mondeo|Mk5|2015-2022|2.0L Hybrid|1999|Hybrid|CVT
+Ford|Mustang|S197|2005-2010|4.0L V6|3955|Petrol|MT/AT
+Ford|Mustang|S197|2005-2010|4.6L V8|4605|Petrol|MT/AT
+Ford|Mustang|S197|2011-2014|5.0L Coyote V8|4951|Petrol|MT/AT
+Ford|Mustang|S550|2015-2023|2.3L EcoBoost|2261|Petrol|MT/AT
+Ford|Mustang|S550|2015-2017|3.7L V6|3726|Petrol|MT/AT
+Ford|Mustang|S550|2015-2023|5.0L Coyote V8|4951|Petrol|MT/AT
+Ford|Mustang Shelby GT350|S550|2016-2020|5.2L Voodoo V8|5163|Petrol|MT
+Ford|Mustang|S650|2024-now|2.3L EcoBoost|2261|Petrol|MT/AT
+Ford|Mustang|S650|2024-now|5.0L Coyote V8|4951|Petrol|MT/AT
+Ford|Mustang Mach-E|CX727|2021-now|Single motor 70 kWh|0|Electric|EV
+Ford|Mustang Mach-E|CX727|2021-now|Dual motor 88 kWh|0|Electric|EV
+Ford|F-150|12th gen|2009-2014|3.7L V6|3726|Petrol|AT
+Ford|F-150|12th gen|2009-2014|5.0L V8|4951|Petrol|AT
+Ford|F-150|12th gen|2011-2014|3.5L EcoBoost V6|3496|Petrol|AT
+Ford|F-150|13th gen|2015-2020|2.7L EcoBoost V6|2694|Petrol|AT
+Ford|F-150|13th gen|2015-2020|3.5L EcoBoost V6|3496|Petrol|AT
+Ford|F-150|13th gen|2015-2020|5.0L V8|4951|Petrol|AT
+Ford|F-150|14th gen|2021-now|2.7L EcoBoost V6|2694|Petrol|AT
+Ford|F-150|14th gen|2021-now|3.5L EcoBoost V6|3496|Petrol|AT
+Ford|F-150|14th gen|2021-now|3.5L PowerBoost Hybrid|3496|Hybrid|AT
+Ford|F-150|14th gen|2021-now|5.0L V8|4951|Petrol|AT
+Ford|F-150 Lightning|P702|2022-now|Dual motor 98 kWh|0|Electric|EV
+Ford|F-150 Lightning|P702|2022-now|Dual motor 131 kWh|0|Electric|EV
+Ford|F-250 Super Duty|P558|2017-now|6.2L V8|6208|Petrol|AT
+Ford|F-250 Super Duty|P558|2017-now|6.7L Power Stroke V8 Diesel|6651|Diesel|AT
+Ford|Explorer|U502|2011-2019|3.5L V6|3496|Petrol|AT
+Ford|Explorer|U502|2011-2019|2.0L EcoBoost|1999|Petrol|AT
+Ford|Explorer|U502|2016-2019|2.3L EcoBoost|2261|Petrol|AT
+Ford|Explorer|U625|2020-now|2.3L EcoBoost|2261|Petrol|AT
+Ford|Explorer|U625|2020-now|3.0L EcoBoost V6|2956|Petrol|AT
+Ford|Escape|C520|2013-2019|1.5L EcoBoost|1498|Petrol|AT
+Ford|Escape|C520|2013-2019|2.0L EcoBoost|1999|Petrol|AT
+Ford|Escape|C520|2013-2019|2.5L|2488|Petrol|AT
+Ford|Escape|CX482|2020-now|1.5L EcoBoost|1498|Petrol|AT
+Ford|Escape|CX482|2020-now|2.5L Hybrid|2488|Hybrid|CVT
+Ford|Kuga|C394|2013-2019|1.5L EcoBoost|1498|Petrol|MT/AT
+Ford|Kuga|C394|2013-2019|2.0L TDCi|1997|Diesel|MT/AT
+Ford|Kuga|C519|2020-now|1.5L EcoBoost|1496|Petrol|MT/AT
+Ford|Kuga|C519|2020-now|2.0L EcoBlue|1996|Diesel|MT/AT
+Ford|Kuga|C519|2020-now|2.5L Plug-in Hybrid|2488|PHEV|CVT
+Ford|Edge|CD539|2015-2023|2.0L EcoBoost|1999|Petrol|AT
+Ford|Edge|CD539|2015-2023|2.7L EcoBoost V6|2694|Petrol|AT
+Ford|Bronco|U725|2021-now|2.3L EcoBoost|2261|Petrol|MT/AT
+Ford|Bronco|U725|2021-now|2.7L EcoBoost V6|2694|Petrol|AT
+Ford|Bronco Sport|U725|2021-now|1.5L EcoBoost|1498|Petrol|AT
+Ford|Bronco Sport|U725|2021-now|2.0L EcoBoost|1999|Petrol|AT
+Ford|Puma|J2K|2019-now|1.0L EcoBoost Mild Hybrid|999|Petrol|MT/DCT
+Ford|Transit|V363|2014-now|2.0L EcoBlue|1996|Diesel|MT/AT
+Ford|Transit|V363|2014-2019|2.2L TDCi|2198|Diesel|MT
+Ford|Expedition|U553|2018-now|3.5L EcoBoost V6|3496|Petrol|AT
+Ford|GT|CGT|2017-2022|3.5L EcoBoost V6|3497|Petrol|DCT

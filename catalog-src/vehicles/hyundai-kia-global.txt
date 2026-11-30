@@ -1,0 +1,181 @@
+# Hyundai and Kia global models (not sold in India, or different there). Reference data written from general knowledge, not verified against manufacturer documents.
+Hyundai|i10|IA global|2014-2019|1.0L Kappa|998|Petrol|MT/AT
+Hyundai|i10|IA global|2014-2019|1.2L Kappa|1248|Petrol|MT/AT
+Hyundai|i10|AC3 global|2019-now|1.0L|998|Petrol|MT/AMT
+Hyundai|i10|AC3 global|2019-now|1.2L|1197|Petrol|MT/AMT
+Hyundai|i20|PB global|2008-2014|1.2L|1248|Petrol|MT
+Hyundai|i20|PB global|2008-2014|1.4L|1396|Petrol|MT/AT
+Hyundai|i20|PB global|2008-2014|1.4L CRDi|1396|Diesel|MT
+Hyundai|i20|GB global|2014-2020|1.0L T-GDi|998|Petrol|MT/DCT
+Hyundai|i20|GB global|2014-2020|1.2L|1248|Petrol|MT
+Hyundai|i20|GB global|2014-2020|1.4L|1368|Petrol|MT/AT
+Hyundai|i20|GB global|2014-2020|1.1L CRDi|1120|Diesel|MT
+Hyundai|i20|BC3 global|2020-now|1.0L T-GDi|998|Petrol|MT/DCT
+Hyundai|i20 N|BC3 global|2021-now|1.6L T-GDi|1598|Petrol|MT
+Hyundai|i30|FD|2007-2011|1.4L|1396|Petrol|MT
+Hyundai|i30|FD|2007-2011|1.6L|1591|Petrol|MT/AT
+Hyundai|i30|FD|2007-2011|1.6L CRDi|1582|Diesel|MT
+Hyundai|i30|GD|2011-2017|1.4L|1368|Petrol|MT
+Hyundai|i30|GD|2011-2017|1.6L|1591|Petrol|MT/AT
+Hyundai|i30|GD|2011-2017|1.6L CRDi|1582|Diesel|MT/AT
+Hyundai|i30|PD|2017-now|1.0L T-GDi|998|Petrol|MT/DCT
+Hyundai|i30|PD|2017-now|1.4L T-GDi|1353|Petrol|MT/DCT
+Hyundai|i30|PD|2017-now|1.6L CRDi|1598|Diesel|MT/DCT
+Hyundai|i30 N|PD|2018-now|2.0L T-GDi|1998|Petrol|MT/DCT
+Hyundai|Elantra|HD global|2006-2010|1.6L|1591|Petrol|MT/AT
+Hyundai|Elantra|HD global|2006-2010|2.0L|1975|Petrol|MT/AT
+Hyundai|Elantra|MD / UD global|2011-2015|1.8L|1797|Petrol|MT/AT
+Hyundai|Elantra|MD / UD global|2011-2015|2.0L|1999|Petrol|MT/AT
+Hyundai|Elantra|AD global|2016-2020|1.6L|1591|Petrol|MT/AT
+Hyundai|Elantra|AD global|2016-2020|2.0L|1999|Petrol|AT
+Hyundai|Elantra|AD global|2017-2020|1.6L T-GDi Sport|1591|Petrol|MT/DCT
+Hyundai|Elantra|CN7 global|2021-now|1.6L|1598|Petrol|CVT
+Hyundai|Elantra|CN7 global|2021-now|2.0L|1999|Petrol|CVT
+Hyundai|Elantra N|CN7 global|2022-now|2.0L T-GDi|1998|Petrol|MT/DCT
+Hyundai|Sonata|NF|2005-2010|2.0L|1998|Petrol|MT/AT
+Hyundai|Sonata|NF|2005-2010|2.4L|2359|Petrol|AT
+Hyundai|Sonata|YF|2010-2014|2.0L|1998|Petrol|MT/AT
+Hyundai|Sonata|YF|2010-2014|2.4L GDi|2359|Petrol|AT
+Hyundai|Sonata|YF|2010-2014|2.0L T-GDi|1998|Petrol|AT
+Hyundai|Sonata|LF|2015-2019|2.0L|1999|Petrol|AT
+Hyundai|Sonata|LF|2015-2019|2.4L|2359|Petrol|AT
+Hyundai|Sonata|LF|2015-2019|1.6L T-GDi|1591|Petrol|DCT
+Hyundai|Sonata|DN8|2020-now|2.0L|1999|Petrol|AT
+Hyundai|Sonata|DN8|2020-now|2.5L|2497|Petrol|AT
+Hyundai|Sonata Hybrid|DN8|2020-now|2.0L Hybrid|1999|Hybrid|AT
+Hyundai|Tucson|JM|2005-2009|2.0L|1975|Petrol|MT/AT
+Hyundai|Tucson|JM|2005-2009|2.7L V6|2656|Petrol|AT
+Hyundai|Tucson|LM (ix35)|2010-2015|2.0L|1999|Petrol|MT/AT
+Hyundai|Tucson|LM (ix35)|2010-2015|2.0L CRDi|1995|Diesel|MT/AT
+Hyundai|Tucson|TL global|2016-2021|1.6L T-GDi|1591|Petrol|MT/DCT
+Hyundai|Tucson|TL global|2016-2021|2.0L|1999|Petrol|AT
+Hyundai|Tucson|TL global|2016-2021|1.7L CRDi|1685|Diesel|MT/DCT
+Hyundai|Tucson|NX4 global|2021-now|1.6L T-GDi|1598|Petrol|MT/DCT
+Hyundai|Tucson|NX4 global|2021-now|2.5L|2497|Petrol|AT
+Hyundai|Tucson|NX4 global|2021-now|1.6L CRDi|1598|Diesel|MT/DCT
+Hyundai|Tucson|NX4 global|2021-now|1.6L T-GDi Hybrid|1598|Hybrid|AT
+Hyundai|Tucson|NX4 global|2021-now|1.6L T-GDi Plug-in Hybrid|1598|PHEV|AT
+Hyundai|Santa Fe|CM|2006-2012|2.4L|2359|Petrol|MT/AT
+Hyundai|Santa Fe|CM|2006-2012|2.2L CRDi|2188|Diesel|MT/AT
+Hyundai|Santa Fe|DM|2013-2018|2.4L GDi|2359|Petrol|AT
+Hyundai|Santa Fe|DM|2013-2018|2.0L T-GDi|1998|Petrol|AT
+Hyundai|Santa Fe|DM|2013-2018|2.2L CRDi|2199|Diesel|MT/AT
+Hyundai|Santa Fe|TM|2019-2023|2.5L T-GDi|2497|Petrol|DCT
+Hyundai|Santa Fe|TM|2019-2023|2.2L CRDi|2199|Diesel|DCT
+Hyundai|Santa Fe|MX5|2024-now|2.5L|2497|Petrol|AT
+Hyundai|Santa Fe|MX5|2024-now|2.5L T-GDi|2497|Petrol|DCT
+Hyundai|Santa Fe|MX5|2024-now|1.6L T-GDi Hybrid|1598|Hybrid|AT
+Hyundai|Kona|OS|2017-2022|1.0L T-GDi|998|Petrol|MT/DCT
+Hyundai|Kona|OS|2017-2022|1.6L T-GDi|1591|Petrol|DCT
+Hyundai|Kona|SX2|2023-now|2.0L|1999|Petrol|CVT
+Hyundai|Kona|SX2|2023-now|1.6L T-GDi|1598|Petrol|DCT
+Hyundai|Kona Electric|SX2|2023-now|Single motor 48.4 kWh|0|Electric|EV
+Hyundai|Kona Electric|SX2|2023-now|Single motor 65.4 kWh|0|Electric|EV
+Hyundai|Ioniq|AE|2016-2022|1.6L GDi Hybrid|1580|Hybrid|DCT
+Hyundai|Ioniq|AE|2016-2022|1.6L GDi Plug-in Hybrid|1580|PHEV|DCT
+Hyundai|Ioniq Electric|AE|2016-2022|Single motor 28 kWh|0|Electric|EV
+Hyundai|Ioniq Electric|AE|2019-2022|Single motor 38 kWh|0|Electric|EV
+Hyundai|Ioniq 5|NE global|2021-now|Single motor 58 kWh|0|Electric|EV
+Hyundai|Ioniq 5|NE global|2021-now|Single motor 77 kWh|0|Electric|EV
+Hyundai|Ioniq 5|NE global|2021-now|Dual motor 77 kWh|0|Electric|EV
+Hyundai|Ioniq 6|CE|2022-now|Single motor 53 kWh|0|Electric|EV
+Hyundai|Ioniq 6|CE|2022-now|Dual motor 77 kWh|0|Electric|EV
+Hyundai|Palisade|LX2|2019-now|3.8L V6|3778|Petrol|AT
+Hyundai|Palisade|LX2|2019-now|2.2L CRDi|2199|Diesel|AT
+Hyundai|Palisade|LX2|2022-now|3.5L V6|3470|Petrol|AT
+Hyundai|Staria|US4|2021-now|2.2L CRDi|2199|Diesel|AT
+Hyundai|Staria|US4|2021-now|3.5L V6|3470|Petrol|AT
+Hyundai|Veloster|FS|2012-2018|1.6L GDi|1591|Petrol|MT/DCT
+Hyundai|Veloster|FS|2012-2018|1.6L T-GDi|1591|Petrol|MT/DCT
+Hyundai|Veloster N|JS|2019-2022|2.0L T-GDi|1998|Petrol|MT/DCT
+Hyundai|Genesis Coupe|BK|2009-2016|2.0L T|1998|Petrol|MT/AT
+Hyundai|Genesis Coupe|BK|2009-2016|3.8L V6|3778|Petrol|MT/AT
+Hyundai|i40|VF|2011-2019|2.0L|1999|Petrol|MT/AT
+Hyundai|i40|VF|2011-2019|1.7L CRDi|1685|Diesel|MT/DCT
+Hyundai|Accent|RB global|2011-2019|1.4L|1396|Petrol|MT/AT
+Hyundai|Accent|RB global|2011-2019|1.6L|1591|Petrol|MT/AT
+Kia|Picanto|TA|2011-2017|1.0L|998|Petrol|MT/AMT
+Kia|Picanto|TA|2011-2017|1.25L|1248|Petrol|MT/AT
+Kia|Picanto|JA|2017-now|1.0L|998|Petrol|MT/AMT
+Kia|Picanto|JA|2017-now|1.2L|1197|Petrol|MT/AT
+Kia|Rio|UB|2011-2017|1.25L|1248|Petrol|MT
+Kia|Rio|UB|2011-2017|1.4L|1368|Petrol|MT/AT
+Kia|Rio|UB|2011-2017|1.4L CRDi|1396|Diesel|MT
+Kia|Rio|YB|2017-now|1.0L T-GDi|998|Petrol|MT/DCT
+Kia|Rio|YB|2017-now|1.2L|1248|Petrol|MT
+Kia|Rio|YB|2017-now|1.4L|1368|Petrol|MT/AT
+Kia|Cerato|TD (Forte)|2009-2013|1.6L|1591|Petrol|MT/AT
+Kia|Cerato|TD (Forte)|2009-2013|2.0L|1999|Petrol|MT/AT
+Kia|Cerato|YD|2013-2018|1.6L|1591|Petrol|MT/AT
+Kia|Cerato|YD|2013-2018|2.0L|1999|Petrol|MT/AT
+Kia|Cerato|BD|2018-now|1.6L|1591|Petrol|MT/AT
+Kia|Cerato|BD|2018-now|2.0L|1999|Petrol|AT
+Kia|Cerato|BD|2018-now|1.6L T-GDi|1591|Petrol|MT/DCT
+Kia|Optima|TF|2010-2015|2.0L|1998|Petrol|AT
+Kia|Optima|TF|2010-2015|2.4L|2359|Petrol|AT
+Kia|Optima|JF|2016-2020|1.6L T-GDi|1591|Petrol|DCT
+Kia|Optima|JF|2016-2020|2.0L|1999|Petrol|AT
+Kia|Optima|JF|2016-2020|1.7L CRDi|1685|Diesel|DCT
+Kia|K5|DL3|2020-now|1.6L T-GDi|1598|Petrol|AT/DCT
+Kia|K5|DL3|2020-now|2.5L|2497|Petrol|AT
+Kia|Sportage|SL|2010-2015|2.0L|1998|Petrol|MT/AT
+Kia|Sportage|SL|2010-2015|2.4L|2359|Petrol|AT
+Kia|Sportage|SL|2010-2015|2.0L CRDi|1995|Diesel|MT/AT
+Kia|Sportage|QL|2016-2021|1.6L T-GDi|1591|Petrol|MT/DCT
+Kia|Sportage|QL|2016-2021|2.0L|1999|Petrol|AT
+Kia|Sportage|QL|2016-2021|1.7L CRDi|1685|Diesel|MT/DCT
+Kia|Sportage|NQ5|2022-now|1.6L T-GDi|1598|Petrol|MT/DCT
+Kia|Sportage|NQ5|2022-now|2.5L|2497|Petrol|AT
+Kia|Sportage|NQ5|2022-now|1.6L CRDi|1598|Diesel|MT/DCT
+Kia|Sportage|NQ5|2022-now|1.6L T-GDi Hybrid|1598|Hybrid|AT
+Kia|Sorento|XM|2009-2014|2.4L|2359|Petrol|AT
+Kia|Sorento|XM|2009-2014|2.2L CRDi|2199|Diesel|MT/AT
+Kia|Sorento|UM|2015-2020|2.4L|2359|Petrol|AT
+Kia|Sorento|UM|2015-2020|3.3L V6|3342|Petrol|AT
+Kia|Sorento|UM|2015-2020|2.2L CRDi|2199|Diesel|AT
+Kia|Sorento|MQ4|2020-now|2.5L|2497|Petrol|AT
+Kia|Sorento|MQ4|2020-now|2.5L T-GDi|2497|Petrol|AT
+Kia|Sorento|MQ4|2020-now|1.6L T-GDi Hybrid|1598|Hybrid|AT
+Kia|Sorento|MQ4|2020-now|2.2L CRDi|2151|Diesel|DCT
+Kia|Stinger|CK|2018-2023|2.0L T-GDi|1998|Petrol|AT
+Kia|Stinger|CK|2018-2023|3.3L T-GDi V6|3342|Petrol|AT
+Kia|Stinger|CK|2018-2022|2.2L CRDi|2199|Diesel|AT
+Kia|Niro|DE|2017-2022|1.6L GDi Hybrid|1580|Hybrid|DCT
+Kia|Niro EV|DE|2018-2022|Single motor 39 kWh|0|Electric|EV
+Kia|Niro EV|DE|2019-2022|Single motor 64 kWh|0|Electric|EV
+Kia|Niro|SG2|2022-now|1.6L GDi Hybrid|1580|Hybrid|DCT
+Kia|Niro EV|SG2|2022-now|Single motor 64.8 kWh|0|Electric|EV
+Kia|Soul|PS|2014-2019|1.6L|1591|Petrol|MT/AT
+Kia|Soul|PS|2014-2019|2.0L|1999|Petrol|AT
+Kia|Soul EV|PS|2014-2019|Single motor 27 kWh|0|Electric|EV
+Kia|Telluride|ON|2020-now|3.8L V6|3778|Petrol|AT
+Kia|Stonic|YB|2017-now|1.0L T-GDi|998|Petrol|MT/DCT
+Kia|Stonic|YB|2017-now|1.2L|1248|Petrol|MT
+Kia|XCeed|CD|2019-now|1.0L T-GDi|998|Petrol|MT/DCT
+Kia|XCeed|CD|2019-now|1.4L T-GDi|1353|Petrol|MT/DCT
+Kia|Ceed|CD|2018-now|1.0L T-GDi|998|Petrol|MT/DCT
+Kia|Ceed|CD|2018-now|1.4L T-GDi|1353|Petrol|MT/DCT
+Kia|Ceed|CD|2018-now|1.6L CRDi|1598|Diesel|MT/DCT
+Kia|Carnival|YP|2015-2020|3.3L V6|3342|Petrol|AT
+Kia|Carnival|YP|2015-2020|2.2L CRDi|2199|Diesel|AT
+Genesis|G70|IK|2018-now|2.0L T-GDi|1998|Petrol|AT
+Genesis|G70|IK|2018-now|2.2L Diesel|2199|Diesel|AT
+Genesis|G70|IK|2018-now|3.3L T-GDi V6|3342|Petrol|AT
+Genesis|G80|DH|2017-2020|3.8L V6|3778|Petrol|AT
+Genesis|G80|DH|2017-2020|3.3L T-GDi V6|3342|Petrol|AT
+Genesis|G80|RG3|2021-now|2.5L T-GDi|2497|Petrol|AT
+Genesis|G80|RG3|2021-now|3.5L T-GDi V6|3470|Petrol|AT
+Genesis|G80|RG3|2021-now|2.2L Diesel|2199|Diesel|AT
+Genesis|Electrified G80|RG3|2021-now|Dual motor 87 kWh|0|Electric|EV
+Genesis|G90|HI|2017-2022|3.3L T-GDi V6|3342|Petrol|AT
+Genesis|G90|HI|2017-2022|5.0L V8|5038|Petrol|AT
+Genesis|G90|RS4|2023-now|3.5L T-GDi V6|3470|Petrol|AT
+Genesis|GV70|JK1|2021-now|2.5L T-GDi|2497|Petrol|AT
+Genesis|GV70|JK1|2021-now|3.5L T-GDi V6|3470|Petrol|AT
+Genesis|GV70|JK1|2021-now|2.2L Diesel|2199|Diesel|AT
+Genesis|Electrified GV70|JK1|2022-now|Dual motor 77 kWh|0|Electric|EV
+Genesis|GV80|JX1|2020-now|2.5L T-GDi|2497|Petrol|AT
+Genesis|GV80|JX1|2020-now|3.5L T-GDi V6|3470|Petrol|AT
+Genesis|GV80|JX1|2020-now|3.0L Diesel|2995|Diesel|AT
+Genesis|GV60|JW1|2021-now|Single motor 77 kWh|0|Electric|EV
+Genesis|GV60|JW1|2021-now|Dual motor 77 kWh|0|Electric|EV

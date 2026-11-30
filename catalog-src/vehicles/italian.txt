@@ -1,0 +1,101 @@
+# Fiat, Alfa Romeo, Ferrari, Lamborghini and Maserati. Reference data written from general knowledge, not verified against manufacturer documents.
+Fiat|Punto|India|2009-2018|1.2L FIRE|1172|Petrol|MT
+Fiat|Punto|India|2009-2018|1.4L FIRE|1368|Petrol|MT
+Fiat|Punto|India|2009-2018|1.3L Multijet|1248|Diesel|MT
+Fiat|Punto Evo|India|2010-2018|1.2L FIRE|1172|Petrol|MT
+Fiat|Punto Evo|India|2010-2018|1.3L Multijet|1248|Diesel|MT
+Fiat|Linea|India|2008-2018|1.4L FIRE|1368|Petrol|MT
+Fiat|Linea|India|2009-2018|1.4L T-Jet|1368|Petrol|MT
+Fiat|Linea|India|2008-2018|1.3L Multijet|1248|Diesel|MT
+Fiat|Avventura|India|2014-2018|1.4L FIRE|1368|Petrol|MT
+Fiat|Avventura|India|2014-2018|1.3L Multijet|1248|Diesel|MT
+Fiat|Abarth Punto|India|2013-2015|1.4L T-Jet|1368|Petrol|MT
+Fiat|500|312|2008-2024|0.9L TwinAir|875|Petrol|MT/AMT
+Fiat|500|312|2008-2024|1.2L|1242|Petrol|MT/AMT
+Fiat|500|312|2008-2024|1.4L|1368|Petrol|MT/AMT
+Fiat|500e|332|2020-now|Single motor 24 kWh|0|Electric|EV
+Fiat|500e|332|2020-now|Single motor 42 kWh|0|Electric|EV
+Fiat|Panda|319|2012-2024|0.9L TwinAir|875|Petrol|MT
+Fiat|Panda|319|2012-2024|1.2L|1242|Petrol|MT
+Fiat|Panda|319|2012-2024|1.3L Multijet|1248|Diesel|MT
+Fiat|Tipo|356|2016-2023|1.4L|1368|Petrol|MT
+Fiat|Tipo|356|2016-2023|1.6L Multijet|1598|Diesel|MT/DCT
+Fiat|Tipo|356|2020-2023|1.0L T3|999|Petrol|MT
+Fiat|500X|334|2014-now|1.0L FireFly Turbo|999|Petrol|MT
+Fiat|500X|334|2014-now|1.3L FireFly Turbo|1332|Petrol|DCT
+Fiat|500X|334|2014-now|1.6L Multijet|1598|Diesel|MT/DCT
+Fiat|Doblo|263|2010-2022|1.6L Multijet|1598|Diesel|MT
+Fiat|Ducato|250|2006-now|2.3L Multijet|2287|Diesel|MT
+Fiat|Ducato|250|2006-now|3.0L Multijet|2999|Diesel|MT
+Fiat|Bravo|198|2007-2014|1.4L T-Jet|1368|Petrol|MT
+Fiat|Bravo|198|2007-2014|1.6L Multijet|1598|Diesel|MT
+Fiat|124 Spider|348|2016-2019|1.4L MultiAir Turbo|1368|Petrol|MT/AT
+Alfa Romeo|MiTo|955|2008-2018|1.4L|1368|Petrol|MT
+Alfa Romeo|MiTo|955|2008-2018|1.4L TB MultiAir|1368|Petrol|MT/DCT
+Alfa Romeo|MiTo|955|2010-2018|0.9L TwinAir|875|Petrol|MT
+Alfa Romeo|MiTo|955|2008-2018|1.3L JTDm|1248|Diesel|MT
+Alfa Romeo|Giulietta|940|2010-2020|1.4L TB|1368|Petrol|MT
+Alfa Romeo|Giulietta|940|2010-2020|1.4L MultiAir|1368|Petrol|MT/DCT
+Alfa Romeo|Giulietta|940|2010-2020|1.75L TBi|1742|Petrol|MT/DCT
+Alfa Romeo|Giulietta|940|2010-2020|1.6L JTDm|1598|Diesel|MT/DCT
+Alfa Romeo|Giulietta|940|2010-2020|2.0L JTDm|1956|Diesel|MT/DCT
+Alfa Romeo|Giulia|952|2016-now|2.0L Turbo|1995|Petrol|AT
+Alfa Romeo|Giulia|952|2016-now|2.2L Diesel|2143|Diesel|AT
+Alfa Romeo|Giulia Quadrifoglio|952|2016-now|2.9L V6 Bi-Turbo|2891|Petrol|MT/AT
+Alfa Romeo|Stelvio|949|2017-now|2.0L Turbo|1995|Petrol|AT
+Alfa Romeo|Stelvio|949|2017-now|2.2L Diesel|2143|Diesel|AT
+Alfa Romeo|Stelvio Quadrifoglio|949|2017-now|2.9L V6 Bi-Turbo|2891|Petrol|AT
+Alfa Romeo|4C|960|2013-2020|1.75L TBi|1742|Petrol|DCT
+Alfa Romeo|159|939|2006-2011|1.8L TBi|1742|Petrol|MT
+Alfa Romeo|159|939|2006-2011|2.2L JTS|2198|Petrol|MT/AT
+Alfa Romeo|159|939|2006-2011|1.9L JTDm|1910|Diesel|MT/AT
+Alfa Romeo|159|939|2006-2011|2.4L JTDm|2387|Diesel|MT/AT
+Alfa Romeo|Tonale|965|2022-now|1.5L Mild Hybrid|1469|Hybrid|DCT
+Alfa Romeo|Tonale|965|2022-now|1.6L Diesel|1598|Diesel|DCT
+Alfa Romeo|Tonale|965|2023-now|1.3L Plug-in Hybrid|1332|PHEV|AT
+Ferrari|California|F149|2008-2014|4.3L V8|4297|Petrol|DCT
+Ferrari|California T|F149|2014-2017|3.9L V8 Twin Turbo|3855|Petrol|DCT
+Ferrari|Portofino|F164|2017-2023|3.9L V8 Twin Turbo|3855|Petrol|DCT
+Ferrari|Roma|F169|2020-now|3.9L V8 Twin Turbo|3855|Petrol|DCT
+Ferrari|458 Italia|F142|2009-2015|4.5L V8|4499|Petrol|DCT
+Ferrari|488 GTB|F142M|2015-2019|3.9L V8 Twin Turbo|3902|Petrol|DCT
+Ferrari|F8 Tributo|F142MFL|2019-2023|3.9L V8 Twin Turbo|3902|Petrol|DCT
+Ferrari|SF90 Stradale|F173|2019-now|4.0L V8 Twin Turbo Hybrid|3990|PHEV|DCT
+Ferrari|296 GTB|F171|2022-now|3.0L V6 Twin Turbo Hybrid|2992|PHEV|DCT
+Ferrari|599 GTB Fiorano|F141|2006-2012|5.9L V12|5999|Petrol|AMT
+Ferrari|FF|F151|2011-2016|6.3L V12|6262|Petrol|DCT
+Ferrari|GTC4Lusso|F151M|2016-2020|6.3L V12|6262|Petrol|DCT
+Ferrari|GTC4Lusso T|F151M|2017-2020|3.9L V8 Twin Turbo|3855|Petrol|DCT
+Ferrari|F12berlinetta|F152|2012-2017|6.3L V12|6262|Petrol|DCT
+Ferrari|812 Superfast|F152M|2017-2024|6.5L V12|6496|Petrol|DCT
+Ferrari|Purosangue|F175|2022-now|6.5L V12|6496|Petrol|DCT
+Ferrari|12Cilindri|F140|2024-now|6.5L V12|6496|Petrol|DCT
+Lamborghini|Murcielago|L140|2006-2010|6.5L V12 (LP640)|6496|Petrol|MT/AMT
+Lamborghini|Gallardo|L140|2005-2013|5.0L V10|4961|Petrol|MT/AMT
+Lamborghini|Gallardo|L140|2008-2013|5.2L V10|5204|Petrol|MT/AMT
+Lamborghini|Huracan|LP610|2014-2024|5.2L V10|5204|Petrol|DCT
+Lamborghini|Aventador|LB834|2011-2022|6.5L V12|6498|Petrol|AMT
+Lamborghini|Urus|Typ 4S|2018-now|4.0L V8 Twin Turbo|3996|Petrol|AT
+Lamborghini|Urus SE|Typ 4S|2024-now|4.0L V8 Twin Turbo Plug-in Hybrid|3996|PHEV|AT
+Lamborghini|Revuelto|LB744|2023-now|6.5L V12 Plug-in Hybrid|6498|PHEV|DCT
+Lamborghini|Temerario|LB744 (V8)|2024-now|4.0L V8 Twin Turbo Plug-in Hybrid|3999|PHEV|DCT
+Maserati|Ghibli|M157|2013-2023|3.0L V6 Twin Turbo|2979|Petrol|AT
+Maserati|Ghibli|M157|2013-2020|3.0L V6 Diesel|2987|Diesel|AT
+Maserati|Ghibli|M157|2020-2023|2.0L Mild Hybrid|1995|Hybrid|AT
+Maserati|GranTurismo|M145|2007-2019|4.2L V8|4244|Petrol|AT
+Maserati|GranTurismo|M145|2008-2019|4.7L V8|4691|Petrol|AT
+Maserati|GranTurismo|M189|2023-now|3.0L V6 Nettuno Twin Turbo|2992|Petrol|AT
+Maserati|GranTurismo Folgore|M189|2023-now|Triple motor 92 kWh|0|Electric|EV
+Maserati|Quattroporte|M139|2005-2012|4.2L V8|4244|Petrol|AT
+Maserati|Quattroporte|M139|2008-2012|4.7L V8|4691|Petrol|AT
+Maserati|Quattroporte|M156|2013-2023|3.0L V6 Twin Turbo|2979|Petrol|AT
+Maserati|Quattroporte|M156|2013-2023|3.8L V8 Twin Turbo|3799|Petrol|AT
+Maserati|Quattroporte|M156|2013-2020|3.0L V6 Diesel|2987|Diesel|AT
+Maserati|Levante|M161|2016-now|3.0L V6 Twin Turbo|2979|Petrol|AT
+Maserati|Levante|M161|2016-2021|3.0L V6 Diesel|2987|Diesel|AT
+Maserati|Levante Trofeo|M161|2019-now|3.8L V8 Twin Turbo|3799|Petrol|AT
+Maserati|Levante|M161|2021-now|2.0L Mild Hybrid|1995|Hybrid|AT
+Maserati|Grecale|M182|2022-now|2.0L Mild Hybrid|1995|Hybrid|AT
+Maserati|Grecale|M182|2022-now|3.0L V6 Nettuno Twin Turbo|2992|Petrol|AT
+Maserati|Grecale Folgore|M182|2023-now|Dual motor 105 kWh|0|Electric|EV
+Maserati|MC20|M240|2022-now|3.0L V6 Nettuno Twin Turbo|2992|Petrol|DCT

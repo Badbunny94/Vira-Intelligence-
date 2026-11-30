@@ -12,8 +12,9 @@ export interface Vehicle {
   engine_family: string;
   engine_cc: string;
   model_years: string;
-  fuel_type: 'Petrol' | 'Diesel' | 'CNG' | 'Hybrid' | 'Electric';
-  transmission_type: 'MT' | 'AT' | 'AMT' | 'DCT' | 'CVT';
+  fuel_type: 'Petrol' | 'Diesel' | 'CNG' | 'LPG' | 'Hybrid' | 'PHEV' | 'Electric';
+  /** One or more of MT, AT, AMT, DCT, CVT joined by "/" (for example "MT/AT"); "EV" for electric cars. */
+  transmission_type: string;
   power: string;
   torque: string;
   parts: VehiclePart[];

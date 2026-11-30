@@ -1,0 +1,34 @@
+# Mitsubishi. Reference data written from general knowledge, not verified against manufacturer documents.
+Mitsubishi|Lancer|CY|2007-2017|1.5L 4A91|1499|Petrol|MT/CVT
+Mitsubishi|Lancer|CY|2007-2017|1.8L 4B10|1798|Petrol|MT/CVT
+Mitsubishi|Lancer|CY|2007-2017|2.0L 4B11|1998|Petrol|MT/CVT
+Mitsubishi|Lancer Evolution|X|2007-2016|2.0L 4B11T Turbo|1998|Petrol|MT/DCT
+Mitsubishi|Outlander|CW|2007-2012|2.0L 4B11|1998|Petrol|MT/CVT
+Mitsubishi|Outlander|CW|2007-2012|2.4L 4B12|2360|Petrol|CVT
+Mitsubishi|Outlander|GF|2013-2021|2.0L 4B11|1998|Petrol|CVT
+Mitsubishi|Outlander|GF|2013-2021|2.4L 4B12|2360|Petrol|CVT
+Mitsubishi|Outlander|GF|2013-2021|3.0L 6B31 V6|2998|Petrol|AT
+Mitsubishi|Outlander|GF|2013-2018|2.2L 4N14 DI-D|2268|Diesel|AT
+Mitsubishi|Outlander PHEV|GG2W|2014-2018|2.0L 4B11 Plug-in Hybrid|1998|PHEV|AT
+Mitsubishi|Outlander PHEV|GG2W|2018-2021|2.4L 4B12 Plug-in Hybrid|2360|PHEV|AT
+Mitsubishi|Outlander|GN|2022-now|2.5L PR25DD|2488|Petrol|CVT
+Mitsubishi|Outlander PHEV|GN|2022-now|2.4L 4B12 Plug-in Hybrid|2360|PHEV|AT
+Mitsubishi|Pajero|V80 / V90|2007-2021|3.2L 4M41 DI-D|3200|Diesel|AT
+Mitsubishi|Pajero|V80 / V90|2007-2021|3.8L 6G75 V6|3828|Petrol|AT
+Mitsubishi|Pajero|V80 / V90|2007-2021|3.0L 6G72 V6|2972|Petrol|AT
+Mitsubishi|Pajero Sport|KG / KH|2009-2015|2.5L 4D56|2477|Diesel|MT/AT
+Mitsubishi|Pajero Sport|KG / KH|2009-2015|3.2L 4M41 DI-D|3200|Diesel|AT
+Mitsubishi|Pajero Sport|QE|2016-now|2.4L 4N15 MIVEC|2442|Diesel|MT/AT
+Mitsubishi|Triton|KB|2006-2014|2.5L 4D56|2477|Diesel|MT/AT
+Mitsubishi|Triton|KK / KL|2015-now|2.4L 4N15 MIVEC|2442|Diesel|MT/AT
+Mitsubishi|ASX|GA|2010-2022|1.6L 4A92|1590|Petrol|MT/CVT
+Mitsubishi|ASX|GA|2010-2022|2.0L 4B11|1998|Petrol|MT/CVT
+Mitsubishi|ASX|GA|2010-2019|1.8L 4N13 DI-D|1798|Diesel|MT
+Mitsubishi|Eclipse Cross|GK|2018-now|1.5L 4B40 Turbo|1499|Petrol|MT/CVT
+Mitsubishi|Eclipse Cross|GK|2018-now|2.0L 4B11|1998|Petrol|CVT
+Mitsubishi|Eclipse Cross|GK|2021-now|2.4L 4B12 Plug-in Hybrid|2360|PHEV|AT
+Mitsubishi|Mirage|A00|2012-now|1.0L 3A90|999|Petrol|MT/CVT
+Mitsubishi|Mirage|A00|2012-now|1.2L 3A92|1193|Petrol|MT/CVT
+Mitsubishi|Attrage|A10|2013-now|1.2L 3A92|1193|Petrol|MT/CVT
+Mitsubishi|Xpander|1st gen|2017-now|1.5L 4A91 MIVEC|1499|Petrol|MT/AT
+Mitsubishi|i-MiEV|HA3W|2009-2021|Single motor 16 kWh|0|Electric|EV

@@ -1,0 +1,63 @@
+# Hyundai, mainly India market. Reference data, not verified against manufacturer documents.
+Hyundai|Santro|Xing|2003-2014|1.1L Epsilon|1086|Petrol|MT
+Hyundai|Santro|2nd gen|2018-2022|1.1L Epsilon|1086|Petrol|MT/AMT
+Hyundai|Santro|2nd gen|2018-2022|1.1L Epsilon CNG|1086|CNG|MT
+Hyundai|Eon|1st gen|2011-2019|0.8L Epsilon|814|Petrol|MT
+Hyundai|Eon|1st gen|2013-2019|1.0L Kappa|998|Petrol|MT
+Hyundai|i10|1st gen|2007-2013|1.1L iRDE|1086|Petrol|MT
+Hyundai|i10|1st gen|2008-2013|1.2L Kappa|1197|Petrol|MT/AT
+Hyundai|Grand i10|1st gen|2013-2019|1.2L Kappa Dual VTVT|1197|Petrol|MT/AMT
+Hyundai|Grand i10|1st gen|2013-2019|1.1L U2 CRDi|1120|Diesel|MT
+Hyundai|Grand i10 Nios|1st gen|2019-now|1.2L Kappa|1197|Petrol|MT/AMT
+Hyundai|Grand i10 Nios|1st gen|2019-2022|1.2L U2 CRDi|1186|Diesel|MT/AMT
+Hyundai|Grand i10 Nios|1st gen|2019-2022|1.0L Kappa Turbo GDi|998|Petrol|MT
+Hyundai|Grand i10 Nios|1st gen|2020-now|1.2L Kappa CNG|1197|CNG|MT
+Hyundai|Aura|1st gen|2020-now|1.2L Kappa|1197|Petrol|MT/AMT
+Hyundai|Aura|1st gen|2020-2022|1.2L U2 CRDi|1186|Diesel|MT/AMT
+Hyundai|Aura|1st gen|2020-now|1.2L Kappa CNG|1197|CNG|MT
+Hyundai|Xcent|1st gen|2014-2019|1.2L Kappa Dual VTVT|1197|Petrol|MT/AT
+Hyundai|Xcent|1st gen|2014-2019|1.1L U2 CRDi|1120|Diesel|MT
+Hyundai|Accent|Viva|2003-2013|1.6L Gamma|1599|Petrol|MT
+Hyundai|Accent|Viva|2003-2013|1.5L CRDi|1493|Diesel|MT
+Hyundai|i20|1st gen|2008-2014|1.2L Kappa|1197|Petrol|MT
+Hyundai|i20|1st gen|2008-2014|1.4L U2 CRDi|1396|Diesel|MT
+Hyundai|i20|Elite|2014-2020|1.2L Kappa Dual VTVT|1197|Petrol|MT/CVT
+Hyundai|i20|Elite|2014-2020|1.4L U2 CRDi|1396|Diesel|MT
+Hyundai|i20|3rd gen|2020-now|1.2L Kappa|1197|Petrol|MT/CVT
+Hyundai|i20|3rd gen|2020-now|1.0L Kappa Turbo GDi|998|Petrol|MT/DCT
+Hyundai|i20|3rd gen|2020-2023|1.5L U2 CRDi|1493|Diesel|MT
+Hyundai|Verna|Fluidic|2011-2017|1.4L Gamma|1396|Petrol|MT
+Hyundai|Verna|Fluidic|2011-2017|1.6L Gamma|1591|Petrol|MT/AT
+Hyundai|Verna|Fluidic|2011-2017|1.4L CRDi|1396|Diesel|MT
+Hyundai|Verna|Fluidic|2011-2017|1.6L CRDi|1582|Diesel|MT/AT
+Hyundai|Verna|4th gen|2017-2023|1.6L Gamma|1591|Petrol|MT/AT
+Hyundai|Verna|4th gen|2017-2023|1.6L U2 CRDi|1582|Diesel|MT/AT
+Hyundai|Verna|5th gen|2023-now|1.5L MPi Smartstream|1497|Petrol|MT/CVT
+Hyundai|Verna|5th gen|2023-now|1.5L Turbo GDi|1482|Petrol|MT/DCT
+Hyundai|Elantra|5th gen|2012-2016|1.8L Nu|1797|Petrol|MT/AT
+Hyundai|Elantra|5th gen|2012-2016|1.6L U2 CRDi|1582|Diesel|MT/AT
+Hyundai|Elantra|6th gen|2016-2020|2.0L Nu|1999|Petrol|AT
+Hyundai|Elantra|6th gen|2016-2020|1.6L U2 CRDi|1582|Diesel|MT/AT
+Hyundai|Creta|1st gen|2015-2020|1.6L Gamma|1591|Petrol|MT/AT
+Hyundai|Creta|1st gen|2015-2017|1.4L U2 CRDi|1396|Diesel|MT
+Hyundai|Creta|1st gen|2015-2020|1.6L U2 CRDi|1582|Diesel|MT/AT
+Hyundai|Creta|2nd gen|2020-2023|1.5L Smartstream|1497|Petrol|MT/CVT
+Hyundai|Creta|2nd gen|2020-2023|1.4L Turbo GDi|1353|Petrol|DCT
+Hyundai|Creta|2nd gen|2020-2023|1.5L U2 CRDi|1493|Diesel|MT/AT
+Hyundai|Creta|2nd gen facelift|2024-now|1.5L MPi|1497|Petrol|MT/CVT
+Hyundai|Creta|2nd gen facelift|2024-now|1.5L Turbo GDi|1482|Petrol|DCT
+Hyundai|Creta|2nd gen facelift|2024-now|1.5L CRDi|1493|Diesel|MT/AT
+Hyundai|Venue|1st gen|2019-now|1.2L Kappa|1197|Petrol|MT
+Hyundai|Venue|1st gen|2019-now|1.0L Kappa Turbo GDi|998|Petrol|MT/DCT
+Hyundai|Venue|1st gen|2019-now|1.5L U2 CRDi|1493|Diesel|MT
+Hyundai|Exter|1st gen|2023-now|1.2L Kappa|1197|Petrol|MT/AMT
+Hyundai|Exter|1st gen|2023-now|1.2L Kappa CNG|1197|CNG|MT
+Hyundai|Alcazar|1st gen|2021-2023|2.0L Nu|1999|Petrol|MT/AT
+Hyundai|Alcazar|1st gen|2023-now|1.5L Turbo GDi|1482|Petrol|DCT
+Hyundai|Alcazar|1st gen|2021-now|1.5L CRDi|1493|Diesel|MT/AT
+Hyundai|Tucson|3rd gen|2016-2020|2.0L Nu|1999|Petrol|AT
+Hyundai|Tucson|3rd gen|2016-2020|2.0L R CRDi|1995|Diesel|MT/AT
+Hyundai|Tucson|4th gen|2022-now|2.0L Nu|1999|Petrol|AT
+Hyundai|Tucson|4th gen|2022-now|2.0L R CRDi|1997|Diesel|AT
+Hyundai|Kona Electric|1st gen|2019-2023|39.2 kWh single motor|0|Electric|EV
+Hyundai|Ioniq 5|1st gen|2021-now|72.6 kWh single motor|0|Electric|EV

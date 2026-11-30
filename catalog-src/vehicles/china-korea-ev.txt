@@ -1,0 +1,145 @@
+# SsangYong, MG, BYD, Chery, Geely, Great Wall and Tesla. Reference data written from general knowledge, not verified against manufacturer documents.
+SsangYong|Rexton|Y200|2002-2007|2.7L Xdi Diesel|2696|Diesel|MT/AT
+SsangYong|Rexton|Y200|2002-2007|3.2L Petrol|3199|Petrol|AT
+SsangYong|Rexton|Y250|2007-2012|2.7L Xdi Diesel|2696|Diesel|MT/AT
+SsangYong|Rexton|Y290|2012-2017|2.0L Diesel|1998|Diesel|MT/AT
+SsangYong|Rexton|Y290|2012-2017|2.2L Diesel|2157|Diesel|MT/AT
+SsangYong|Rexton|G4|2017-now|2.2L e-XDi Diesel|2157|Diesel|AT
+SsangYong|Rexton|G4|2017-now|2.0L GDi Turbo|1997|Petrol|AT
+SsangYong|Korando|C200|2011-2019|2.0L e-XDi Diesel|1998|Diesel|MT/AT
+SsangYong|Korando|C200|2011-2019|2.2L e-XDi Diesel|2157|Diesel|MT/AT
+SsangYong|Korando|C300|2019-now|1.5L GDi Turbo|1497|Petrol|MT/AT
+SsangYong|Korando|C300|2019-now|1.6L e-XDi Diesel|1597|Diesel|MT/AT
+SsangYong|Tivoli|X100|2015-now|1.6L Petrol|1597|Petrol|MT/AT
+SsangYong|Tivoli|X100|2015-now|1.6L e-XDi Diesel|1597|Diesel|MT/AT
+SsangYong|Tivoli|X100|2019-now|1.5L GDi Turbo|1497|Petrol|MT/AT
+SsangYong|Musso|Q200|2018-now|2.2L e-XDi Diesel|2157|Diesel|MT/AT
+SsangYong|Musso|Q200|2020-now|2.0L GDi Turbo|1997|Petrol|AT
+SsangYong|Actyon|CK|2011-2018|2.0L e-XDi Diesel|1998|Diesel|MT/AT
+SsangYong|Actyon|CK|2011-2018|2.0L Petrol|1998|Petrol|MT/AT
+SsangYong|Kyron|D100|2005-2014|2.0L Xdi Diesel|1998|Diesel|MT/AT
+SsangYong|Kyron|D100|2005-2014|2.7L Xdi Diesel|2696|Diesel|MT/AT
+SsangYong|Rodius|A100|2004-2013|2.7L Xdi Diesel|2696|Diesel|MT/AT
+SsangYong|Rodius|A100|2013-2019|2.2L e-XDi Diesel|2157|Diesel|MT/AT
+SsangYong|Torres|J100|2022-now|1.5L GDi Turbo|1497|Petrol|AT
+SsangYong|Torres EVX|J100|2023-now|Single motor 73.4 kWh|0|Electric|EV
+MG|3|MG3|2011-2018|1.5L VTi-TECH|1498|Petrol|MT/AT
+MG|3|MG3|2018-now|1.5L VTi-TECH|1498|Petrol|MT/AT
+MG|3 Hybrid+|MG3|2023-now|1.5L Hybrid|1498|Hybrid|AT
+MG|5|MG5 (GT)|2012-2018|1.5L|1498|Petrol|MT/AT
+MG|5|MG5 EV|2020-now|Single motor 50.3 kWh|0|Electric|EV
+MG|6|MG6|2010-2017|1.8L Turbo|1796|Petrol|MT/AT
+MG|6|MG6|2010-2017|1.9L DTi Diesel|1896|Diesel|MT
+MG|ZS|ZS (AZS)|2017-2023|1.5L VTi-TECH|1498|Petrol|MT/AT
+MG|ZS|ZS (AZS)|2017-2023|1.0L Turbo|998|Petrol|MT/AT
+MG|ZS EV|ZS EV|2019-2023|Single motor 44.5 kWh|0|Electric|EV
+MG|ZS EV|ZS EV|2021-now|Single motor 50.3 kWh|0|Electric|EV
+MG|ZS|ZS facelift|2024-now|1.5L|1498|Petrol|MT/AT
+MG|ZS Hybrid+|ZS facelift|2024-now|1.5L Hybrid|1498|Hybrid|AT
+MG|HS|HS|2018-now|1.5L Turbo|1490|Petrol|MT/DCT
+MG|HS|HS|2018-now|2.0L Turbo|1998|Petrol|AT
+MG|HS PHEV|HS|2020-now|1.5L Turbo Plug-in Hybrid|1490|PHEV|AT
+MG|Hector|India (SAIC)|2019-now|1.5L Turbo|1451|Petrol|MT/DCT
+MG|Hector|India (SAIC)|2019-now|2.0L Turbo Diesel|1956|Diesel|MT
+MG|Hector|India (SAIC)|2019-now|1.5L Turbo Hybrid|1451|Hybrid|MT
+MG|Hector Plus|India (SAIC)|2020-now|1.5L Turbo|1451|Petrol|MT/DCT
+MG|Hector Plus|India (SAIC)|2020-now|2.0L Turbo Diesel|1956|Diesel|MT
+MG|Astor|India (SAIC)|2021-now|1.5L VTi-TECH|1498|Petrol|MT/AT
+MG|Astor|India (SAIC)|2021-now|1.3L Turbo|1349|Petrol|AT
+MG|Gloster|India (SAIC)|2020-now|2.0L Turbo Diesel|1996|Diesel|AT
+MG|Gloster|India (SAIC)|2020-now|2.0L Twin-Turbo Diesel|1996|Diesel|AT
+MG|Comet EV|India (SAIC)|2023-now|Single motor 17.3 kWh|0|Electric|EV
+MG|Windsor EV|India (SAIC)|2024-now|Single motor 38 kWh|0|Electric|EV
+MG|4 Electric|MG4|2022-now|Single motor 51 kWh|0|Electric|EV
+MG|4 Electric|MG4|2022-now|Single motor 64 kWh|0|Electric|EV
+MG|Marvel R|ES|2021-now|Dual motor 70 kWh|0|Electric|EV
+MG|Cyberster|Cyberster|2024-now|Dual motor 77 kWh|0|Electric|EV
+MG|TF|TF|2002-2011|1.8L|1796|Petrol|MT
+BYD|Atto 3|Yuan Plus (EV)|2022-now|Single motor 49.9 kWh|0|Electric|EV
+BYD|Atto 3|Yuan Plus (EV)|2022-now|Single motor 60.5 kWh|0|Electric|EV
+BYD|Dolphin|EA1|2021-now|Single motor 44.9 kWh|0|Electric|EV
+BYD|Dolphin|EA1|2021-now|Single motor 60.4 kWh|0|Electric|EV
+BYD|Seal|e-Platform 3.0|2022-now|Single motor 61.4 kWh|0|Electric|EV
+BYD|Seal|e-Platform 3.0|2022-now|Dual motor 82.5 kWh|0|Electric|EV
+BYD|Seagull|EA1|2023-now|Single motor 30 kWh|0|Electric|EV
+BYD|Seagull|EA1|2023-now|Single motor 38 kWh|0|Electric|EV
+BYD|Han|EV|2020-now|Single motor 76.9 kWh|0|Electric|EV
+BYD|Han|EV|2020-now|Dual motor 85.4 kWh|0|Electric|EV
+BYD|Tang|EV|2018-now|Dual motor 86.4 kWh|0|Electric|EV
+BYD|Tang|DM-i|2018-now|1.5L Plug-in Hybrid|1497|PHEV|AT
+BYD|Song Plus|DM-i|2020-now|1.5L Plug-in Hybrid|1498|PHEV|AT
+BYD|Song Plus|EV|2020-now|Single motor 71.7 kWh|0|Electric|EV
+BYD|Qin Plus|DM-i|2018-now|1.5L Plug-in Hybrid|1498|PHEV|AT
+BYD|Seal U|DM-i|2022-now|1.5L Plug-in Hybrid|1498|PHEV|AT
+BYD|Sealion 6|DM-i|2024-now|1.5L Plug-in Hybrid|1498|PHEV|AT
+BYD|e6|India|2021-now|Single motor 71.7 kWh|0|Electric|EV
+BYD|Atto 2|EV|2024-now|Single motor 45.1 kWh|0|Electric|EV
+Chery|Tiggo 4|T15|2018-now|1.5L|1498|Petrol|MT/CVT
+Chery|Tiggo 4 Pro|T15|2021-now|1.5L|1498|Petrol|MT/CVT
+Chery|Tiggo 7|T15|2016-now|1.5L Turbo|1498|Petrol|MT/CVT
+Chery|Tiggo 7|T15|2016-now|1.6L Turbo|1598|Petrol|DCT
+Chery|Tiggo 7 Pro|T1E|2020-now|1.5L Turbo|1498|Petrol|CVT
+Chery|Tiggo 8|T18|2018-now|1.6L Turbo GDI|1598|Petrol|DCT
+Chery|Tiggo 8|T18|2018-now|2.0L Turbo GDI|1998|Petrol|DCT
+Chery|Tiggo 8 Pro|T1D|2021-now|1.6L Turbo GDI|1598|Petrol|DCT
+Chery|Tiggo 8 Pro|T1D|2021-now|2.0L Turbo GDI|1998|Petrol|DCT
+Chery|Arrizo 5|M1X|2016-now|1.5L|1498|Petrol|MT/CVT
+Chery|Arrizo 6|M1X|2018-now|1.5L Turbo|1498|Petrol|CVT
+Chery|Omoda 5|T19|2022-now|1.5L Turbo|1498|Petrol|CVT
+Chery|Omoda 5|T19|2022-now|1.6L Turbo|1598|Petrol|DCT
+Chery|QQ|S11|2003-2016|0.8L|800|Petrol|MT
+Chery|QQ|S11|2003-2016|1.1L|1083|Petrol|MT
+Geely|Emgrand EC7|EC7|2009-2016|1.5L|1498|Petrol|MT/AT
+Geely|Emgrand EC7|EC7|2009-2016|1.8L|1792|Petrol|MT/CVT
+Geely|Emgrand X7|NL-4|2013-2018|1.8L|1792|Petrol|MT/AT
+Geely|Emgrand X7|NL-4|2013-2018|2.4L|2354|Petrol|AT
+Geely|Coolray|SX11 (Binyue)|2018-now|1.5L Turbo|1477|Petrol|DCT
+Geely|Azkarra|FY11 (Boyue)|2016-now|1.8L Turbo|1782|Petrol|DCT
+Geely|Azkarra|FY11 (Boyue)|2016-now|2.0L Turbo|1998|Petrol|DCT
+Geely|Atlas Pro|KX11 (Boyue L)|2021-now|1.5L Turbo|1477|Petrol|DCT
+Geely|Tugella|FY11 (Xingyue)|2019-now|2.0L Turbo|1998|Petrol|AT
+Geely|Monjaro|KX11 (Xingyue L)|2022-now|2.0L Turbo|1998|Petrol|AT
+Geely|Okavango|KX11|2021-now|1.5L Turbo|1477|Petrol|DCT
+Geely|Okavango|KX11|2021-now|2.0L Turbo|1998|Petrol|AT
+Geely|Geometry C|Geometry|2020-now|Single motor 70 kWh|0|Electric|EV
+Geely|EX5|Galaxy E5|2023-now|Single motor 60.2 kWh|0|Electric|EV
+Great Wall|Haval H6|H6 (1st gen)|2011-2016|2.0L Turbo Diesel|1996|Diesel|MT
+Great Wall|Haval H6|H6 (1st gen)|2011-2016|1.5L Turbo|1497|Petrol|MT
+Great Wall|Haval H6|H6 (2nd gen)|2017-2021|1.5L Turbo|1497|Petrol|MT/DCT
+Great Wall|Haval H6|H6 (2nd gen)|2017-2021|2.0L Turbo|1967|Petrol|DCT
+Great Wall|Haval H6|H6 (3rd gen)|2021-now|1.5L Turbo|1497|Petrol|DCT
+Great Wall|Haval H6|H6 (3rd gen)|2021-now|2.0L Turbo|1967|Petrol|DCT
+Great Wall|Haval H6 Hybrid|H6 (3rd gen)|2022-now|1.5L Turbo Hybrid|1497|Hybrid|AT
+Great Wall|Haval H2|H2|2014-now|1.5L Turbo|1497|Petrol|MT/DCT
+Great Wall|Haval H9|H9|2014-now|2.0L Turbo|1967|Petrol|AT
+Great Wall|Haval H9|H9|2014-now|2.0L Turbo Diesel|1996|Diesel|AT
+Great Wall|Haval F7|F7|2018-now|1.5L Turbo|1497|Petrol|DCT
+Great Wall|Haval F7|F7|2018-now|2.0L Turbo|1967|Petrol|DCT
+Great Wall|Haval Jolion|Jolion|2021-now|1.5L Turbo|1497|Petrol|DCT
+Great Wall|Haval Dargo|Dargo|2022-now|2.0L Turbo|1967|Petrol|DCT
+Great Wall|Wingle 5|Wingle 5|2006-now|2.0L Diesel|1996|Diesel|MT
+Great Wall|Wingle 7|Wingle 7|2018-now|2.0L Turbo Diesel|1996|Diesel|MT/AT
+Great Wall|Cannon|P-Series|2019-now|2.0L Turbo|1967|Petrol|AT
+Great Wall|Cannon|P-Series|2019-now|2.0L Turbo Diesel|1996|Diesel|AT
+Great Wall|Tank 300|Tank 300|2020-now|2.0L Turbo|1967|Petrol|AT
+Great Wall|Tank 500|Tank 500|2021-now|3.0L V6 Turbo|2999|Petrol|AT
+Great Wall|Ora Good Cat|Ora (Funky Cat)|2020-now|Single motor 47.8 kWh|0|Electric|EV
+Great Wall|Ora Good Cat|Ora (Funky Cat)|2020-now|Single motor 63.1 kWh|0|Electric|EV
+Tesla|Model S|S (Raven)|2012-2020|Single motor 60 kWh|0|Electric|EV
+Tesla|Model S|S (Raven)|2012-2020|Single motor 85 kWh|0|Electric|EV
+Tesla|Model S|S (Raven)|2015-2020|Dual motor 100 kWh|0|Electric|EV
+Tesla|Model S|S (Refresh)|2021-now|Dual motor 100 kWh|0|Electric|EV
+Tesla|Model S Plaid|S (Refresh)|2021-now|Tri motor 100 kWh|0|Electric|EV
+Tesla|Model 3|3 (RWD)|2017-now|Single motor 57.5 kWh|0|Electric|EV
+Tesla|Model 3|3 (RWD)|2017-now|Single motor 75 kWh|0|Electric|EV
+Tesla|Model 3|3 (AWD)|2017-now|Dual motor 75 kWh|0|Electric|EV
+Tesla|Model 3 Performance|3 (AWD)|2018-now|Dual motor 75 kWh|0|Electric|EV
+Tesla|Model X|X|2015-2020|Dual motor 100 kWh|0|Electric|EV
+Tesla|Model X|X (Refresh)|2021-now|Dual motor 100 kWh|0|Electric|EV
+Tesla|Model X Plaid|X (Refresh)|2021-now|Tri motor 100 kWh|0|Electric|EV
+Tesla|Model Y|Y (RWD)|2020-now|Single motor 60 kWh|0|Electric|EV
+Tesla|Model Y|Y (AWD)|2020-now|Dual motor 75 kWh|0|Electric|EV
+Tesla|Model Y Performance|Y (AWD)|2020-now|Dual motor 75 kWh|0|Electric|EV
+Tesla|Cybertruck|Cybertruck|2023-now|Dual motor 123 kWh|0|Electric|EV
+Tesla|Cybertruck Cyberbeast|Cybertruck|2023-now|Tri motor 123 kWh|0|Electric|EV
+Tesla|Roadster|Roadster (1st gen)|2008-2012|Single motor 53 kWh|0|Electric|EV

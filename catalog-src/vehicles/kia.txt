@@ -1,0 +1,16 @@
+# Kia, mainly India market. Reference data, not verified against manufacturer documents.
+Kia|Seltos|1st gen|2019-now|1.5L Smartstream G|1497|Petrol|MT/CVT
+Kia|Seltos|1st gen|2019-2023|1.4L Turbo GDi|1353|Petrol|DCT
+Kia|Seltos|1st gen|2023-now|1.5L Turbo GDi|1482|Petrol|DCT
+Kia|Seltos|1st gen|2019-now|1.5L CRDi|1493|Diesel|MT/AT
+Kia|Sonet|1st gen|2020-now|1.2L Kappa|1197|Petrol|MT
+Kia|Sonet|1st gen|2020-now|1.0L Turbo GDi|998|Petrol|MT/DCT
+Kia|Sonet|1st gen|2020-now|1.5L CRDi|1493|Diesel|MT/AT
+Kia|Carens|1st gen|2022-now|1.5L Smartstream G|1497|Petrol|MT
+Kia|Carens|1st gen|2022-2023|1.4L Turbo GDi|1353|Petrol|DCT
+Kia|Carens|1st gen|2023-now|1.5L Turbo GDi|1482|Petrol|DCT
+Kia|Carens|1st gen|2022-now|1.5L CRDi|1493|Diesel|MT/AT
+Kia|Carnival|KA4|2020-2023|2.2L R CRDi|2199|Diesel|AT
+Kia|Carnival|KA4 facelift|2024-now|2.2L Smartstream CRDi|2151|Diesel|AT
+Kia|EV6|1st gen|2022-now|77.4 kWh single motor|0|Electric|EV
+Kia|EV9|1st gen|2024-now|99.8 kWh dual motor|0|Electric|EV

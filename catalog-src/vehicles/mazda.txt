@@ -1,0 +1,54 @@
+# Mazda. Reference data written from general knowledge, not verified against manufacturer documents.
+Mazda|Mazda2|DE|2008-2014|1.3L MZR|1349|Petrol|MT/AT
+Mazda|Mazda2|DE|2008-2014|1.5L MZR|1498|Petrol|MT/AT
+Mazda|Mazda2|DJ|2015-2023|1.5L Skyactiv-G|1496|Petrol|MT/AT
+Mazda|Mazda2|DJ|2015-2019|1.5L Skyactiv-D|1498|Diesel|MT
+Mazda|Mazda3|BK|2004-2009|1.6L Z6|1598|Petrol|MT/AT
+Mazda|Mazda3|BK|2004-2009|2.0L LF|1999|Petrol|MT/AT
+Mazda|Mazda3|BL|2009-2013|1.6L Z6|1598|Petrol|MT/AT
+Mazda|Mazda3|BL|2009-2013|2.0L LF-VE|1999|Petrol|MT/AT
+Mazda|Mazda3|BL|2009-2013|2.5L L5-VE|2488|Petrol|MT/AT
+Mazda|Mazda3|BM|2014-2018|1.5L Skyactiv-G|1496|Petrol|MT/AT
+Mazda|Mazda3|BM|2014-2018|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|Mazda3|BM|2014-2018|2.2L Skyactiv-D|2191|Diesel|MT/AT
+Mazda|Mazda3|BP|2019-now|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|Mazda3|BP|2019-now|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|Mazda3|BP|2019-now|2.0L e-Skyactiv X Mild Hybrid|1998|Petrol|MT/AT
+Mazda|Mazda6|GG|2005-2008|2.0L LF|1999|Petrol|MT/AT
+Mazda|Mazda6|GG|2005-2008|2.3L L3|2261|Petrol|MT/AT
+Mazda|Mazda6|GH|2008-2012|2.0L LF|1999|Petrol|MT/AT
+Mazda|Mazda6|GH|2008-2012|2.5L L5-VE|2488|Petrol|MT/AT
+Mazda|Mazda6|GH|2008-2012|2.2L MZR-CD|2184|Diesel|MT
+Mazda|Mazda6|GJ|2013-2018|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|Mazda6|GJ|2013-2018|2.5L Skyactiv-G|2488|Petrol|MT/AT
+Mazda|Mazda6|GJ|2013-2018|2.2L Skyactiv-D|2191|Diesel|MT/AT
+Mazda|Mazda6|GL|2019-now|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|Mazda6|GL|2019-now|2.5L Skyactiv-G Turbo|2488|Petrol|AT
+Mazda|CX-3|DK|2015-2021|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|CX-5|KE|2012-2016|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|CX-5|KE|2012-2016|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|CX-5|KE|2012-2016|2.2L Skyactiv-D|2191|Diesel|MT/AT
+Mazda|CX-5|KF|2017-now|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|CX-5|KF|2017-now|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|CX-5|KF|2018-now|2.5L Skyactiv-G Turbo|2488|Petrol|AT
+Mazda|CX-5|KF|2017-2023|2.2L Skyactiv-D|2191|Diesel|AT
+Mazda|CX-30|DM|2019-now|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|CX-30|DM|2019-now|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|CX-30|DM|2019-now|2.0L e-Skyactiv X Mild Hybrid|1998|Petrol|MT/AT
+Mazda|CX-50|1st gen|2023-now|2.5L Skyactiv-G|2488|Petrol|AT
+Mazda|CX-50|1st gen|2023-now|2.5L Skyactiv-G Turbo|2488|Petrol|AT
+Mazda|CX-7|ER|2007-2012|2.3L L3-VDT Turbo|2261|Petrol|AT
+Mazda|CX-9|TB|2007-2015|3.7L MZI V6|3726|Petrol|AT
+Mazda|CX-9|TC|2016-2023|2.5L Skyactiv-G Turbo|2488|Petrol|AT
+Mazda|CX-60|KH|2022-now|3.3L e-Skyactiv D|3283|Diesel|AT
+Mazda|CX-60|KH|2022-now|2.5L e-Skyactiv PHEV|2488|PHEV|AT
+Mazda|CX-90|KK|2024-now|3.3L e-Skyactiv G Turbo|3283|Petrol|AT
+Mazda|CX-90|KK|2024-now|2.5L e-Skyactiv PHEV|2488|PHEV|AT
+Mazda|MX-5|NC|2006-2015|2.0L LF-VE|1999|Petrol|MT/AT
+Mazda|MX-5|ND|2015-now|1.5L Skyactiv-G|1496|Petrol|MT
+Mazda|MX-5|ND|2015-now|2.0L Skyactiv-G|1998|Petrol|MT/AT
+Mazda|RX-8|SE3P|2003-2012|1.3L 13B-MSP Renesis Rotary|1308|Petrol|MT/AT
+Mazda|MX-30|DR|2020-now|Single motor 35.5 kWh|0|Electric|EV
+Mazda|BT-50|UP / UR|2011-2020|3.2L P5AT 5-cylinder|3198|Diesel|MT/AT
+Mazda|BT-50|UP / UR|2011-2020|2.2L Puma|2198|Diesel|MT/AT
+Mazda|BT-50|TF|2021-now|3.0L 4JJ3-TCX|2999|Diesel|MT/AT

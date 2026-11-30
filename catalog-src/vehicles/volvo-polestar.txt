@@ -1,0 +1,76 @@
+# Volvo and Polestar. Reference data written from general knowledge, not verified against manufacturer documents.
+Volvo|XC90|P28|2007-2014|2.4L D5 Diesel|2400|Diesel|AT
+Volvo|XC90|P28|2007-2014|3.2L I6|3192|Petrol|AT
+Volvo|XC90|P28|2007-2014|4.4L V8|4414|Petrol|AT
+Volvo|XC90|SPA|2015-now|T5 2.0L|1969|Petrol|AT
+Volvo|XC90|SPA|2015-now|T6 2.0L|1969|Petrol|AT
+Volvo|XC90|SPA|2015-now|D4 2.0L|1969|Diesel|AT
+Volvo|XC90|SPA|2015-now|D5 2.0L|1969|Diesel|AT
+Volvo|XC90|SPA|2016-now|T8 2.0L Plug-in Hybrid|1969|PHEV|AT
+Volvo|XC90|SPA|2020-now|B5 2.0L Mild Hybrid|1969|Petrol|AT
+Volvo|XC90|SPA|2020-now|B6 2.0L Mild Hybrid|1969|Petrol|AT
+Volvo|XC60|P24|2008-2017|2.4L D5 Diesel|2400|Diesel|MT/AT
+Volvo|XC60|P24|2008-2017|T5 2.0L|1999|Petrol|AT
+Volvo|XC60|P24|2008-2017|T6 3.0L|2953|Petrol|AT
+Volvo|XC60|P24|2014-2017|D4 2.0L|1969|Diesel|MT/AT
+Volvo|XC60|SPA|2018-now|T5 2.0L|1969|Petrol|AT
+Volvo|XC60|SPA|2018-now|T6 2.0L|1969|Petrol|AT
+Volvo|XC60|SPA|2018-now|D4 2.0L|1969|Diesel|AT
+Volvo|XC60|SPA|2018-now|D5 2.0L|1969|Diesel|AT
+Volvo|XC60|SPA|2018-now|T8 2.0L Plug-in Hybrid|1969|PHEV|AT
+Volvo|XC60|SPA|2020-now|B5 2.0L Mild Hybrid|1969|Petrol|AT
+Volvo|XC40|CMA|2018-now|T4 2.0L|1969|Petrol|AT
+Volvo|XC40|CMA|2018-now|T5 2.0L|1969|Petrol|AT
+Volvo|XC40|CMA|2018-now|T3 1.5L|1477|Petrol|MT/AT
+Volvo|XC40|CMA|2018-now|D3 2.0L|1969|Diesel|MT/AT
+Volvo|XC40|CMA|2018-now|D4 2.0L|1969|Diesel|AT
+Volvo|XC40 Recharge|CMA|2020-now|Dual motor 78 kWh|0|Electric|EV
+Volvo|C40 Recharge|CMA|2021-now|Dual motor 78 kWh|0|Electric|EV
+Volvo|S60|P3|2010-2018|T4 1.6L|1596|Petrol|AT
+Volvo|S60|P3|2010-2018|T5 2.0L|1999|Petrol|AT
+Volvo|S60|P3|2010-2018|T6 3.0L|2953|Petrol|AT
+Volvo|S60|P3|2011-2018|D3 2.0L|1984|Diesel|MT/AT
+Volvo|S60|P3|2011-2018|D4 2.0L|1969|Diesel|AT
+Volvo|S60|P3|2010-2015|D5 2.4L|2400|Diesel|AT
+Volvo|S60|SPA|2019-now|T4 2.0L|1969|Petrol|AT
+Volvo|S60|SPA|2019-now|T5 2.0L|1969|Petrol|AT
+Volvo|S60|SPA|2019-now|T8 2.0L Plug-in Hybrid|1969|PHEV|AT
+Volvo|S80|P3|2007-2016|2.0L|1999|Petrol|AT
+Volvo|S80|P3|2007-2016|T6 3.0L|2953|Petrol|AT
+Volvo|S80|P3|2007-2016|D5 2.4L|2400|Diesel|AT
+Volvo|S90|SPA|2017-now|T4 2.0L|1969|Petrol|AT
+Volvo|S90|SPA|2017-now|T5 2.0L|1969|Petrol|AT
+Volvo|S90|SPA|2017-now|D4 2.0L|1969|Diesel|AT
+Volvo|S90|SPA|2017-now|D5 2.0L|1969|Diesel|AT
+Volvo|S90|SPA|2017-now|T8 2.0L Plug-in Hybrid|1969|PHEV|AT
+Volvo|V40|P1X|2012-2019|T2 1.5L|1498|Petrol|MT/AT
+Volvo|V40|P1X|2012-2019|T3 1.5L|1498|Petrol|MT/AT
+Volvo|V40|P1X|2012-2019|T4 2.0L|1969|Petrol|MT/AT
+Volvo|V40|P1X|2012-2019|T5 2.0L|1969|Petrol|AT
+Volvo|V40|P1X|2012-2019|D2 1.6L|1560|Diesel|MT
+Volvo|V40|P1X|2012-2019|D3 2.0L|1969|Diesel|MT/AT
+Volvo|V40|P1X|2012-2019|D4 2.0L|1969|Diesel|MT/AT
+Volvo|V60|P3|2011-2018|T4 1.6L|1596|Petrol|AT
+Volvo|V60|P3|2011-2018|T5 2.0L|1999|Petrol|AT
+Volvo|V60|P3|2011-2018|D3 2.0L|1984|Diesel|MT/AT
+Volvo|V60|P3|2011-2018|D4 2.0L|1969|Diesel|AT
+Volvo|V60|P3|2011-2018|D5 2.4L|2400|Diesel|AT
+Volvo|V90|SPA|2017-now|T5 2.0L|1969|Petrol|AT
+Volvo|V90|SPA|2017-now|D4 2.0L|1969|Diesel|AT
+Volvo|V90|SPA|2017-now|D5 2.0L|1969|Diesel|AT
+Volvo|V90 Cross Country|SPA|2017-now|D5 2.0L|1969|Diesel|AT
+Volvo|C30|P1|2007-2013|1.6L|1596|Petrol|MT
+Volvo|C30|P1|2007-2013|2.0L|1999|Petrol|MT/AT
+Volvo|C30|P1|2007-2013|D2 1.6L|1560|Diesel|MT
+Volvo|V50|P1|2006-2012|1.6L D Diesel|1560|Diesel|MT
+Volvo|V50|P1|2006-2012|2.0L|1999|Petrol|MT/AT
+Volvo|V50|P1|2006-2012|D5 2.4L|2400|Diesel|MT/AT
+Volvo|EX30|SEA|2024-now|Single motor 51 kWh|0|Electric|EV
+Volvo|EX30|SEA|2024-now|Single motor 69 kWh|0|Electric|EV
+Volvo|EX90|SPA2|2024-now|Dual motor 111 kWh|0|Electric|EV
+Polestar|1|PS1|2020-2021|2.0L Plug-in Hybrid|1969|PHEV|AT
+Polestar|2|PS2|2020-now|Single motor 69 kWh|0|Electric|EV
+Polestar|2|PS2|2020-now|Dual motor 78 kWh|0|Electric|EV
+Polestar|3|PS3|2024-now|Dual motor 107 kWh|0|Electric|EV
+Polestar|4|PS4|2024-now|Single motor 100 kWh|0|Electric|EV
+Polestar|4|PS4|2024-now|Dual motor 100 kWh|0|Electric|EV

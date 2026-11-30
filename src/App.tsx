@@ -1,16 +1,23 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import HeroSwoosh from './components/HeroSwoosh';
-import { partsDatabase, Vehicle, VehiclePart } from './data/partsDatabase';
+import type { Vehicle, VehiclePart } from './data/partsDatabase';
+import { catalog, CATALOG_STATS } from './data/catalog';
 import { categorizePart } from './utils/smartPartsSearch';
-import { searchCatalog, describeInterpretation, PartHit } from './search/engine';
+import { searchCatalog, describeInterpretation, unlistedNeeds, PartHit } from './search/engine';
 import './landing.css';
 
-const TOTAL_PARTS = partsDatabase.reduce((n, v) => n + v.parts.length, 0);
+/** Vehicles shown at once; "Show more" reveals the next page. Keeps a 1,000-car answer fast. */
+const PAGE_SIZE = 20;
+
+const byText = (a: string, b: string) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+const hitKey = (h: PartHit) => (h.need ? `need-${h.need.key}` : h.part.oem_part_number);
 
 /** One part with its OEM number and price. `hit` is set when it matched the search. */
-function PartCard({ part, hit, elsewhere = false }: { part: VehiclePart; hit?: PartHit; elsewhere?: boolean }) {
+function PartCard({ part, hit, elsewhere = false, note }: { part: VehiclePart; hit?: PartHit; elsewhere?: boolean; note?: string }) {
   // Parts shown under "Also in the catalogue" belong to another year / vehicle, so never call them an exact match.
   const exact = hit?.tier === 'exact' && !elsewhere;
+  // A part the car uses but the catalogue has no number for yet: no number, no price, nothing to copy.
+  const notAdded = Boolean(hit?.need) || part.oem_part_number === '';
   return (
     <div
       className={`p-4 rounded-xl border space-y-2 ${
@@ -23,24 +30,29 @@ function PartCard({ part, hit, elsewhere = false }: { part: VehiclePart; hit?: P
             exact ? 'text-rose-400' : 'text-amber-300'
           }`}
         >
-          {exact ? 'Exact match' : elsewhere && hit.tier === 'exact' ? 'Same part name' : 'Related'}
+          {hit.need ? (elsewhere ? 'Same part type' : 'This car uses it') : exact ? 'Exact match' : elsewhere && hit.tier === 'exact' ? 'Same part name' : 'Related'}
         </span>
       )}
       <div className="flex justify-between gap-3">
         <h4 className="text-xs font-bold text-white uppercase">{part.part_name}</h4>
-        <span className="text-rose-500 font-mono text-xs shrink-0">₹{part.price_inr.toLocaleString()}</span>
+        {!notAdded && <span className="text-rose-500 font-mono text-xs shrink-0">₹{part.price_inr.toLocaleString()}</span>}
       </div>
-      <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono">
-        <span className="break-all">OEM: {part.oem_part_number}</span>
-        <button
-          type="button"
-          onClick={() => navigator.clipboard?.writeText(part.oem_part_number)}
-          className="hover:text-white transition-colors ml-3 shrink-0"
-        >
-          COPY
-        </button>
-      </div>
+      {notAdded ? (
+        <p className="text-[10px] text-zinc-500 font-mono">Part number not added yet</p>
+      ) : (
+        <div className="flex justify-between items-center text-[10px] text-zinc-500 font-mono">
+          <span className="break-all">OEM: {part.oem_part_number}</span>
+          <button
+            type="button"
+            onClick={() => navigator.clipboard?.writeText(part.oem_part_number)}
+            className="hover:text-white transition-colors ml-3 shrink-0"
+          >
+            COPY
+          </button>
+        </div>
+      )}
       {hit && hit.reasons.length > 0 && <p className="text-[10px] text-zinc-400 leading-snug">{hit.reasons.join(' · ')}</p>}
+      {!hit && note && <p className="text-[10px] text-zinc-500 leading-snug">{note}</p>}
     </div>
   );
 }
@@ -52,27 +64,36 @@ interface VehicleCardProps {
   open: boolean;
   selected: boolean;
   onToggle: () => void;
-  inCategory: (partName: string) => boolean;
+  inCategory: (partName: string, category?: string) => boolean;
 }
 
 /** A vehicle with the parts that matched the search; "View all parts" reveals the rest. */
 function VehicleCard({ vehicle, hits, reason, open, selected, onToggle, inCategory }: VehicleCardProps) {
-  const hitByOem = new Map(hits.map(h => [h.part.oem_part_number, h]));
-  const shownHits = hits.filter(h => inCategory(h.part.part_name));
+  const hitByOem = new Map(hits.filter(h => !h.need).map(h => [h.part.oem_part_number, h]));
+  const shownHits = hits.filter(h => inCategory(h.part.part_name, h.need?.category));
   const allParts = vehicle.parts
     .filter(p => inCategory(p.part_name))
     .sort((a, b) => Number(hitByOem.has(b.oem_part_number)) - Number(hitByOem.has(a.oem_part_number)));
+  // Service and wear parts this kind of car uses that the catalogue has no number for yet.
+  const needs = open
+    ? unlistedNeeds(catalog, vehicle).filter(n => inCategory(n.label, n.category))
+    : [];
+  const needHits = new Map(hits.filter(h => h.need).map(h => [h.need!.key, h]));
+  const listed = vehicle.parts.length;
   const toggleLabel = open
     ? 'Hide parts'
     : hits.length > 0
-      ? `View all ${vehicle.parts.length} parts ↗`
-      : 'View Parts ↗';
+      ? listed > 0 ? `View all ${listed} parts ↗` : 'Parts this car needs ↗'
+      : listed > 0 ? 'View Parts ↗' : 'Parts this car needs ↗';
 
   return (
     <div className="bg-[#0d121f] border border-white/10 rounded-2xl p-6">
       <div className="flex justify-between items-center gap-4">
         <div className="min-w-0">
-          <h3 className="text-lg font-bold text-white uppercase">{vehicle.brand} {vehicle.model}</h3>
+          <h3 className="text-lg font-bold text-white uppercase">
+            {vehicle.brand} {vehicle.model}
+            {vehicle.series && <span className="ml-2 text-xs font-mono font-normal normal-case text-zinc-400">{vehicle.series}</span>}
+          </h3>
           <p className="text-[10px] font-mono text-zinc-500 mt-1">
             {vehicle.engine_family} · {vehicle.engine_cc} · {vehicle.model_years} · {vehicle.fuel_type} {vehicle.transmission_type}
           </p>
@@ -92,15 +113,44 @@ function VehicleCard({ vehicle, hits, reason, open, selected, onToggle, inCatego
 
       {!open && shownHits.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-white/10 pt-5 mt-5">
-          {shownHits.map(h => <PartCard key={h.part.oem_part_number} part={h.part} hit={h} elsewhere={Boolean(reason)} />)}
+          {shownHits.map(h => <PartCard key={hitKey(h)} part={h.part} hit={h} elsewhere={Boolean(reason)} />)}
         </div>
       )}
       {open && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-white/10 pt-5 mt-5">
-          {allParts.length === 0 ? (
+        <div className="border-t border-white/10 pt-5 mt-5 space-y-5">
+          {allParts.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">In the catalogue</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {allParts.map(p => <PartCard key={p.oem_part_number} part={p} hit={hitByOem.get(p.oem_part_number)} elsewhere={Boolean(reason)} />)}
+              </div>
+            </div>
+          )}
+          {needs.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                Parts this car needs <span className="normal-case tracking-normal text-zinc-600">· part numbers not added yet</span>
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {needs.map(n => (
+                  <PartCard
+                    key={n.key}
+                    part={{ part_name: n.label, oem_part_number: '', price_inr: 0 }}
+                    hit={needHits.get(n.key)}
+                    note={n.note}
+                    elsewhere={Boolean(reason)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+          {allParts.length === 0 && needs.length === 0 && (
             <p className="text-xs font-mono text-zinc-500">No parts in this category for this vehicle.</p>
-          ) : (
-            allParts.map(p => <PartCard key={p.oem_part_number} part={p} hit={hitByOem.get(p.oem_part_number)} elsewhere={Boolean(reason)} />)
+          )}
+          {listed === 0 && (
+            <p className="text-[10px] font-mono text-zinc-600 leading-relaxed">
+              Vehicle details are reference data. Confirm the exact variant (VIN or registration) before ordering any part.
+            </p>
           )}
         </div>
       )}
@@ -118,6 +168,7 @@ export default function App() {
   const [selModel, setSelModel] = useState('');
   const [selYear, setSelYear] = useState('');
   const [selEngine, setSelEngine] = useState('');
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   const hasActiveQuery = Boolean(
     query.trim().length > 0 ||
@@ -129,22 +180,22 @@ export default function App() {
   );
 
   const categories = ['All', 'Engine', 'Braking', 'Suspension', 'Body & Lighting', 'Electrical', 'Cooling & HVAC'];
-  const brands = useMemo(() => Array.from(new Set(partsDatabase.map(v => v.brand))), []);
+  const brands = useMemo(() => Array.from(new Set(catalog.map(v => v.brand))).sort(byText), []);
   const models = useMemo(
-    () => (selBrand ? Array.from(new Set(partsDatabase.filter(v => v.brand === selBrand).map(v => v.model))) : []),
+    () => (selBrand ? Array.from(new Set(catalog.filter(v => v.brand === selBrand).map(v => v.model))).sort(byText) : []),
     [selBrand],
   );
   const years = useMemo(
     () =>
       selBrand && selModel
-        ? Array.from(new Set(partsDatabase.filter(v => v.brand === selBrand && v.model === selModel).map(v => v.model_years)))
+        ? Array.from(new Set(catalog.filter(v => v.brand === selBrand && v.model === selModel).map(v => v.model_years))).sort(byText)
         : [],
     [selBrand, selModel],
   );
   const engines = useMemo(
     () =>
       selBrand && selModel && selYear
-        ? partsDatabase.filter(v => v.brand === selBrand && v.model === selModel && v.model_years === selYear)
+        ? catalog.filter(v => v.brand === selBrand && v.model === selModel && v.model_years === selYear)
         : [],
     [selBrand, selModel, selYear],
   );
@@ -176,7 +227,7 @@ export default function App() {
   const outcome = useMemo(
     () =>
       hasActiveQuery
-        ? searchCatalog(partsDatabase, query, {
+        ? searchCatalog(catalog, query, {
             brand: selBrand || undefined,
             model: selModel || undefined,
             year: selYear || undefined,
@@ -186,15 +237,19 @@ export default function App() {
     [hasActiveQuery, query, selBrand, selModel, selYear, selEngine],
   );
 
-  const inCategory = (partName: string) =>
-    activeCategory === 'All' || (categorizePart(partName) as string) === activeCategory;
+  // Parts the catalogue lists are sorted by name; "needed" parts carry their own category.
+  // A new search or filter starts again from the first page.
+  useEffect(() => setLimit(PAGE_SIZE), [outcome, activeCategory]);
+
+  const inCategory = (partName: string, category?: string) =>
+    activeCategory === 'All' || (category ?? (categorizePart(partName) as string)) === activeCategory;
 
   // For part searches, a vehicle only stays listed if some matched part is in the chosen category.
   const visibleResults = (outcome?.results ?? []).filter(
-    r => !outcome?.partSearch || r.partHits.some(h => inCategory(h.part.part_name)),
+    r => !outcome?.partSearch || r.partHits.some(h => inCategory(h.part.part_name, h.need?.category)),
   );
   const visibleAlso = (outcome?.also ?? []).filter(
-    r => r.partHits.length === 0 || r.partHits.some(h => inCategory(h.part.part_name)),
+    r => r.partHits.length === 0 || r.partHits.some(h => inCategory(h.part.part_name, h.need?.category)),
   );
   const understood = outcome && query.trim() ? describeInterpretation(outcome.interpretation) : [];
   const exactCount = outcome
@@ -318,7 +373,9 @@ export default function App() {
               >
                 <option value="">Engine</option>
                 {engines.map((eng) => (
-                  <option key={eng.id} value={eng.id}>{eng.engine_family}</option>
+                  <option key={eng.id} value={eng.id}>
+                    {eng.engine_family} · {eng.engine_cc} · {eng.fuel_type} {eng.transmission_type}
+                  </option>
                 ))}
               </select>
               {(selBrand || selModel || selYear || selEngine) && (
@@ -437,7 +494,7 @@ export default function App() {
                   {outcome?.suggestions.map((s, i) => <p key={i} className="text-xs text-zinc-500">{s}</p>)}
                 </div>
               ) : (
-                visibleResults.map(r => (
+                visibleResults.slice(0, limit).map(r => (
                   <VehicleCard
                     key={r.vehicle.id}
                     vehicle={r.vehicle}
@@ -450,6 +507,16 @@ export default function App() {
                 ))
               )}
             </div>
+
+            {visibleResults.length > limit && (
+              <button
+                type="button"
+                onClick={() => setLimit(n => n + PAGE_SIZE)}
+                className="w-full py-3 rounded-xl border border-white/10 bg-[#0d121f] text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 hover:border-white/20 transition-colors"
+              >
+                Show {Math.min(PAGE_SIZE, visibleResults.length - limit)} more · {visibleResults.length - limit} not shown
+              </button>
+            )}
 
             {visibleAlso.length > 0 && (
               <div className="space-y-4">
@@ -475,8 +542,10 @@ export default function App() {
 
             {outcome && outcome.status !== 'empty' && (
               <p className="text-[10px] font-mono text-zinc-600 leading-relaxed">
-                Results come only from the Vira catalogue ({partsDatabase.length} vehicles, {TOTAL_PARTS} parts). If something is not
-                listed, it is not in the catalogue yet. Part numbers and prices are shown exactly as stored there.
+                Vira catalogue: {CATALOG_STATS.vehicles.toLocaleString()} vehicles from {CATALOG_STATS.brands} brands, with {CATALOG_STATS.parts} part
+                numbers on {CATALOG_STATS.withParts} of them. Vehicle details are reference data; confirm the exact variant before
+                ordering. Part numbers and prices appear only where they are stored in the catalogue. Anything marked “not added yet” is
+                a part the car uses, with no number on file.
               </p>
             )}
           </section>

@@ -1,0 +1,64 @@
+# Mini, Smart and Opel. Reference data written from general knowledge, not verified against manufacturer documents.
+Mini|Cooper|R56|2007-2013|Cooper 1.6L|1598|Petrol|MT/AT
+Mini|Cooper S|R56|2007-2013|Cooper S 1.6L Turbo|1598|Petrol|MT/AT
+Mini|Cooper D|R56|2007-2013|Cooper D 1.6L Diesel|1560|Diesel|MT
+Mini|Cooper|F56|2014-now|One 1.2L Turbo|1198|Petrol|MT/AT
+Mini|Cooper|F56|2014-now|Cooper 1.5L Turbo|1499|Petrol|MT/AT
+Mini|Cooper S|F56|2014-now|Cooper S 2.0L Turbo|1998|Petrol|MT/AT
+Mini|Cooper D|F56|2014-2021|Cooper D 1.5L Diesel|1496|Diesel|MT/AT
+Mini|John Cooper Works|F56|2015-now|JCW 2.0L Turbo|1998|Petrol|MT/AT
+Mini|Cooper SE|F56|2020-2023|Cooper SE Single motor 32.6 kWh|0|Electric|EV
+Mini|Cooper|J01|2024-now|Cooper E Single motor 40.7 kWh|0|Electric|EV
+Mini|Cooper|J01|2024-now|Cooper SE Single motor 54.2 kWh|0|Electric|EV
+Mini|Countryman|R60|2010-2016|Cooper 1.6L|1598|Petrol|MT/AT
+Mini|Countryman|R60|2010-2016|Cooper S 1.6L Turbo|1598|Petrol|MT/AT
+Mini|Countryman|R60|2010-2016|Cooper D 1.6L Diesel|1598|Diesel|MT/AT
+Mini|Countryman|F60|2017-2023|Cooper 1.5L Turbo|1499|Petrol|MT/AT
+Mini|Countryman|F60|2017-2023|Cooper S 2.0L Turbo|1998|Petrol|MT/AT
+Mini|Countryman|F60|2017-2020|Cooper D 2.0L Diesel|1995|Diesel|MT/AT
+Mini|Clubman|F54|2015-2023|Cooper 1.5L Turbo|1499|Petrol|MT/AT
+Mini|Clubman|F54|2015-2023|Cooper S 2.0L Turbo|1998|Petrol|MT/AT
+Smart|fortwo|W451|2007-2014|fortwo 1.0L|999|Petrol|AMT
+Smart|fortwo|W451|2007-2014|fortwo 0.8L CDI|799|Diesel|AMT
+Smart|fortwo|W453|2014-2019|fortwo 0.9L Turbo|898|Petrol|MT/DCT
+Smart|fortwo|W453|2014-2019|fortwo 1.0L|999|Petrol|MT/AMT
+Smart|forfour|W453|2014-2019|forfour 0.9L Turbo|898|Petrol|MT/DCT
+Smart|forfour|W453|2014-2019|forfour 1.0L|999|Petrol|MT/AMT
+Smart|EQ fortwo|W453|2017-2023|EQ fortwo Single motor 17.6 kWh|0|Electric|EV
+Smart|EQ forfour|W453|2017-2023|EQ forfour Single motor 17.6 kWh|0|Electric|EV
+Opel|Corsa|D|2006-2014|1.2L|1229|Petrol|MT
+Opel|Corsa|D|2006-2014|1.4L|1398|Petrol|MT/AT
+Opel|Corsa|D|2006-2014|1.3L CDTI|1248|Diesel|MT
+Opel|Corsa|E|2014-2019|1.0L Turbo|999|Petrol|MT/AT
+Opel|Corsa|E|2014-2019|1.4L|1398|Petrol|MT/AT
+Opel|Corsa|E|2014-2019|1.3L CDTI|1248|Diesel|MT
+Opel|Corsa|F|2019-now|1.2L|1199|Petrol|MT/AT
+Opel|Corsa|F|2019-now|1.2L Turbo|1199|Petrol|MT/AT
+Opel|Corsa|F|2019-now|1.5L Diesel|1499|Diesel|MT
+Opel|Corsa-e|F|2020-now|Single motor 50 kWh|0|Electric|EV
+Opel|Astra|H|2005-2010|1.4L|1364|Petrol|MT
+Opel|Astra|H|2005-2010|1.6L|1598|Petrol|MT/AT
+Opel|Astra|H|2005-2010|1.7L CDTI|1686|Diesel|MT
+Opel|Astra|H|2005-2010|1.9L CDTI|1910|Diesel|MT/AT
+Opel|Astra|J|2010-2015|1.4L Turbo|1364|Petrol|MT/AT
+Opel|Astra|J|2010-2015|1.6L|1598|Petrol|MT/AT
+Opel|Astra|J|2010-2015|1.7L CDTI|1686|Diesel|MT
+Opel|Astra|J|2010-2015|2.0L CDTI|1956|Diesel|MT/AT
+Opel|Astra|K|2015-2021|1.0L Turbo|999|Petrol|MT
+Opel|Astra|K|2015-2021|1.4L Turbo|1399|Petrol|MT/AT
+Opel|Astra|K|2015-2021|1.6L CDTI|1598|Diesel|MT/AT
+Opel|Astra|L|2021-now|1.2L Turbo|1199|Petrol|MT/AT
+Opel|Astra|L|2022-now|1.6L Plug-in Hybrid|1598|PHEV|AT
+Opel|Insignia|A|2009-2017|1.4L Turbo|1364|Petrol|MT/AT
+Opel|Insignia|A|2009-2017|2.0L CDTI|1956|Diesel|MT/AT
+Opel|Insignia|A|2009-2017|2.0L Turbo|1998|Petrol|MT/AT
+Opel|Insignia|B|2017-2022|1.5L Turbo|1490|Petrol|MT/AT
+Opel|Insignia|B|2017-2022|2.0L CDTI|1956|Diesel|MT/AT
+Opel|Mokka|A|2012-2019|1.4L Turbo|1364|Petrol|MT/AT
+Opel|Mokka|A|2012-2019|1.6L CDTI|1598|Diesel|MT
+Opel|Mokka|B|2020-now|1.2L Turbo|1199|Petrol|MT/AT
+Opel|Mokka-e|B|2020-now|Single motor 50 kWh|0|Electric|EV
+Opel|Zafira|B|2005-2014|1.6L|1598|Petrol|MT
+Opel|Zafira|B|2005-2014|1.9L CDTI|1910|Diesel|MT/AT
+Opel|Adam|S|2013-2019|1.0L Turbo|999|Petrol|MT
+Opel|Adam|S|2013-2019|1.4L|1398|Petrol|MT/AT
