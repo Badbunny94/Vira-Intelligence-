@@ -2,6 +2,10 @@ export interface VehiclePart {
   part_name: string;
   oem_part_number: string;
   price_inr: number;
+  /** Where the number and price came from (set on parts imported from a named source). */
+  source?: string;
+  /** Short honest caveat, for example "listed for the model; year and engine not stated". */
+  note?: string;
 }
 
 export interface Vehicle {

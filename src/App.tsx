@@ -51,6 +51,8 @@ function PartCard({ part, hit, elsewhere = false, note }: { part: VehiclePart; h
           </button>
         </div>
       )}
+      {!notAdded && part.note && <p className="text-[10px] text-amber-300/80 leading-snug">{part.note}</p>}
+      {!notAdded && part.source && <p className="text-[10px] text-zinc-600 font-mono leading-snug">Source: {part.source}</p>}
       {hit && hit.reasons.length > 0 && <p className="text-[10px] text-zinc-400 leading-snug">{hit.reasons.join(' · ')}</p>}
       {!hit && note && <p className="text-[10px] text-zinc-500 leading-snug">{note}</p>}
     </div>

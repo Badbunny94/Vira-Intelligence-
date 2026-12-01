@@ -1,0 +1,157 @@
+# Real part numbers and prices for Maruti Suzuki, taken from the owner's own price list (servicepartslist.xlsx / database.sqlite).
+# Format: Brand|Model|Part|Kind|PartNo|Price|Currency|Source
+# The price list names the model only; it does not say which year or engine each number fits.
+Maruti Suzuki|Alto|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Fronx|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Oil Filter|oil-filter|16510M65L10|105|INR|Vira Maruti service price list
+Maruti Suzuki|Alto|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|Zen|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|Zen Estilo|Oil Filter|oil-filter|16510M68K10|110|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Fuel Filter|fuel-filter|15411M55KD0|1250|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Fuel Filter|fuel-filter|15411M55KD0|1250|INR|Vira Maruti service price list
+Maruti Suzuki|S-Cross|Fuel Filter|fuel-filter|15411M55KD0|1250|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Fuel Filter|fuel-filter|15411M55KD0|1250|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Fuel Filter|fuel-filter|16510M86J20|399|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Fuel Filter|fuel-filter|16510M86J20|399|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Fuel Filter|fuel-filter|16510M86J20|399|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Fuel Filter|fuel-filter|16510M86J20|399|INR|Vira Maruti service price list
+Maruti Suzuki|Ignis|Fuel Filter|fuel-filter|16510M86J20|399|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Fuel Filter|fuel-filter|15411M69P00|1750|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Fuel Filter|fuel-filter|15411M69P00|1750|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Fuel Filter|fuel-filter|15411M69P00|1750|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Fuel Filter|fuel-filter|15411M69P00|1750|INR|Vira Maruti service price list
+Maruti Suzuki|Ignis|Fuel Filter|fuel-filter|15411M69P00|1750|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Fuel Filter|fuel-filter|15411M82P50|1650|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Fuel Filter|fuel-filter|15411M82P50|1650|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Fuel Filter|fuel-filter|15411M73R00|1380|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Fuel Filter|fuel-filter|15411M73R00|1380|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Air Filter|air-filter|13780M86J00|285|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Air Filter|air-filter|13780M86J00|285|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Air Filter|air-filter|13780M86J00|285|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Air Filter|air-filter|13780M86J00|285|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Air Filter|air-filter|13780M86J00|285|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Air Filter|air-filter|13780M72R00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Air Filter|air-filter|13780M72R00|315|INR|Vira Maruti service price list
+Maruti Suzuki|S-Cross|Air Filter|air-filter|13780M72R00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Air Filter|air-filter|13780M72R00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Air Filter|air-filter|13780M74L00|325|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Air Filter|air-filter|13780M74L00|325|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Air Filter|air-filter|13780M74L00|325|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Air Filter|air-filter|13780M74L00|325|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Air Filter|air-filter|13780M74L00|325|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Air Filter|air-filter|13780M765A0|265|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Air Filter|air-filter|13780M765A0|265|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Air Filter|air-filter|13780M765A0|265|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Air Filter|air-filter|13780M765A0|265|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Air Filter|air-filter|13780M68P01|310|INR|Vira Maruti service price list
+Maruti Suzuki|Ignis|Air Filter|air-filter|13780M68P01|310|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Air Filter|air-filter|13780M68P01|310|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Air Filter|air-filter|13780M82P50|385|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Air Filter|air-filter|13780M82P50|385|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Air Filter|air-filter|13780M55R50|299|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Air Filter|air-filter|13780M55R50|299|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Air Filter|air-filter|13780M76M00|210|INR|Vira Maruti service price list
+Maruti Suzuki|Alto K10|Air Filter|air-filter|13780M76M00|210|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Air Filter|air-filter|13780M76M00|210|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Air Filter|air-filter|13780M78T00|350|INR|Vira Maruti service price list
+Maruti Suzuki|A-Star|Air Filter|air-filter|13780M67L00|220|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Air Filter|air-filter|13780M67L00|220|INR|Vira Maruti service price list
+Maruti Suzuki|Zen|Air Filter|air-filter|13780M67L00|220|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Air Filter|air-filter|13780M81R10|295|INR|Vira Maruti service price list
+Maruti Suzuki|SX4|Air Filter|air-filter|13780M55KD0|339|INR|Vira Maruti service price list
+Maruti Suzuki|Alto K10|Air Filter|air-filter|13780M65100|339|INR|Vira Maruti service price list
+Maruti Suzuki|Zen|Air Filter|air-filter|13780M65100|305|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Air Filter|air-filter|13780M83B00|270|INR|Vira Maruti service price list
+Maruti Suzuki|SX4|Air Filter|air-filter|13780M55K00|580|INR|Vira Maruti service price list
+Maruti Suzuki|S-Cross|Air Filter|air-filter|13780M65M00|299|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Air Filter|air-filter|13780M68PA0|315|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Air Filter|air-filter|13780M68PA0|315|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Air Filter|air-filter|13780M69R00|290|INR|Vira Maruti service price list
+Maruti Suzuki|Alto 800|Air Filter|air-filter|13780M53M30|255|INR|Vira Maruti service price list
+Maruti Suzuki|Alto|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Spark Plug|spark-plug|09482M00609|115|INR|Vira Maruti service price list
+Maruti Suzuki|Alto|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Spark Plug|spark-plug|09482M00636|198|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Spark Plug|spark-plug|09482M00655|124|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Spark Plug|spark-plug|09482M00655|124|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Spark Plug|spark-plug|09482M00655|124|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Spark Plug|spark-plug|09482M00655|124|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Spark Plug|spark-plug|09482M00551|78|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Spark Plug|spark-plug|09482M00551|78|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Spark Plug|spark-plug|09482M00551|78|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Spark Plug|spark-plug|09482M00551|78|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Spark Plug|spark-plug|09482M00651|552|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Spark Plug|spark-plug|09482M00651|552|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Spark Plug|spark-plug|09482M00651|552|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Spark Plug|spark-plug|09482M00651|552|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Cabin Filter|cabin-filter|95850M79M00|378|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Cabin Filter|cabin-filter|95850M79M00|378|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Cabin Filter|cabin-filter|95850M79M00|378|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Cabin Filter|cabin-filter|95850M79M00|378|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Cabin Filter|cabin-filter|95850M79M00|378|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Cabin Filter|cabin-filter|990J0M82P50-010|625|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Cabin Filter|cabin-filter|990J0M82P50-010|625|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Cabin Filter|cabin-filter|990J0M82P50-010|625|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Cabin Filter|cabin-filter|990J0M82P50-010|625|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Cabin Filter|cabin-filter|990J0M82P50-010|625|INR|Vira Maruti service price list
+Maruti Suzuki|Alto K10|Cabin Filter|cabin-filter|95850M66RC0|199|INR|Vira Maruti service price list
+Maruti Suzuki|Ignis|Cabin Filter|cabin-filter|95850M66RC0|199|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Cabin Filter|cabin-filter|95850M66RC0|199|INR|Vira Maruti service price list
+Maruti Suzuki|Alto K10|Cabin Filter|cabin-filter|990J069RB0|193|INR|Vira Maruti service price list
+Maruti Suzuki|Ignis|Cabin Filter|cabin-filter|990J069RB0|193|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Cabin Filter|cabin-filter|990J069RB0|193|INR|Vira Maruti service price list
+Maruti Suzuki|Jimny|Cabin Filter|cabin-filter|990J069RB0|193|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Cabin Filter|cabin-filter|990J0M83K50-010|500|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Cabin Filter|cabin-filter|95861M74L00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Cabin Filter|cabin-filter|95861M74L00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Fronx|Cabin Filter|cabin-filter|95861M74L00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Cabin Filter|cabin-filter|95861M74L00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Cabin Filter|cabin-filter|95861M74L00|315|INR|Vira Maruti service price list
+Maruti Suzuki|Alto 800|Cabin Filter|cabin-filter|990J0M67L50-010|341|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Cabin Filter|cabin-filter|990J0M67L50-010|341|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|Fronx|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|XL6|Cabin Filter|cabin-filter|95850M68P00|447|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Cabin Filter|cabin-filter|95850M55R00|357|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Cabin Filter|cabin-filter|95850M55R00|357|INR|Vira Maruti service price list
+Maruti Suzuki|Fronx|Cabin Filter|cabin-filter|95850M55R00|357|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Cabin Filter|cabin-filter|95850M55R00|357|INR|Vira Maruti service price list
+Maruti Suzuki|XL6|Cabin Filter|cabin-filter|95850M55R00|357|INR|Vira Maruti service price list
+Maruti Suzuki|Brezza|Brake Pads|-|55810M65M00|2765|INR|Vira Maruti service price list
+Maruti Suzuki|Grand Vitara|Brake Pads|-|55810M65M00|2765|INR|Vira Maruti service price list
+Maruti Suzuki|S-Cross|Brake Pads|-|55810M65M00|2765|INR|Vira Maruti service price list
+Maruti Suzuki|SX4|Brake Pads|-|55810M65M00|2765|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Brake Pads|-|55810M78T00|1442|INR|Vira Maruti service price list
+Maruti Suzuki|Ciaz|Brake Pads|-|55810M75J63|2350|INR|Vira Maruti service price list
+Maruti Suzuki|Ertiga|Brake Pads|-|55810M72R01|3350|INR|Vira Maruti service price list
+Maruti Suzuki|XL6|Brake Pads|-|55810M72R01|3350|INR|Vira Maruti service price list
+Maruti Suzuki|Ritz|Brake Pads|-|55810M75J30|1730|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Brake Pads|-|55810M75J30|1730|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Brake Pads|-|55810M75J30|1730|INR|Vira Maruti service price list
+Maruti Suzuki|Alto|Brake Pads|-|55210M79G10|980|INR|Vira Maruti service price list
+Maruti Suzuki|Celerio|Brake Pads|-|55210M79G10|980|INR|Vira Maruti service price list
+Maruti Suzuki|WagonR|Brake Pads|-|55210M79G10|980|INR|Vira Maruti service price list
+Maruti Suzuki|Zen Estilo|Brake Pads|-|55210M79G10|980|INR|Vira Maruti service price list
+Maruti Suzuki|Baleno|Brake Pads|-|55810M50S00|2165|INR|Vira Maruti service price list
+Maruti Suzuki|Fronx|Brake Pads|-|55810M50S00|2165|INR|Vira Maruti service price list
+Maruti Suzuki|Swift|Brake Pads|-|55810M50S00|2165|INR|Vira Maruti service price list
+Maruti Suzuki|Dzire|Brake Pads|-|55810M50S00|2165|INR|Vira Maruti service price list
+Maruti Suzuki|Eeco|Brake Pads|-|55810M78L00|1115|INR|Vira Maruti service price list

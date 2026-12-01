@@ -107,6 +107,12 @@ export function partsNeeded(v: Vehicle): PartNeed[] {
   return out;
 }
 
+/** True when this kind of part (a need key such as "spark-plug") is used by this car. Unknown keys count as used. */
+export function needApplies(key: string, v: Vehicle): boolean {
+  const rule = RULES.find(r => r.need.key === key);
+  return rule ? rule.applies(v) : true;
+}
+
 /**
  * Why a kind of part does not apply to this car, or null when it does (or when we cannot tell).
  * Lets the search say "an electric car has no oil filter" instead of "not found".
