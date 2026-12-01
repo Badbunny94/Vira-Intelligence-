@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { partsDatabase } from '../data/partsDatabase';
 import type { Vehicle } from '../data/partsDatabase';
 import { searchCatalog, describeInterpretation } from './engine';
-import { partsNeeded } from '../data/partNeeds';
-import { buildCatalog, catalog, CATALOG_STATS } from '../data/catalog';
+import { partsNeeded, ALL_PART_NEEDS } from '../data/partNeeds';
+import { buildCatalog, catalog, CATALOG_STATS, withListings } from '../data/catalog';
+import { PART_LISTINGS } from '../data/partListings.generated';
+import type { PartListing } from '../data/partListings.generated';
 import { VEHICLE_ROWS } from '../data/vehicleCatalog.generated';
 import type { VehicleRow } from '../data/vehicleCatalog.generated';
 
@@ -488,8 +490,9 @@ describe('the merged catalogue', () => {
 
   it('reports statistics that match the data', () => {
     expect(CATALOG_STATS.vehicles).toBe(catalog.length);
-    expect(CATALOG_STATS.withParts).toBe(partsDatabase.length);
-    expect(CATALOG_STATS.parts).toBe(partsDatabase.reduce((n, v) => n + v.parts.length, 0));
+    expect(CATALOG_STATS.withParts).toBe(catalog.filter(v => v.parts.length > 0).length);
+    expect(CATALOG_STATS.withParts).toBeGreaterThanOrEqual(partsDatabase.length);
+    expect(CATALOG_STATS.parts).toBe(catalog.reduce((n, v) => n + v.parts.length, 0));
   });
 
   it('finds a generated car by brand, model, year and engine', () => {
@@ -593,10 +596,100 @@ describe('generated vehicle data', () => {
     }
   });
 
-  it('carries no part numbers or prices', () => {
-    for (const v of catalog) {
+  it('the vehicle list itself carries no part numbers or prices', () => {
+    for (const v of buildCatalog(partsDatabase, VEHICLE_ROWS)) {
       if (partsDatabase.some(c => c.id === v.id)) continue;
       expect(v.parts, v.id).toHaveLength(0);
     }
+  });
+
+  it('every part on a non-curated vehicle comes from a named source', () => {
+    for (const v of catalog) {
+      if (partsDatabase.some(c => c.id === v.id)) continue;
+      for (const p of v.parts) {
+        expect(p.source, `${v.id} ${p.part_name}`).toBeTruthy();
+        expect(p.oem_part_number, `${v.id} ${p.part_name}`).toMatch(/^[A-Z0-9][A-Z0-9-]{5,23}$/);
+        expect(p.price_inr, `${v.id} ${p.part_name}`).toBeGreaterThan(0);
+        expect(p.note, `${v.id} ${p.part_name}`).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe('sourced part listings', () => {
+  const kinds = new Set([...ALL_PART_NEEDS.map(n => n.key), '-']);
+  const modelsInCatalogue = new Set(catalog.map(v => `${v.brand}|${v.model}`));
+
+  it('every listing is well formed, has a source and names a real model', () => {
+    expect(PART_LISTINGS.length).toBeGreaterThan(0);
+    for (const [brand, model, part, kind, oem, price, source] of PART_LISTINGS) {
+      const id = `${brand} ${model} ${oem}`;
+      expect(modelsInCatalogue.has(`${brand}|${model}`), id).toBe(true);
+      expect(part, id).toBeTruthy();
+      expect(kinds.has(kind), id).toBe(true);
+      expect(oem, id).toMatch(/^[A-Z0-9][A-Z0-9-]{5,23}$/);
+      expect(price, id).toBeGreaterThan(0);
+      expect(source.length, id).toBeGreaterThan(7);
+    }
+  });
+
+  const base: Vehicle = {
+    id: 'x', brand: 'Maruti Suzuki', model: 'Swift', series: 's', engine_family: 'e', engine_cc: '1197 cc',
+    model_years: '2012–2018', fuel_type: 'Petrol', transmission_type: 'MT', power: '', torque: '', parts: [],
+  };
+  const diesel: Vehicle = { ...base, id: 'd', fuel_type: 'Diesel', engine_cc: '1248 cc' };
+  const ev: Vehicle = { ...base, id: 'ev', fuel_type: 'Electric', transmission_type: 'EV', engine_cc: 'Electric' };
+  const listings: PartListing[] = [
+    ['Maruti Suzuki', 'Swift', 'Spark Plug', 'spark-plug', 'ZZ12345678', 100, 'Test price list'],
+    ['Maruti Suzuki', 'Swift', 'Oil Filter', 'oil-filter', 'ZZ87654321', 90, 'Test price list'],
+    ['Maruti Suzuki', 'Swift', 'Brake Pads', '-', 'ZZ11112222', 800, 'Test price list'],
+  ];
+
+  it('adds the listed parts with their source and a model-level caveat', () => {
+    const [v] = withListings([base], listings);
+    expect(v.parts.map(p => p.oem_part_number).sort()).toEqual(['ZZ11112222', 'ZZ12345678', 'ZZ87654321']);
+    const p = v.parts.find(x => x.oem_part_number === 'ZZ12345678')!;
+    expect(p.price_inr).toBe(100);
+    expect(p.source).toBe('Test price list');
+    expect(p.note).toMatch(/year and engine are not stated/);
+    expect(base.parts).toHaveLength(0); // the input vehicle is never changed
+  });
+
+  it('does not put a spark plug on a diesel or an engine part on an electric car', () => {
+    const [d, e] = withListings([diesel, ev], listings);
+    expect(d.parts.map(p => p.part_name).sort()).toEqual(['Brake Pads', 'Oil Filter']);
+    expect(e.parts.map(p => p.part_name)).toEqual(['Brake Pads']);
+  });
+
+  it('keeps the curated number and does not list the same OEM twice', () => {
+    const curated: Vehicle = { ...base, parts: [{ part_name: 'Oil Filter', oem_part_number: 'ZZ-8765 4321'.replace(/[^A-Z0-9]/g, ''), price_inr: 120 }] };
+    const [v] = withListings([curated], listings);
+    const oil = v.parts.filter(p => p.oem_part_number === 'ZZ87654321');
+    expect(oil).toHaveLength(1);
+    expect(oil[0].price_inr).toBe(120);
+  });
+
+  it('leaves other models and brands alone', () => {
+    const other: Vehicle = { ...base, id: 'o', model: 'Baleno' };
+    const [o] = withListings([other], listings);
+    expect(o.parts).toHaveLength(0);
+  });
+
+  it('finds a real Maruti part by its OEM number and shows its price and source', () => {
+    const out = searchCatalog(catalog, '16510M65L10');
+    expect(out.results.length).toBeGreaterThan(5);
+    expect(out.results.some(r => r.vehicle.model === 'Alto')).toBe(true);
+    for (const r of out.results) {
+      const part = r.vehicle.parts.find(p => p.oem_part_number === '16510M65L10')!;
+      expect(part, r.vehicle.id).toBeTruthy();
+      expect(part.price_inr).toBeGreaterThan(0);
+    }
+    // the ones that came from the price list say so
+    expect(out.results.some(r => r.vehicle.parts.some(p => p.oem_part_number === '16510M65L10' && p.source))).toBe(true);
+  });
+
+  it('a diesel Dzire still gets no spark plug', () => {
+    const out = searchCatalog(catalog, 'dzire diesel spark plug');
+    expect(out.status).toBe('none');
   });
 });
