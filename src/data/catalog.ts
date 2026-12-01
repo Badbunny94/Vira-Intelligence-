@@ -40,12 +40,33 @@ function coveredBy(row: VehicleRow, curated: readonly Vehicle[]): boolean {
   });
 }
 
+/** Engine size in litres as the sources write it: 2494 cc is "2.5". */
+const litresOf = (v: Vehicle) => {
+  const cc = ccOf(v);
+  return cc > 0 ? (Math.round(cc / 100) / 10).toFixed(1) : '';
+};
+
+/** True when a listing's stated years, engine size and fuel agree with this vehicle. No stated fit means the model only. */
+function fits(l: PartListing, v: Vehicle): boolean {
+  const [, , , , , , , yearFrom, yearTo, litres, fuel] = l;
+  if (yearFrom > 0) {
+    const [vs, ve] = years(v);
+    const overlap = Math.min(ve, yearTo) - Math.max(vs, yearFrom) + 1;
+    if (overlap < Math.min(2, ve - vs + 1)) return false;
+  }
+  if (litres && !litres.split('/').includes(litresOf(v))) return false;
+  if (fuel && !fuel.split('/').includes(v.fuel_type)) return false;
+  return true;
+}
+
 /**
- * Adds real, sourced part numbers and prices to every vehicle of the listed model.
+ * Adds real, sourced part numbers (and prices, where the source gave one) to the vehicles they fit.
  *
- * Source lists usually name the model only, not the year or engine, so each part carries a note
- * saying so. A part is skipped when the car does not use that kind of part (no spark plug on a
- * diesel) or when the vehicle already lists that same OEM number (the curated entry wins).
+ * A listing that states years, engine size or fuel only attaches to vehicles that agree with all of
+ * them. A listing that names the model only attaches to every vehicle of that model, with a note
+ * saying the year and engine are not stated. A part is skipped when the car does not use that kind
+ * of part (no spark plug on a diesel) or when the vehicle already lists that same OEM number
+ * (the curated entry wins).
  */
 export function withListings(vehicles: Vehicle[], listings: ReadonlyArray<PartListing>): Vehicle[] {
   const byModel = new Map<string, PartListing[]>();
@@ -58,16 +79,20 @@ export function withListings(vehicles: Vehicle[], listings: ReadonlyArray<PartLi
     if (!found) return v;
     const have = new Set(v.parts.map(p => compact(p.oem_part_number).toUpperCase()));
     const added: VehiclePart[] = [];
-    for (const [, model, part, kind, oem, price, source] of found) {
+    for (const l of found) {
+      const [, model, part, kind, oem, price, source, , , , , fit] = l;
       if (kind !== '-' && !needApplies(kind, v)) continue;
-      if (have.has(oem)) continue;
-      have.add(oem);
+      if (have.has(oem.replace(/[^A-Z0-9]/gi, '').toUpperCase())) continue;
+      if (!fits(l, v)) continue;
+      have.add(oem.replace(/[^A-Z0-9]/gi, '').toUpperCase());
       added.push({
         part_name: part,
         oem_part_number: oem,
         price_inr: price,
         source,
-        note: `Listed for the ${model} only. The year and engine are not stated, so confirm the fit with the VIN.`,
+        note: fit
+          ? `Fit as the source states it: ${fit}. Confirm with the VIN.`
+          : `Listed for the ${model} only. The year and engine are not stated, so confirm the fit with the VIN.`,
       });
     }
     return added.length ? { ...v, parts: [...v.parts, ...added] } : v;

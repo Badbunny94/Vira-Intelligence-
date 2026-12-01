@@ -35,7 +35,7 @@ function PartCard({ part, hit, elsewhere = false, note }: { part: VehiclePart; h
       )}
       <div className="flex justify-between gap-3">
         <h4 className="text-xs font-bold text-white uppercase">{part.part_name}</h4>
-        {!notAdded && <span className="text-rose-500 font-mono text-xs shrink-0">₹{part.price_inr.toLocaleString()}</span>}
+        {!notAdded && part.price_inr > 0 && <span className="text-rose-500 font-mono text-xs shrink-0">₹{part.price_inr.toLocaleString()}</span>}
       </div>
       {notAdded ? (
         <p className="text-[10px] text-zinc-500 font-mono">Part number not added yet</p>
@@ -51,6 +51,7 @@ function PartCard({ part, hit, elsewhere = false, note }: { part: VehiclePart; h
           </button>
         </div>
       )}
+      {!notAdded && part.price_inr === 0 && <p className="text-[10px] text-zinc-500 font-mono">Price not listed</p>}
       {!notAdded && part.note && <p className="text-[10px] text-amber-300/80 leading-snug">{part.note}</p>}
       {!notAdded && part.source && <p className="text-[10px] text-zinc-600 font-mono leading-snug">Source: {part.source}</p>}
       {hit && hit.reasons.length > 0 && <p className="text-[10px] text-zinc-400 leading-snug">{hit.reasons.join(' · ')}</p>}
