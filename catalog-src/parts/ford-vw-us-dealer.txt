@@ -1,0 +1,21 @@
+# OEM oil filter numbers with the years and engine size the source says each fits.
+# Source: US dealer parts sites (fordpartsgiant.com, vwpartsgiant.com), read 2026-12-03. They describe US-market cars.
+# Prices are left out on purpose (see toyota-kia-us-dealer.txt). Oil filter housings, assemblies and particulate filters on those pages are not included.
+# Format: Brand|Model|Part|Kind|PartNo|Price|Currency|Source|Years|Litres|Fuel|FitNote
+# Fuel is Petrol only: these lines are gasoline engines.
+Ford|Mustang|Oil Filter|oil-filter|AA5Z-6714-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2011-2025|2.3/3.7/5.0/5.2|Petrol|2011-2025 Ford Mustang, 4 cyl 2.3L, 6 cyl 3.7L, 8 cyl 5.0L, 8 cyl 5.2L (US market)
+Ford|Mustang|Oil Filter|oil-filter|BE8Z-6731-AB|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2015-2023|2.3/5.0/5.2|Petrol|2015-2023 Ford Mustang, 4 cyl 2.3L, 8 cyl 5.0L, 8 cyl 5.2L (US market)
+Ford|Mustang|Oil Filter|oil-filter|MU2Z-6731-B|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2017-2022|2.3/5.0/5.2|Petrol|2017-2022 Ford Mustang, 4 cyl 2.3L, 8 cyl 5.0L, 8 cyl 5.2L (US market)
+Ford|Mustang|Oil Filter|oil-filter|NU2Z-6731-F|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2024-2025|2.3/5.0|Petrol|2024-2025 Ford Mustang, 4 cyl 2.3L, 8 cyl 5.0L (US market)
+Ford|Mustang|Oil Filter|oil-filter|F1AZ-6731-BD|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|1996-2014|4.0/4.6/5.4/5.8|Petrol|1996-2014 Ford Mustang, 6 cyl 4.0L, 8 cyl 4.6L, 8 cyl 5.4L, 8 cyl 5.8L (US market)
+Ford|F-150|Oil Filter|oil-filter|AA5Z-6714-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2011-2025|2.7/3.3/3.5/3.7/5.0/5.2|Petrol|2011-2025 Ford F-150, 6 cyl 2.7L, 3.3L, 3.5L, 3.7L; 8 cyl 5.0L, 5.2L (US market)
+Ford|F-150|Oil Filter|oil-filter|KU2Z-6731-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2015-2025|2.7/3.3/3.5/5.0|Petrol|2015-2025 Ford F-150, 6 cyl 2.7L, 3.3L, 3.5L; 8 cyl 5.0L (US market)
+Ford|F-150|Oil Filter|oil-filter|FT4Z-6731-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2015-2019|2.7|Petrol|2015-2019 Ford F-150, 6 cyl 2.7L (US market)
+Ford|F-150|Oil Filter|oil-filter|JL3Z-6731-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2018-2021|2.7/3.3/3.5/5.0|Petrol|2018-2021 Ford F-150, 6 cyl 2.7L, 3.3L, 3.5L; 8 cyl 5.0L (US market)
+Ford|Explorer|Oil Filter|oil-filter|AA5Z-6714-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2011-2023|2.3/3.0/3.3/3.5/3.7|Petrol|2011-2023 Ford Explorer, 4 cyl 2.3L; 6 cyl 3.0L, 3.3L, 3.5L, 3.7L (US market)
+Ford|Explorer|Oil Filter|oil-filter|BE8Z-6731-AB|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2012-2024|2.0/2.3/3.0/3.3|Petrol|2012-2024 Ford Explorer, 4 cyl 2.0L, 4 cyl 2.3L, 6 cyl 3.0L, 6 cyl 3.3L (US market)
+Ford|Explorer|Oil Filter|oil-filter|KU2Z-6731-A|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2020-2025|2.3/3.0/3.3|Petrol|2020-2025 Ford Explorer, 4 cyl 2.3L, 6 cyl 3.0L, 6 cyl 3.3L (US market)
+Ford|Explorer|Oil Filter|oil-filter|NU2Z-6731-F|-|-|fordpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2024-2025|2.3/3.0|Petrol|2024-2025 Ford Explorer, 4 cyl 2.3L, 6 cyl 3.0L (US market)
+Volkswagen|Golf|Oil Filter|oil-filter|04E-115-561-T|-|-|vwpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2019-2021|1.4|Petrol|2019-2021 Volkswagen Golf, 4 cyl 1.4L gas (US market)
+Volkswagen|Jetta|Oil Filter|oil-filter|04E-115-561-T|-|-|vwpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2013-2021|1.4|Petrol|2013-2021 Volkswagen Jetta, 4 cyl 1.4L gas (hybrid also listed) (US market)
+Volkswagen|Jetta|Oil Filter|oil-filter|06D-115-562|-|-|vwpartsgiant.com (US dealer parts catalogue), read 2026-12-03|2005-2014|2.0/2.5|Petrol|2005-2014 Volkswagen Jetta, 4 cyl 2.0L gas, 5 cyl 2.5L gas (US market)

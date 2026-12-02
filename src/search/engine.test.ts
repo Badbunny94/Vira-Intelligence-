@@ -609,7 +609,7 @@ describe('generated vehicle data', () => {
       for (const p of v.parts) {
         expect(p.source, `${v.id} ${p.part_name}`).toBeTruthy();
         expect(p.oem_part_number, `${v.id} ${p.part_name}`).toMatch(/^[A-Z0-9][A-Z0-9-]{5,23}$/);
-        expect(p.price_inr, `${v.id} ${p.part_name}`).toBeGreaterThan(0);
+        expect(p.price_inr, `${v.id} ${p.part_name}`).toBeGreaterThanOrEqual(0);
         expect(p.note, `${v.id} ${p.part_name}`).toBeTruthy();
       }
     }
@@ -628,8 +628,22 @@ describe('sourced part listings', () => {
       expect(part, id).toBeTruthy();
       expect(kinds.has(kind), id).toBe(true);
       expect(oem, id).toMatch(/^[A-Z0-9][A-Z0-9-]{5,23}$/);
-      expect(price, id).toBeGreaterThan(0);
+      expect(price, id).toBeGreaterThanOrEqual(0);
       expect(source.length, id).toBeGreaterThan(7);
+    }
+  });
+
+  it('a listing that states a fit states all of it, and every listing matches at least one car', () => {
+    for (const l of PART_LISTINGS) {
+      const [brand, model, , , oem, , , yearFrom, yearTo, litres, , fit] = l;
+      const id = `${brand} ${model} ${oem}`;
+      if (yearFrom > 0) {
+        expect(yearTo, id).toBeGreaterThanOrEqual(yearFrom);
+        expect(fit, id).toBeTruthy();
+      }
+      if (litres) expect(litres.split('/').every(x => /^\d\.\d$/.test(x)), id).toBe(true);
+      const attached = catalog.some(v => v.brand === brand && v.model === model && v.parts.some(p => p.oem_part_number === oem));
+      expect(attached, `${id} attaches to no car in the catalogue`).toBe(true);
     }
   });
 
@@ -640,9 +654,9 @@ describe('sourced part listings', () => {
   const diesel: Vehicle = { ...base, id: 'd', fuel_type: 'Diesel', engine_cc: '1248 cc' };
   const ev: Vehicle = { ...base, id: 'ev', fuel_type: 'Electric', transmission_type: 'EV', engine_cc: 'Electric' };
   const listings: PartListing[] = [
-    ['Maruti Suzuki', 'Swift', 'Spark Plug', 'spark-plug', 'ZZ12345678', 100, 'Test price list'],
-    ['Maruti Suzuki', 'Swift', 'Oil Filter', 'oil-filter', 'ZZ87654321', 90, 'Test price list'],
-    ['Maruti Suzuki', 'Swift', 'Brake Pads', '-', 'ZZ11112222', 800, 'Test price list'],
+    ['Maruti Suzuki', 'Swift', 'Spark Plug', 'spark-plug', 'ZZ12345678', 100, 'Test price list', 0, 0, '', '', ''],
+    ['Maruti Suzuki', 'Swift', 'Oil Filter', 'oil-filter', 'ZZ87654321', 90, 'Test price list', 0, 0, '', '', ''],
+    ['Maruti Suzuki', 'Swift', 'Brake Pads', '-', 'ZZ11112222', 800, 'Test price list', 0, 0, '', '', ''],
   ];
 
   it('adds the listed parts with their source and a model-level caveat', () => {
@@ -686,6 +700,48 @@ describe('sourced part listings', () => {
     }
     // the ones that came from the price list say so
     expect(out.results.some(r => r.vehicle.parts.some(p => p.oem_part_number === '16510M65L10' && p.source))).toBe(true);
+  });
+
+  describe('listings that state years, engine size and fuel', () => {
+    const car = (id: string, y: string, cc: string, fuel: Vehicle['fuel_type']): Vehicle =>
+      ({ ...base, id, model: 'Camry', brand: 'Toyota', model_years: y, engine_cc: cc, fuel_type: fuel });
+    const fit: PartListing[] = [
+      ['Toyota', 'Camry', 'Oil Filter', 'oil-filter', 'ZZ-FIT-0001', 0, 'Test source', 2018, 2024, '2.5/3.5', 'Petrol', '2018-2024 Camry, 4 cyl 2.5L, 6 cyl 3.5L (US market)'],
+    ];
+    const has = (v: Vehicle) => v.parts.some(p => p.oem_part_number === 'ZZ-FIT-0001');
+
+    it('attaches only to cars that agree on years, engine size and fuel', () => {
+      const cars = [
+        car('ok', '2018–2024', '2487 cc', 'Petrol'),      // 2.5L, inside the years
+        car('ok35', '2017–2024', '3456 cc', 'Petrol'),    // 3.5L, years overlap
+        car('old', '2006–2011', '2362 cc', 'Petrol'),     // years do not overlap
+        car('size', '2018–2024', '1798 cc', 'Petrol'),    // 1.8L is not listed
+        car('diesel', '2018–2024', '2487 cc', 'Diesel'),  // fuel differs
+      ];
+      const out = withListings(cars, fit);
+      expect(out.filter(has).map(v => v.id)).toEqual(['ok', 'ok35']);
+    });
+
+    it('shows the source wording, no price, and keeps price at zero', () => {
+      const [v] = withListings([car('ok', '2018–2024', '2487 cc', 'Petrol')], fit);
+      const p = v.parts[0];
+      expect(p.price_inr).toBe(0);
+      expect(p.note).toContain('Fit as the source states it');
+      expect(p.note).toContain('2018-2024 Camry');
+      expect(p.source).toBe('Test source');
+    });
+
+    it('does not attach on a one-year overlap with a long-running car', () => {
+      const [v] = withListings([car('edge', '2011–2018', '2487 cc', 'Petrol')], fit);
+      expect(has(v)).toBe(false);
+    });
+  });
+
+  it('real catalogue: a 2019 Camry 2.5 petrol gets its filters, a diesel Toyota gets none from the US lists', () => {
+    const camry = catalog.find(v => v.brand === 'Toyota' && v.model === 'Camry' && v.fuel_type === 'Petrol' && v.engine_cc === '2487 cc')!;
+    expect(camry.parts.some(p => p.oem_part_number === '90915-10009' && p.part_name === 'Oil Filter')).toBe(true);
+    const fortuner = catalog.filter(v => v.brand === 'Toyota' && v.model === 'Fortuner');
+    for (const v of fortuner) expect(v.parts.filter(p => p.source?.includes('dealer parts catalogue')), v.id).toHaveLength(0);
   });
 
   it('a diesel Dzire still gets no spark plug', () => {
