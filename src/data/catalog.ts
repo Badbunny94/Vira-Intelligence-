@@ -68,23 +68,47 @@ function fits(l: PartListing, v: Vehicle): boolean {
  * of part (no spark plug on a diesel) or when the vehicle already lists that same OEM number
  * (the curated entry wins).
  */
+/**
+ * Brands that sell the same cars under another brand name. A model-only listing for the main brand
+ * also shows on the sister brand's cars of the same model, but only where the years overlap, and the
+ * note says it comes from the main brand's list. (Suzuki cars sold outside India are the same models
+ * as Maruti Suzuki's, and Maruti's price list is the only list we have for them.)
+ */
+const SISTER_BRANDS: Record<string, string> = { suzuki: 'Maruti Suzuki' };
+
 export function withListings(vehicles: Vehicle[], listings: ReadonlyArray<PartListing>): Vehicle[] {
   const byModel = new Map<string, PartListing[]>();
   for (const l of listings) {
     const k = compact(l[0]) + '|' + compact(l[1]);
     (byModel.get(k) ?? byModel.set(k, []).get(k)!).push(l);
   }
+  // Year ranges of the main brand's cars, per model, to decide where a sister brand may borrow a listing.
+  const mainYears = new Map<string, Array<[number, number]>>();
+  for (const v of vehicles) {
+    const k = compact(v.brand) + '|' + compact(v.model);
+    if (byModel.has(k)) (mainYears.get(k) ?? mainYears.set(k, []).get(k)!).push(years(v));
+  }
+  const overlaps = (a: [number, number], b: [number, number]) =>
+    Math.min(a[1], b[1]) - Math.max(a[0], b[0]) + 1 >= Math.min(2, a[1] - a[0] + 1);
+
   return vehicles.map(v => {
-    const found = byModel.get(compact(v.brand) + '|' + compact(v.model));
-    if (!found) return v;
+    const own = byModel.get(compact(v.brand) + '|' + compact(v.model)) ?? [];
+    const mainBrand = SISTER_BRANDS[compact(v.brand)];
+    const mainKey = mainBrand ? compact(mainBrand) + '|' + compact(v.model) : '';
+    const borrowed =
+      mainKey && (mainYears.get(mainKey) ?? []).some(r => overlaps(years(v), r))
+        ? (byModel.get(mainKey) ?? []).filter(l => l[7] === 0) // model-only listings, never year/engine-specific ones
+        : [];
+    if (!own.length && !borrowed.length) return v;
     const have = new Set(v.parts.map(p => compact(p.oem_part_number).toUpperCase()));
     const added: VehiclePart[] = [];
-    for (const l of found) {
+    for (const l of [...own, ...borrowed]) {
       const [, model, part, kind, oem, price, source, , , , , fit] = l;
       if (kind !== '-' && !needApplies(kind, v)) continue;
       if (have.has(oem.replace(/[^A-Z0-9]/gi, '').toUpperCase())) continue;
       if (!fits(l, v)) continue;
       have.add(oem.replace(/[^A-Z0-9]/gi, '').toUpperCase());
+      const fromSister = !own.includes(l);
       added.push({
         part_name: part,
         oem_part_number: oem,
@@ -92,7 +116,9 @@ export function withListings(vehicles: Vehicle[], listings: ReadonlyArray<PartLi
         source,
         note: fit
           ? `Fit as the source states it: ${fit}. Confirm with the VIN.`
-          : `Listed for the ${model} only. The year and engine are not stated, so confirm the fit with the VIN.`,
+          : fromSister
+            ? `Listed for the ${mainBrand} ${model} (India) only. This is the ${v.brand} ${v.model} sold in other markets, so the engine and fit may differ. Confirm with the VIN.`
+            : `Listed for the ${model} only. The year and engine are not stated, so confirm the fit with the VIN.`,
       });
     }
     return added.length ? { ...v, parts: [...v.parts, ...added] } : v;

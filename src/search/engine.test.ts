@@ -683,6 +683,44 @@ describe('sourced part listings', () => {
     expect(oil[0].price_inr).toBe(120);
   });
 
+  describe('sister brands (Suzuki borrows the Maruti Suzuki list)', () => {
+    const maruti = (model: string, y: string): Vehicle => ({ ...base, id: 'm' + model + y, model, model_years: y });
+    const suzuki = (model: string, y: string): Vehicle => ({ ...base, id: 's' + model + y, brand: 'Suzuki', model, model_years: y });
+    const has = (v: Vehicle, oem: string) => v.parts.some(p => p.oem_part_number === oem);
+
+    it('shows a model-only Maruti listing on the Suzuki car of the same model, with an honest note', () => {
+      const [, s] = withListings([maruti('Swift', '2018–2024'), suzuki('Swift', '2017–2026')], listings);
+      expect(has(s, 'ZZ87654321')).toBe(true);
+      const p = s.parts.find(x => x.oem_part_number === 'ZZ87654321')!;
+      expect(p.price_inr).toBe(90);
+      expect(p.note).toContain('Maruti Suzuki Swift (India)');
+      expect(p.note).toContain('may differ');
+    });
+
+    it('does not borrow when the years do not overlap any Maruti car of that model', () => {
+      const [, s] = withListings([maruti('Swift', '2018–2024'), suzuki('Swift', '2006–2010')], listings);
+      expect(s.parts).toHaveLength(0);
+    });
+
+    it('does not borrow for a model the Maruti list does not cover, nor for year/engine-specific listings', () => {
+      const fitOnly: PartListing[] = [
+        ['Maruti Suzuki', 'Swift', 'Oil Filter', 'oil-filter', 'ZZ-FIT-0002', 0, 'Test source', 2018, 2024, '1.2', 'Petrol', 'fit text'],
+      ];
+      const [, s1] = withListings([maruti('Swift', '2018–2024'), suzuki('Swift', '2018–2024')], fitOnly);
+      expect(s1.parts).toHaveLength(0);
+      const [, s2] = withListings([maruti('Swift', '2018–2024'), suzuki('Kizashi', '2018–2024')], listings);
+      expect(s2.parts).toHaveLength(0);
+    });
+  });
+
+  it('real catalogue: the Suzuki Ignis shows the owner list air filter with its price', () => {
+    const ignis = catalog.find(v => v.brand === 'Suzuki' && v.model === 'Ignis')!;
+    const p = ignis.parts.find(x => x.oem_part_number === '13780M68P01')!;
+    expect(p).toBeTruthy();
+    expect(p.price_inr).toBe(310);
+    expect(p.source).toContain('price list');
+  });
+
   it('leaves other models and brands alone', () => {
     const other: Vehicle = { ...base, id: 'o', model: 'Baleno' };
     const [o] = withListings([other], listings);
