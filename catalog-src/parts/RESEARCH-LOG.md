@@ -23,7 +23,7 @@ Update it whenever a batch is added.
 | Source | Brands | Status | Notes |
 |---|---|---|---|
 | Vira Maruti service price list (supplied by the owner) | Maruti Suzuki, Suzuki | Used | 154 rows with INR prices. Suzuki borrows the Maruti list where years overlap. |
-| toyotapartsdeal.com | Toyota | Used | Oil and air filters, years and litres stated. No prices. |
+| toyotapartsdeal.com | Toyota | Used | Oil and air filters, years and litres stated. No prices. Camry, Corolla, RAV4, Highlander, Tacoma, Tundra, Sienna, Land Cruiser, Prius, Sequoia done. URL form `oem-toyota-<model>-oil_filter.html` and `-air_filter.html`. |
 | kiapartsnow.com | Kia | Used | Oil and air filters. No prices. |
 | nissanpartsdeal.com | Nissan | Used | Oil and air filters. No prices. |
 | subarupartsdeal.com | Subaru | Used | Oil and air filters. No prices. |
@@ -43,14 +43,14 @@ Update it whenever a batch is added.
 
 ## Coverage (cars that show at least one sourced part number)
 
-Measured 2026-12-03 after the Mopar batch. 2,556 cars, 63 brands, 354 sourced listings.
+Measured 2026-12-03 after the Mopar and second Toyota batches. 2,573 cars, 63 brands, 395 sourced listings.
 
 | Brand | Cars with parts | Cars in catalogue |
 |---|---|---|
 | Maruti Suzuki | 82 | 92 |
+| Toyota | 50 | 125 |
 | Ford | 22 | 124 |
 | Kia | 20 | 79 |
-| Toyota | 19 | 108 |
 | Suzuki | 18 | 31 |
 | Jeep | 17 | 33 |
 | Subaru | 16 | 47 |
@@ -61,6 +61,13 @@ Measured 2026-12-03 after the Mopar batch. 2,556 cars, 63 brands, 354 sourced li
 | Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
 
 38 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
+
+## Matching notes
+
+- A source row is dropped, not forced, when no car in the catalogue matches its years, engine size and fuel. The fix is a vehicle row (older generations were added for Tacoma, Tundra, Sienna, Land Cruiser and Prius), never a looser listing.
+- The source calls the 2022+ Tundra and 2023+ Sequoia V6 "3.5L". The catalogue lists the same engine as 3.4L (3,445 cc). Those rows match on 3.4 or 3.5 and the card shows the source's wording.
+- Hybrid-only cars (Prius, Sienna 2021+, Sequoia 2023+) carry `Hybrid` as the fuel. Other rows say `Petrol` and do not attach to hybrids.
+- 4Runner, Avalon and other US-only models are not in the catalogue yet, so their filters were not added.
 
 ## Next
 

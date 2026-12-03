@@ -107,3 +107,20 @@ Toyota|Sequoia|XK60|2008-2022|5.7L 3UR-FE V8|5663|Petrol|AT
 Toyota|Sequoia|XK80|2023-now|3.4L V35A-FTS V6 Twin Turbo Hybrid|3445|Hybrid|AT
 Toyota|bZ4X|1st gen|2022-now|Single motor 71 kWh|0|Electric|EV
 Toyota|bZ4X|1st gen|2022-now|Dual motor 71 kWh|0|Electric|EV
+Toyota|Tacoma|N100|1995-2004|2.4L 2RZ-FE|2438|Petrol|MT/AT
+Toyota|Tacoma|N100|1995-2004|2.7L 3RZ-FE|2693|Petrol|MT/AT
+Toyota|Tacoma|N100|1995-2004|3.4L 5VZ-FE V6|3378|Petrol|MT/AT
+Toyota|Tacoma|N200|2005-2015|2.7L 2TR-FE|2694|Petrol|MT/AT
+Toyota|Tacoma|N200|2005-2015|4.0L 1GR-FE V6|3956|Petrol|MT/AT
+Toyota|Tundra|XK30|2000-2004|3.4L 5VZ-FE V6|3378|Petrol|MT/AT
+Toyota|Tundra|XK30|2000-2006|4.7L 2UZ-FE V8|4664|Petrol|AT
+Toyota|Tundra|XK30|2005-2006|4.0L 1GR-FE V6|3956|Petrol|MT/AT
+Toyota|Tundra|XK50|2007-2021|4.0L 1GR-FE V6|3956|Petrol|AT
+Toyota|Tundra|XK50|2007-2009|4.7L 2UZ-FE V8|4664|Petrol|AT
+Toyota|Sienna|XL10|1998-2003|3.0L 1MZ-FE V6|2995|Petrol|AT
+Toyota|Sienna|XL20|2004-2006|3.3L 3MZ-FE V6|3310|Petrol|AT
+Toyota|Sienna|XL20|2007-2010|3.5L 2GR-FE V6|3456|Petrol|AT
+Toyota|Sienna|XL30|2011-2016|2.7L 1AR-FE|2672|Petrol|AT
+Toyota|Land Cruiser|J100|1998-2007|4.7L 2UZ-FE V8|4664|Petrol|AT
+Toyota|Prius|XW10|2001-2003|1.5L 1NZ-FXE Hybrid|1497|Hybrid|CVT
+Toyota|Prius|XW20|2004-2009|1.5L 1NZ-FXE Hybrid|1497|Hybrid|CVT
