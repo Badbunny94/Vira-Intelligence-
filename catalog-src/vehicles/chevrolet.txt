@@ -68,3 +68,43 @@ Chevrolet|Impala|10th gen|2014-2020|2.5L|2457|Petrol|AT
 Chevrolet|Impala|10th gen|2014-2020|3.6L V6|3564|Petrol|AT
 Chevrolet|Bolt EV|BEV1|2017-2023|Single motor 60 kWh|0|Electric|EV
 Chevrolet|Bolt EUV|BEV1|2022-2023|Single motor 65 kWh|0|Electric|EV
+Chevrolet|Malibu|5th gen|1997-2003|3.1L V6 L82|3135|Petrol|AT
+Chevrolet|Malibu|5th gen|1997-1999|2.4L Twin Cam LD9|2392|Petrol|AT
+Chevrolet|Malibu|6th gen|2004-2007|2.2L Ecotec|2198|Petrol|AT
+Chevrolet|Malibu|7th gen|2008-2012|2.4L Ecotec|2384|Petrol|AT
+Chevrolet|Malibu|7th gen|2008-2012|3.6L V6|3564|Petrol|AT
+Chevrolet|Malibu|8th gen|2013-2015|2.5L Ecotec|2457|Petrol|AT
+Chevrolet|Cruze|2nd gen|2017-2019|1.6L Diesel|1598|Diesel|MT/AT
+Chevrolet|Equinox|1st gen|2005-2009|3.4L V6|3350|Petrol|AT
+Chevrolet|Equinox|2nd gen|2010-2017|2.4L Ecotec|2384|Petrol|AT
+Chevrolet|Equinox|2nd gen|2010-2012|3.0L V6|2997|Petrol|AT
+Chevrolet|Equinox|2nd gen|2013-2017|3.6L V6|3564|Petrol|AT
+Chevrolet|Equinox|3rd gen|2018-2021|1.6L Diesel|1598|Diesel|AT
+Chevrolet|Camaro|4th gen|1993-1995|3.4L V6|3350|Petrol|MT/AT
+Chevrolet|Camaro|4th gen|1995-2002|3.8L V6|3791|Petrol|MT/AT
+Chevrolet|Camaro|4th gen|1993-1997|5.7L LT1 V8|5733|Petrol|MT/AT
+Chevrolet|Camaro|4th gen|1998-2002|5.7L LS1 V8|5665|Petrol|MT/AT
+Chevrolet|Camaro|5th gen Z/28|2014-2015|7.0L LS7 V8|7011|Petrol|MT
+Chevrolet|Tahoe|GMT800|2000-2006|4.8L Vortec V8|4806|Petrol|AT
+Chevrolet|Tahoe|GMT800|2000-2006|5.3L Vortec V8|5328|Petrol|AT
+Chevrolet|Tahoe|GMT900|2007-2014|5.3L Vortec V8|5327|Petrol|AT
+Chevrolet|Tahoe|GMT900|2007-2008|4.8L Vortec V8|4806|Petrol|AT
+Chevrolet|Suburban|GMT800|2000-2006|5.3L Vortec V8|5328|Petrol|AT
+Chevrolet|Suburban|GMT800|2001-2006|6.0L Vortec V8|5967|Petrol|AT
+Chevrolet|Suburban|GMT900|2007-2014|5.3L Vortec V8|5327|Petrol|AT
+Chevrolet|Suburban|GMT900|2007-2014|6.0L Vortec V8|5967|Petrol|AT
+Chevrolet|Traverse|1st gen|2009-2017|3.6L V6|3564|Petrol|AT
+Chevrolet|Colorado|1st gen|2004-2006|2.8L I4|2776|Petrol|MT/AT
+Chevrolet|Colorado|1st gen|2004-2006|3.5L I5|3460|Petrol|MT/AT
+Chevrolet|Colorado|1st gen|2007-2012|2.9L I4|2900|Petrol|MT/AT
+Chevrolet|Colorado|1st gen|2007-2012|3.7L I5|3653|Petrol|MT/AT
+Chevrolet|Colorado|3rd gen|2023-now|2.7L Turbo|2700|Petrol|AT
+Chevrolet|Silverado 1500|GMT800|1999-2006|4.3L Vortec V6|4294|Petrol|MT/AT
+Chevrolet|Silverado 1500|GMT800|1999-2006|4.8L Vortec V8|4806|Petrol|MT/AT
+Chevrolet|Silverado 1500|GMT800|1999-2006|5.3L Vortec V8|5328|Petrol|AT
+Chevrolet|Silverado 1500|GMT900|2007-2013|4.3L Vortec V6|4294|Petrol|MT/AT
+Chevrolet|Silverado 1500|GMT900|2007-2013|4.8L Vortec V8|4806|Petrol|AT
+Chevrolet|Silverado 1500|GMT900|2007-2013|5.3L Vortec V8|5327|Petrol|AT
+Chevrolet|Silverado 1500|GMT900|2009-2013|6.2L Vortec V8|6162|Petrol|AT
+Chevrolet|Blazer|2nd gen (US)|2019-2021|2.5L Ecotec|2457|Petrol|AT
+Chevrolet|Corvette|C5|1997-2004|5.7L LS1 V8|5665|Petrol|MT/AT
