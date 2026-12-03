@@ -1,0 +1,71 @@
+# Part-number research log
+
+This file is the memory of the parts research, so progress is never lost between sessions.
+Update it whenever a batch is added.
+
+## Rules (do not break these)
+
+1. **Never invent a part number or a price.** Every number in `catalog-src/parts/*.txt` must come from a named source, written on the row.
+2. **A price needs a trustworthy source in the right currency.** US dealer sites quoted different prices for the same part on different pages, so those rows carry no price. They show "Price not listed" in the app.
+3. **Fit is stated the way the source states it.** If the source gives years, litres and fuel, the row carries them. If it gives only the model, the app shows "Listed for the <model> only".
+4. Vehicle rows in `catalog-src/vehicles/*.txt` are written from general knowledge and are **not verified**. Part rows are the sourced data.
+5. Do not render `src/components/AIPartsAssistant.tsx` specs, `servicepartslist.xlsx`, `import.parts.ts` or `database.sqlite`. They hold unsourced or fabricated values.
+
+## How a batch is added
+
+1. Add rows to a file in `catalog-src/parts/`. Format: `Brand|Model|Part|Kind|PartNo|Price|Currency|Source[|Years|Litres|Fuel|FitNote]`. Price and Currency may both be `-`.
+2. `node scripts/parts/compile.mjs` validates the rows and writes `src/data/partListings.generated.ts`.
+3. Check that every row attaches to at least one car in the catalogue (a test enforces this).
+4. Run the tests and both type-checks, then open a PR.
+
+## Source status
+
+| Source | Brands | Status | Notes |
+|---|---|---|---|
+| Vira Maruti service price list (supplied by the owner) | Maruti Suzuki, Suzuki | Used | 154 rows with INR prices. Suzuki borrows the Maruti list where years overlap. |
+| toyotapartsdeal.com | Toyota | Used | Oil and air filters, years and litres stated. No prices. |
+| kiapartsnow.com | Kia | Used | Oil and air filters. No prices. |
+| nissanpartsdeal.com | Nissan | Used | Oil and air filters. No prices. |
+| subarupartsdeal.com | Subaru | Used | Oil and air filters. No prices. |
+| fordpartsgiant.com | Ford | Used | Oil filters (URL form `oem-ford-f_150-oil_filter.html`). |
+| vwpartsgiant.com | Volkswagen | Used | Oil filters (URL form `/oem-volkswagen-golf-oil_filter`, no `.html`). |
+| moparpartsgiant.com | Jeep, Dodge, Ram | Used | Oil filters (URL form `oem-jeep-grand_cherokee-oil_filter.html`). |
+| marutisuzuki.com single-part pages | Maruti Suzuki | Works | e.g. `/genuine-parts/oil-filter/16510m65l10`. Variant listing pages are JavaScript-rendered and come back empty. |
+| mazdapartsdeal.com | Mazda | Blocked | robots.txt refuses. |
+| m2all.com | Mahindra | Blocked | robots.txt refuses (official Mahindra store). |
+| gmpartsdirect.com | Chevrolet, GMC, Buick, Cadillac | Fails | Client error on every try. |
+| lexuspartsnow.com | Lexus | Fails | Client error. |
+| bmwpartsdeal.com | BMW | No engine data | Pages do not say which engine a filter fits, so no honest fit can be written. |
+| hondapartsnow.com | Honda | No displacement | Same problem. |
+| hyundaipartsdeal.com | Hyundai | No displacement | Same problem. |
+| cardekho | Many | Prices only | Prices without OEM numbers. Not usable alone. |
+| moglix | Many | Aftermarket | Aftermarket numbers, not OEM. Not mixed in. |
+
+## Coverage (cars that show at least one sourced part number)
+
+Measured 2026-12-03 after the Mopar batch. 2,556 cars, 63 brands, 354 sourced listings.
+
+| Brand | Cars with parts | Cars in catalogue |
+|---|---|---|
+| Maruti Suzuki | 82 | 92 |
+| Ford | 22 | 124 |
+| Kia | 20 | 79 |
+| Toyota | 19 | 108 |
+| Suzuki | 18 | 31 |
+| Jeep | 17 | 33 |
+| Subaru | 16 | 47 |
+| Dodge | 11 | 23 |
+| Nissan | 7 | 51 |
+| Ram | 6 | 10 |
+| Volkswagen | 5 | 91 |
+| Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
+
+38 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
+
+## Next
+
+- More part types on the working dealer sites: air filters, cabin filters, brake pads, spark plugs.
+- More models on those sites: Toyota Prius, Tacoma, Tundra, Sienna, Land Cruiser; Chrysler 300; Ford Escape and Focus; and so on.
+- Try other dealer-site domains for brands with no source: Audi, Infiniti, Mitsubishi, Volvo, Land Rover, Porsche, Mercedes-Benz.
+- INR prices for Tata, Mahindra, Hyundai and Honda need an Indian source that lists both the OEM number and the price. None found yet.
+- Maruti rows held back: ten Maruti Suzuki and thirteen Suzuki cars still have no part numbers (see `cover` output). The owner's price list does not cover them.

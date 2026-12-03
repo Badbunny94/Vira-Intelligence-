@@ -55,7 +55,7 @@ export function parseListings() {
         if (fuelF !== '-' && !fuelF.split('/').every(x => FUELS.includes(x))) return err('Fuel must be a fuel name, several joined by "/", or "-"');
         if (!fitNote || fitNote.length > 200) return err('FitNote is required and must be 200 characters or fewer');
       }
-      const key = [brand, model, oem].join('|');
+      const key = [brand, model, oem, yearsF].join('|'); // the same number may be listed for different year ranges
       if (seen.has(key)) return err(`duplicate of ${seen.get(key)}`);
       seen.set(key, where);
       rows.push({
