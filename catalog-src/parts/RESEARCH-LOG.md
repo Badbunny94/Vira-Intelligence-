@@ -27,8 +27,8 @@ Update it whenever a batch is added.
 | kiapartsnow.com | Kia | Used | Oil and air filters. No prices. Soul, Seltos, Optima, Rio, Stinger, K5 added. Page does not state cylinders. |
 | nissanpartsdeal.com | Nissan | Used | Oil and air filters. No prices. Pathfinder, Murano, Juke added. |
 | subarupartsdeal.com | Subaru | Used | Oil and air filters. No prices. WRX, Legacy, Crosstrek added. |
-| fordpartsgiant.com | Ford | Used | Oil filters (URL form `oem-ford-f_150-oil_filter.html`). |
-| vwpartsgiant.com | Volkswagen | Used | Oil filters (URL form `/oem-volkswagen-golf-oil_filter`, no `.html`). |
+| fordpartsgiant.com | Ford | Used | Oil filters (URL form `oem-ford-f_150-oil_filter.html`). F-150, Explorer, Mustang, Escape, Focus, Edge, Expedition, Ranger, Bronco, Fiesta done. |
+| vwpartsgiant.com | Volkswagen | Used | Oil filters (URL form `/oem-volkswagen-golf-oil_filter`, no `.html`). Golf, Jetta, Passat, Beetle, Touareg done. The Tiguan page fails to load (client error, with or without `.html`). |
 | moparpartsgiant.com | Jeep, Dodge, Ram | Used | Oil filters (URL form `oem-jeep-grand_cherokee-oil_filter.html`). |
 | marutisuzuki.com single-part pages | Maruti Suzuki | Works | e.g. `/genuine-parts/oil-filter/16510m65l10`. Variant listing pages are JavaScript-rendered and come back empty. |
 | mazdapartsdeal.com | Mazda | Blocked | robots.txt refuses. |
@@ -43,13 +43,13 @@ Update it whenever a batch is added.
 
 ## Coverage (cars that show at least one sourced part number)
 
-Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan and Subaru batches. 2,599 cars, 63 brands, 458 sourced listings.
+Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford and Volkswagen batches. 2,638 cars, 63 brands, 515 sourced listings.
 
 | Brand | Cars with parts | Cars in catalogue |
 |---|---|---|
 | Maruti Suzuki | 82 | 92 |
 | Toyota | 50 | 125 |
-| Ford | 22 | 124 |
+| Ford | 61 | 147 |
 | Kia | 42 | 91 |
 | Suzuki | 18 | 31 |
 | Jeep | 17 | 33 |
@@ -57,7 +57,7 @@ Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan and Subaru batches. 2,5
 | Dodge | 11 | 23 |
 | Nissan | 16 | 58 |
 | Ram | 6 | 10 |
-| Volkswagen | 5 | 91 |
+| Volkswagen | 26 | 107 |
 | Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
 
 38 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
@@ -69,6 +69,8 @@ Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan and Subaru batches. 2,5
 - Hybrid-only cars (Prius, Sienna 2021+, Sequoia 2023+) carry `Hybrid` as the fuel. Other rows say `Petrol` and do not attach to hybrids.
 - The Subaru Crosstrek is filed under XV (its name outside the US). The source's WRX 2.5L turbo row (15208AA100, 2015-2020) was left out: the US WRX of those years has the 2.0L engine, so the row looks like a WRX STI part listed on the WRX page.
 - Oil strainers and pick-up gaskets that dealer pages list under "oil filters" were left out. Rows that cover only one year of a car's run were left out, because a one-year overlap is too weak to call a fit.
+- A source row that mixes petrol and diesel engines is split by fuel, so a diesel litre size is never matched to a petrol car. The duplicate check in `compile.mjs` keys on brand, model, number, years and fuel.
+- Ford Escape BE8Z-6731-AB: the page's engine list is cut off, so only the engines read (1.5, 1.6, 2.0) are matched. Particulate-filter outlets (JT4Z-6C683-A) and VW oil filter housings (03H-115-403-x) are left out.
 - 4Runner, Avalon and other US-only models are not in the catalogue yet, so their filters were not added.
 
 ## Next
