@@ -46,3 +46,10 @@ Subaru|Levorg|VN|2020-now|1.8L CB18 DIT Turbo|1795|Petrol|CVT
 Subaru|Tribeca|B9|2006-2014|3.0L EZ30 H6|2999|Petrol|AT
 Subaru|Tribeca|B9|2008-2014|3.6L EZ36 H6|3630|Petrol|AT
 Subaru|Solterra|1st gen|2023-now|Dual motor 71 kWh|0|Electric|EV
+Subaru|Legacy|BD / BG|1995-1999|2.2L EJ22|2212|Petrol|MT/AT
+Subaru|Legacy|BD / BG|1996-1999|2.5L EJ25|2457|Petrol|MT/AT
+Subaru|Legacy|BE / BH|1999-2004|2.5L EJ25|2457|Petrol|MT/AT
+Subaru|Legacy|BE / BH|2001-2004|3.0L EZ30 H6|2999|Petrol|AT
+Subaru|Legacy|BL / BP|2005-2009|2.5L EJ253|2457|Petrol|MT/AT
+Subaru|Legacy|BL / BP|2005-2009|2.5L EJ255 Turbo|2457|Petrol|MT/AT
+Subaru|Legacy|BL / BP|2005-2009|3.0L EZ30R H6|2999|Petrol|AT

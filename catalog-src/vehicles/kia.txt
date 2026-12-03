@@ -14,3 +14,15 @@ Kia|Carnival|KA4|2020-2023|2.2L R CRDi|2199|Diesel|AT
 Kia|Carnival|KA4 facelift|2024-now|2.2L Smartstream CRDi|2151|Diesel|AT
 Kia|EV6|1st gen|2022-now|77.4 kWh single motor|0|Electric|EV
 Kia|EV9|1st gen|2024-now|99.8 kWh dual motor|0|Electric|EV
+Kia|Rio|DC|2000-2005|1.5L A5D|1493|Petrol|MT/AT
+Kia|Rio|DC|2002-2005|1.6L G4ED|1599|Petrol|MT/AT
+Kia|Rio|JB|2006-2011|1.6L G4ED|1599|Petrol|MT/AT
+Kia|Rio|UB|2012-2017|1.6L G4FA Gamma|1591|Petrol|MT/AT
+Kia|Rio|YB|2018-2023|1.6L G4FG Gamma II|1598|Petrol|AT/CVT
+Kia|Optima|MS|2001-2005|2.4L G4JS|2351|Petrol|MT/AT
+Kia|Optima|MS|2001-2005|2.7L G6BA V6|2656|Petrol|AT
+Kia|Optima|MG|2006-2010|2.4L G4KC|2359|Petrol|MT/AT
+Kia|Optima|MG|2006-2010|2.7L G6EA V6|2656|Petrol|AT
+Kia|Stinger|CK|2022-2023|2.5L Theta III T-GDi|2497|Petrol|AT
+Kia|Seltos|SP2 (US)|2021-now|2.0L Nu MPI|1999|Petrol|CVT
+Kia|Seltos|SP2 (US)|2021-now|1.6L T-GDi|1591|Petrol|DCT

@@ -24,9 +24,9 @@ Update it whenever a batch is added.
 |---|---|---|---|
 | Vira Maruti service price list (supplied by the owner) | Maruti Suzuki, Suzuki | Used | 154 rows with INR prices. Suzuki borrows the Maruti list where years overlap. |
 | toyotapartsdeal.com | Toyota | Used | Oil and air filters, years and litres stated. No prices. Camry, Corolla, RAV4, Highlander, Tacoma, Tundra, Sienna, Land Cruiser, Prius, Sequoia done. URL form `oem-toyota-<model>-oil_filter.html` and `-air_filter.html`. |
-| kiapartsnow.com | Kia | Used | Oil and air filters. No prices. |
-| nissanpartsdeal.com | Nissan | Used | Oil and air filters. No prices. |
-| subarupartsdeal.com | Subaru | Used | Oil and air filters. No prices. |
+| kiapartsnow.com | Kia | Used | Oil and air filters. No prices. Soul, Seltos, Optima, Rio, Stinger, K5 added. Page does not state cylinders. |
+| nissanpartsdeal.com | Nissan | Used | Oil and air filters. No prices. Pathfinder, Murano, Juke added. |
+| subarupartsdeal.com | Subaru | Used | Oil and air filters. No prices. WRX, Legacy, Crosstrek added. |
 | fordpartsgiant.com | Ford | Used | Oil filters (URL form `oem-ford-f_150-oil_filter.html`). |
 | vwpartsgiant.com | Volkswagen | Used | Oil filters (URL form `/oem-volkswagen-golf-oil_filter`, no `.html`). |
 | moparpartsgiant.com | Jeep, Dodge, Ram | Used | Oil filters (URL form `oem-jeep-grand_cherokee-oil_filter.html`). |
@@ -43,19 +43,19 @@ Update it whenever a batch is added.
 
 ## Coverage (cars that show at least one sourced part number)
 
-Measured 2026-12-03 after the Mopar and second Toyota batches. 2,573 cars, 63 brands, 395 sourced listings.
+Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan and Subaru batches. 2,599 cars, 63 brands, 458 sourced listings.
 
 | Brand | Cars with parts | Cars in catalogue |
 |---|---|---|
 | Maruti Suzuki | 82 | 92 |
 | Toyota | 50 | 125 |
 | Ford | 22 | 124 |
-| Kia | 20 | 79 |
+| Kia | 42 | 91 |
 | Suzuki | 18 | 31 |
 | Jeep | 17 | 33 |
-| Subaru | 16 | 47 |
+| Subaru | 32 | 54 |
 | Dodge | 11 | 23 |
-| Nissan | 7 | 51 |
+| Nissan | 16 | 58 |
 | Ram | 6 | 10 |
 | Volkswagen | 5 | 91 |
 | Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
@@ -67,6 +67,8 @@ Measured 2026-12-03 after the Mopar and second Toyota batches. 2,573 cars, 63 br
 - A source row is dropped, not forced, when no car in the catalogue matches its years, engine size and fuel. The fix is a vehicle row (older generations were added for Tacoma, Tundra, Sienna, Land Cruiser and Prius), never a looser listing.
 - The source calls the 2022+ Tundra and 2023+ Sequoia V6 "3.5L". The catalogue lists the same engine as 3.4L (3,445 cc). Those rows match on 3.4 or 3.5 and the card shows the source's wording.
 - Hybrid-only cars (Prius, Sienna 2021+, Sequoia 2023+) carry `Hybrid` as the fuel. Other rows say `Petrol` and do not attach to hybrids.
+- The Subaru Crosstrek is filed under XV (its name outside the US). The source's WRX 2.5L turbo row (15208AA100, 2015-2020) was left out: the US WRX of those years has the 2.0L engine, so the row looks like a WRX STI part listed on the WRX page.
+- Oil strainers and pick-up gaskets that dealer pages list under "oil filters" were left out. Rows that cover only one year of a car's run were left out, because a one-year overlap is too weak to call a fit.
 - 4Runner, Avalon and other US-only models are not in the catalogue yet, so their filters were not added.
 
 ## Next
