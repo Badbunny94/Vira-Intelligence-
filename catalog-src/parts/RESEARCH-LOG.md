@@ -33,7 +33,7 @@ Update it whenever a batch is added.
 | marutisuzuki.com single-part pages | Maruti Suzuki | Works | e.g. `/genuine-parts/oil-filter/16510m65l10`. Variant listing pages are JavaScript-rendered and come back empty. |
 | mazdapartsdeal.com | Mazda | Blocked | robots.txt refuses. |
 | m2all.com | Mahindra | Blocked | robots.txt refuses (official Mahindra store). |
-| gmpartsgiant.com | Chevrolet (GMC, Buick, Cadillac not tried yet except GMC Sierra, which fails) | Used | Oil filters. URL form `oem-chevrolet-equinox-oil_filter.html`. Silverado works as `silverado`, not `silverado_1500`. Equinox, Malibu, Cruze, Camaro, Tahoe, Suburban, Traverse, Trax, Colorado, Spark, Blazer, Corvette, Silverado done. Diesel engines are marked on the page; the rest give no fuel. |
+| gmpartsgiant.com | Chevrolet, GMC, Buick, Cadillac | Used | Oil filters. URL form `oem-chevrolet-equinox-oil_filter.html`. Silverado and Sierra work as `silverado` and `sierra`, not `silverado_1500`. Chevrolet: Equinox, Malibu, Cruze, Camaro, Tahoe, Suburban, Traverse, Trax, Colorado, Spark, Blazer, Corvette, Silverado. GMC: Sierra, Yukon, Acadia, Terrain, Canyon. Buick: Encore, Enclave, LaCrosse, Regal, Envision. Cadillac: Escalade, ATS, CTS, XT5, CT5. Diesel engines are marked on the page; the rest give no fuel. |
 | gmpartsdirect.com | Chevrolet, GMC, Buick, Cadillac | Fails | Client error on every try. |
 | infinitipartsdeal.com | Infiniti | Works | Q50 page read, but Infiniti is not in the vehicle catalogue yet, so nothing was added. Add the brand first. |
 | mitsubishipartsdeal.com, volvopartsdeal.com, audipartsdeal.com | Mitsubishi, Volvo, Audi | Unreachable | Guessed domains. robots.txt could not be read. |
@@ -46,13 +46,16 @@ Update it whenever a batch is added.
 
 ## Coverage (cars that show at least one sourced part number)
 
-Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswagen and Chevrolet batches. 2,678 cars, 63 brands, 621 sourced listings.
+Measured 2026-12-04 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswagen and GM (Chevrolet, GMC, Buick, Cadillac) batches. 2,713 cars, 63 brands, 717 sourced listings.
 
 | Brand | Cars with parts | Cars in catalogue |
 |---|---|---|
 | Maruti Suzuki | 82 | 92 |
 | Toyota | 50 | 125 |
-| Chevrolet | 80 | 109 |
+| Chevrolet | 70 | 109 |
+| GMC | 34 | 43 |
+| Cadillac | 17 | 32 |
+| Buick | 14 | 17 |
 | Ford | 61 | 147 |
 | Kia | 42 | 91 |
 | Suzuki | 18 | 31 |
@@ -64,7 +67,7 @@ Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswag
 | Volkswagen | 26 | 107 |
 | Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
 
-37 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
+34 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
 
 ## Matching notes
 
@@ -76,6 +79,7 @@ Measured 2026-12-03 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswag
 - A source row that mixes petrol and diesel engines is split by fuel, so a diesel litre size is never matched to a petrol car. The duplicate check in `compile.mjs` keys on brand, model, number, years and fuel.
 - Ford Escape BE8Z-6731-AB: the page's engine list is cut off, so only the engines read (1.5, 1.6, 2.0) are matched. Particulate-filter outlets (JT4Z-6C683-A) and VW oil filter housings (03H-115-403-x) are left out.
 - GM rows: the page marks diesels and gives no fuel for the rest, so unmarked engines are filed as Petrol. Hybrid variants the page does not name and heavy-duty truck engines are left out. The 2013-2014 Malibu 2.4L row was dropped because the catalogue has no 2.4L Malibu in those years.
+- GM part 12731742 (and 12707246) appear on many pages with the other name "Filler Cap, Oil Filter". They were left out everywhere, because the page does not make clear whether they are the filter or the cap. This took Chevrolet from 80 to 70 cars with part numbers.
 - 4Runner, Avalon and other US-only models are not in the catalogue yet, so their filters were not added.
 
 ## Next

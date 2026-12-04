@@ -56,3 +56,38 @@ Cadillac|Escalade|T1XL|2021-now|6.2L V8|6162|Petrol|AT
 Cadillac|Escalade|T1XL|2021-now|3.0L Duramax Diesel|2993|Diesel|AT
 Cadillac|Lyriq|A2XX|2023-now|Single motor 102 kWh|0|Electric|EV
 Cadillac|Lyriq|A2XX|2023-now|Dual motor 102 kWh|0|Electric|EV
+GMC|Sierra 1500|GMT800|1999-2006|4.3L Vortec V6|4294|Petrol|MT/AT
+GMC|Sierra 1500|GMT800|1999-2006|4.8L Vortec V8|4806|Petrol|MT/AT
+GMC|Sierra 1500|GMT800|1999-2006|5.3L Vortec V8|5328|Petrol|AT
+GMC|Sierra 1500|GMT900|2007-2013|4.3L Vortec V6|4294|Petrol|MT/AT
+GMC|Sierra 1500|GMT900|2007-2013|4.8L Vortec V8|4806|Petrol|AT
+GMC|Sierra 1500|GMT900|2007-2013|5.3L Vortec V8|5327|Petrol|AT
+GMC|Sierra 1500|GMT900|2009-2013|6.2L Vortec V8|6162|Petrol|AT
+GMC|Yukon|GMT800|2000-2006|4.8L Vortec V8|4806|Petrol|AT
+GMC|Yukon|GMT800|2000-2006|5.3L Vortec V8|5328|Petrol|AT
+GMC|Yukon|GMT800|2001-2006|6.0L Vortec V8|5967|Petrol|AT
+GMC|Yukon|GMT900|2007-2014|5.3L Vortec V8|5327|Petrol|AT
+GMC|Yukon|GMT900|2007-2008|4.8L Vortec V8|4806|Petrol|AT
+GMC|Yukon|GMT900|2007-2014|6.2L Vortec V8|6162|Petrol|AT
+GMC|Acadia|1st gen|2007-2016|3.6L V6|3564|Petrol|AT
+GMC|Terrain|1st gen|2010-2017|2.4L Ecotec|2384|Petrol|AT
+GMC|Terrain|1st gen|2010-2012|3.0L V6|2997|Petrol|AT
+GMC|Terrain|1st gen|2013-2017|3.6L V6|3564|Petrol|AT
+GMC|Terrain|2nd gen|2018-2021|1.6L Diesel|1598|Diesel|AT
+GMC|Canyon|1st gen|2004-2006|2.8L I4|2776|Petrol|MT/AT
+GMC|Canyon|1st gen|2004-2006|3.5L I5|3460|Petrol|MT/AT
+GMC|Canyon|1st gen|2007-2012|2.9L I4|2900|Petrol|MT/AT
+GMC|Canyon|1st gen|2007-2012|3.7L I5|3653|Petrol|MT/AT
+GMC|Canyon|3rd gen|2023-now|2.7L Turbo|2700|Petrol|AT
+Buick|Enclave|1st gen|2008-2017|3.6L V6|3564|Petrol|AT
+Buick|LaCrosse|Gen 1|2005-2009|3.8L V6|3791|Petrol|AT
+Buick|LaCrosse|Gen 1|2006-2009|3.6L V6|3564|Petrol|AT
+Buick|Regal|Gen 5|2011-2017|2.4L Ecotec|2384|Petrol|AT
+Buick|Regal|Gen 6|2018-2020|2.0L Turbo|1998|Petrol|AT
+Buick|Regal|Gen 6|2018-2020|3.6L V6|3564|Petrol|AT
+Cadillac|CTS|Gen 1|2003-2004|3.2L V6|3175|Petrol|MT/AT
+Cadillac|CTS|Gen 1|2004-2007|2.8L V6|2776|Petrol|MT/AT
+Cadillac|CTS|Gen 1|2004-2007|3.6L V6|3564|Petrol|AT
+Cadillac|Escalade|GMT800|2002-2006|5.3L Vortec V8|5328|Petrol|AT
+Cadillac|Escalade|GMT800|2002-2006|6.0L Vortec V8|5967|Petrol|AT
+Cadillac|Escalade|GMT900|2007-2014|6.2L V8|6162|Petrol|AT
