@@ -90,3 +90,19 @@ Volkswagen|ID. Buzz|1st gen|2022-now|Single motor 77 kWh|0|Electric|EV
 Volkswagen|ID.7|1st gen|2023-now|Single motor 77 kWh|0|Electric|EV
 Volkswagen|Transporter|T6|2015-2019|2.0L TDI|1968|Diesel|MT/DCT
 Volkswagen|Transporter|T6.1|2019-now|2.0L TDI|1968|Diesel|MT/DCT
+Volkswagen|Passat|B5|1996-2005|1.8L T|1781|Petrol|MT/AT
+Volkswagen|Passat|B5|1996-2005|2.8L V6|2771|Petrol|MT/AT
+Volkswagen|Passat|B5|1996-2005|1.9L TDI|1896|Diesel|MT/AT
+Volkswagen|Passat|B6|2006-2010|2.0L T FSI|1984|Petrol|MT/AT
+Volkswagen|Passat|B6|2006-2010|3.6L VR6 FSI|3597|Petrol|AT
+Volkswagen|Passat|B7 (US)|2012-2015|2.5L I5|2480|Petrol|MT/AT
+Volkswagen|Passat|B7 (US)|2012-2018|3.6L VR6 FSI|3597|Petrol|AT
+Volkswagen|Beetle|New Beetle 9C|1998-2005|1.8L T|1781|Petrol|MT/AT
+Volkswagen|Beetle|New Beetle 9C|1998-2005|2.0L|1984|Petrol|MT/AT
+Volkswagen|Beetle|New Beetle 9C|1998-2006|1.9L TDI|1896|Diesel|MT/AT
+Volkswagen|Beetle|A5|2006-2010|2.5L I5|2480|Petrol|MT/AT
+Volkswagen|Beetle|A5|2012-2014|2.5L I5|2480|Petrol|MT/AT
+Volkswagen|Touareg|7L|2004-2010|3.2L VR6|3189|Petrol|AT
+Volkswagen|Touareg|7L|2004-2010|4.2L V8 FSI|4163|Petrol|AT
+Volkswagen|Touareg|7L|2004-2007|5.0L V10 TDI|4921|Diesel|AT
+Volkswagen|Touareg|7P|2011-2015|3.0L TSI Hybrid|2995|Hybrid|AT

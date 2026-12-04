@@ -54,3 +54,10 @@ Datsun|redi-GO|India|2016-2022|0.8L Petrol|799|Petrol|MT/AMT
 Datsun|redi-GO|India|2017-2022|1.0L Petrol|999|Petrol|MT/AMT
 Datsun|GO|India|2014-2022|1.2L HR12DE|1198|Petrol|MT/CVT
 Datsun|GO+|India|2015-2022|1.2L HR12DE|1198|Petrol|MT/CVT
+Nissan|Pathfinder|R50|1996-2000|3.3L VG33E V6|3275|Petrol|MT/AT
+Nissan|Pathfinder|R50|2001-2004|3.5L VQ35DE V6|3498|Petrol|AT
+Nissan|Pathfinder|R51|2005-2012|4.0L VQ40DE V6|3954|Petrol|AT
+Nissan|Pathfinder|R51|2008-2012|5.6L VK56DE V8|5552|Petrol|AT
+Nissan|Murano|Z50|2003-2007|3.5L VQ35DE V6|3498|Petrol|CVT
+Nissan|Murano|Z52|2015-2024|3.5L VQ35DE V6|3498|Petrol|CVT
+Nissan|Murano|4th gen|2025-now|2.0L Turbo|1997|Petrol|CVT

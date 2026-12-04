@@ -123,3 +123,26 @@ Ford|Transit|V363|2014-now|2.0L EcoBlue|1996|Diesel|MT/AT
 Ford|Transit|V363|2014-2019|2.2L TDCi|2198|Diesel|MT
 Ford|Expedition|U553|2018-now|3.5L EcoBoost V6|3496|Petrol|AT
 Ford|GT|CGT|2017-2022|3.5L EcoBoost V6|3497|Petrol|DCT
+Ford|Escape|1st gen|2001-2004|2.0L Zetec|1988|Petrol|MT/AT
+Ford|Escape|1st gen|2001-2008|3.0L Duratec V6|2967|Petrol|AT
+Ford|Escape|1st gen|2005-2007|2.3L Duratec|2261|Petrol|MT/AT
+Ford|Escape|1st gen|2005-2008|2.3L Duratec Hybrid|2261|Hybrid|CVT
+Ford|Escape|2nd gen|2009-2012|2.5L Duratec|2488|Petrol|AT
+Ford|Escape|2nd gen|2009-2012|3.0L Duratec V6|2967|Petrol|AT
+Ford|Escape|2nd gen|2009-2012|2.5L Duratec Hybrid|2488|Hybrid|CVT
+Ford|Escape|3rd gen|2013-2019|1.6L EcoBoost|1596|Petrol|AT
+Ford|Escape|4th gen|2020-now|2.0L EcoBoost|1999|Petrol|AT
+Ford|Escape|4th gen|2020-now|2.5L Plug-in Hybrid|2488|PHEV|CVT
+Ford|Focus|1st gen (US)|2000-2004|2.0L Zetec|1989|Petrol|MT/AT
+Ford|Focus|3rd gen|2013-2018|2.0L EcoBoost (ST)|1999|Petrol|MT
+Ford|Edge|1st gen|2007-2014|3.5L Duratec V6|3496|Petrol|AT
+Ford|Edge|1st gen|2011-2014|3.7L Cyclone V6|3726|Petrol|AT
+Ford|Edge|1st gen|2012-2014|2.0L EcoBoost|1999|Petrol|AT
+Ford|Edge|2nd gen|2015-2018|3.5L Ti-VCT V6|3496|Petrol|AT
+Ford|Expedition|2nd gen|1997-2006|4.6L Triton V8|4601|Petrol|AT
+Ford|Expedition|2nd / 3rd gen|1997-2014|5.4L Triton V8|5409|Petrol|AT
+Ford|Expedition|3rd gen|2015-2017|3.5L EcoBoost V6|3497|Petrol|AT
+Ford|Ranger|US 2nd gen|2001-2011|2.3L Duratec|2261|Petrol|MT/AT
+Ford|Ranger|US 2nd gen|2001-2011|3.0L Vulcan V6|2967|Petrol|MT/AT
+Ford|Ranger|US 2nd gen|2001-2011|4.0L SOHC V6|3958|Petrol|MT/AT
+Ford|Ranger|US 3rd gen|2019-2021|2.3L EcoBoost|2261|Petrol|AT
