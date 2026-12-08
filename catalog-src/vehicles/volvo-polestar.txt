@@ -74,3 +74,7 @@ Polestar|2|PS2|2020-now|Dual motor 78 kWh|0|Electric|EV
 Polestar|3|PS3|2024-now|Dual motor 107 kWh|0|Electric|EV
 Polestar|4|PS4|2024-now|Single motor 100 kWh|0|Electric|EV
 Polestar|4|PS4|2024-now|Dual motor 100 kWh|0|Electric|EV
+Volvo|S60|P2|2001-2009|2.4L 5-cyl|2435|Petrol|MT/AT
+Volvo|S60|P2|2001-2009|2.5T 5-cyl turbo|2521|Petrol|AT
+Volvo|S60|P2|2001-2009|T5 2.3L 5-cyl turbo|2319|Petrol|MT/AT
+Volvo|S60|P3|2011-2013|T5 2.5L 5-cyl turbo|2521|Petrol|AT

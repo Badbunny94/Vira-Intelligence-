@@ -163,3 +163,10 @@ Mercedes-Benz|EQE SUV|X294|2022-now|EQE500 Dual motor 90 kWh|0|Electric|EV
 Mercedes-Benz|EQS|V297|2021-now|EQS450+ Single motor 108 kWh|0|Electric|EV
 Mercedes-Benz|EQS|V297|2021-now|EQS580 Dual motor 108 kWh|0|Electric|EV
 Mercedes-Benz|EQS SUV|X296|2022-now|EQS580 SUV Dual motor 108 kWh|0|Electric|EV
+Mercedes-Benz|GLA|X156|2014-2020|GLA250 2.0L|1991|Petrol|DCT
+Mercedes-Benz|GLA|H247|2020-now|GLA250 2.0L|1991|Petrol|DCT
+Mercedes-Benz|CLA|C117|2013-2019|CLA250 2.0L|1991|Petrol|DCT
+Mercedes-Benz|CLA|C118|2019-now|CLA250 2.0L|1991|Petrol|DCT
+Mercedes-Benz|GLE|V167|2019-now|GLE350 2.0L|1991|Petrol|AT
+Mercedes-Benz|GLE|W166|2015-2019|GLE350 3.5L V6|3498|Petrol|AT
+Mercedes-Benz|G-Class|W463|2015-2018|G500 4.0L V8|3982|Petrol|AT

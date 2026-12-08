@@ -1,0 +1,21 @@
+# OEM oil filter numbers for Lexus models, with the years and engine size the source says each fits.
+# Source: US dealer parts site lexuspartsnow.com, read 2026-12-08 (URL form oem-lexus-rx350-oil_filter.html, with no underscore in the model). It describes US-market cars and names models by their US badge (ES350, IS300, ...). Rows are filed under the model line (ES, IS, ...).
+# Prices are left out on purpose (see toyota-kia-us-dealer.txt). The page gives no fuel; engines are petrol, and rows that include a hybrid engine code are Petrol/Hybrid.
+# Format: Brand|Model|Part|Kind|PartNo|Price|Currency|Source|Years|Litres|Fuel|FitNote
+Lexus|ES|Oil Filter|oil-filter|04152-31090|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2007-2024|2.5/3.5|Petrol/Hybrid|2007-2024 Lexus ES350, 4 cyl 2.5L, 6 cyl 3.5L (engine codes include hybrid 2AR-FXE) (US market)
+Lexus|ES|Oil Filter|oil-filter|90915-10009|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2019-2024|2.5|Petrol/Hybrid|2019-2024 Lexus ES350, 4 cyl 2.5L (engine codes A25A-FKS, A25A-FXS) (US market)
+Lexus|IS|Oil Filter|oil-filter|04152-31090|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2016-2024|2.0|Petrol|2016-2024 Lexus IS300, 4 cyl 2.0L (US market)
+Lexus|IS|Oil Filter|oil-filter|04152-31080|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2016-2018|2.5/3.5|Petrol|2016-2018 Lexus IS300, 6 cyl 2.5L, 6 cyl 3.5L (US market)
+Lexus|IS|Oil Filter|oil-filter|90915-20003|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2001-2005|3.0|Petrol|2001-2005 Lexus IS300, 6 cyl 3.0L (US market)
+Lexus|IS|Oil Filter|oil-filter|04152-38010|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2016-2024|2.5/3.5|Petrol|2016-2024 Lexus IS300, 6 cyl 2.5L, 6 cyl 3.5L (US market)
+Lexus|IS|Oil Filter|oil-filter|04152-51010|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2021-2024|5.0|Petrol|2021-2024 Lexus IS300, 8 cyl 5.0L (US market)
+Lexus|IS|Oil Filter|oil-filter|04152-31110|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2017-2024|3.5|Petrol|2017-2024 Lexus IS300, 6 cyl 3.5L (US market)
+Lexus|NX|Oil Filter|oil-filter|04152-31090|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2018-2021|2.0/2.5|Petrol/Hybrid|2018-2021 Lexus NX300, 4 cyl 2.0L, 4 cyl 2.5L (engine codes 8AR-FTS, 2AR-FXE) (US market)
+Lexus|RX|Oil Filter|oil-filter|04152-31090|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2007-2022|3.5|Petrol|2007-2022 Lexus RX350, 6 cyl 3.5L (US market)
+Lexus|RX|Oil Filter|oil-filter|90915-10009|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2023-2025|2.4/2.5|Petrol/Hybrid|2023-2025 Lexus RX350, 4 cyl 2.4L, 4 cyl 2.5L (US market)
+Lexus|GX|Oil Filter|oil-filter|04152-31080|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2010-2023|4.6|Petrol|2010-2023 Lexus GX460, 8 cyl 4.6L (US market)
+Lexus|LX|Oil Filter|oil-filter|04152-38020|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2008-2021|5.7|Petrol|2008-2021 Lexus LX570, 8 cyl 5.7L (engine code 3UR-FE) (US market)
+Lexus|LS|Oil Filter|oil-filter|04152-38010|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2018-2024|3.4/3.5|Petrol|2018-2024 Lexus LS500, 6 cyl 3.5L, engine V35A-FTS (US market); the page calls it an oil filter element kit
+Lexus|LS|Oil Filter|oil-filter|90915-10010|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2018-2024|3.4/3.5|Petrol|2018-2024 Lexus LS500, 6 cyl 3.5L, engine V35A-FTS (US market)
+Lexus|LS|Oil Filter|oil-filter|04152-31090|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2018-2024|3.5|Hybrid|2018-2024 Lexus LS500h, 6 cyl 3.5L, engine 8GR-FXS (US market); the page calls it an oil filter element kit
+Lexus|LS|Oil Filter|oil-filter|04152-31110|-|-|lexuspartsnow.com (US dealer parts catalogue), read 2026-12-08|2018-2024|3.5|Hybrid|2018-2024 Lexus LS500h, 6 cyl 3.5L, engine 8GR-FXS (US market); the page calls it an oil filter element kit
