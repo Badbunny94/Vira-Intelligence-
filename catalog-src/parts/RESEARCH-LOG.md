@@ -31,22 +31,25 @@ Update it whenever a batch is added.
 | vwpartsgiant.com | Volkswagen | Used | Oil filters (URL form `/oem-volkswagen-golf-oil_filter`, no `.html`). Golf, Jetta, Passat, Beetle, Touareg done. The Tiguan page fails to load (client error, with or without `.html`). |
 | moparpartsgiant.com | Jeep, Dodge, Ram | Used | Oil filters (URL form `oem-jeep-grand_cherokee-oil_filter.html`). |
 | marutisuzuki.com single-part pages | Maruti Suzuki | Works | e.g. `/genuine-parts/oil-filter/16510m65l10`. Variant listing pages are JavaScript-rendered and come back empty. |
-| mazdapartsdeal.com | Mazda | Blocked | robots.txt refuses. |
+| mazdapartsnow.com | Mazda | Used | Oil filters (URL form `oem-mazda-cx_5-oil_filter`, no `.html`; `mx_5_miata`). No prices. Mazda2, 3, 6, CX-3, CX-5, CX-30, CX-50, CX-7, CX-9, CX-90, MX-5, RX-8 done. |
+| mazdapartsdeal.com | Mazda | Blocked | robots.txt refuses. Use mazdapartsnow instead. |
 | m2all.com | Mahindra | Blocked | robots.txt refuses (official Mahindra store). |
 | gmpartsgiant.com | Chevrolet, GMC, Buick, Cadillac | Used | Oil filters. URL form `oem-chevrolet-equinox-oil_filter.html`. Silverado and Sierra work as `silverado` and `sierra`, not `silverado_1500`. Chevrolet: Equinox, Malibu, Cruze, Camaro, Tahoe, Suburban, Traverse, Trax, Colorado, Spark, Blazer, Corvette, Silverado. GMC: Sierra, Yukon, Acadia, Terrain, Canyon. Buick: Encore, Enclave, LaCrosse, Regal, Envision. Cadillac: Escalade, ATS, CTS, XT5, CT5. Diesel engines are marked on the page; the rest give no fuel. |
 | gmpartsdirect.com | Chevrolet, GMC, Buick, Cadillac | Fails | Client error on every try. |
 | infinitipartsdeal.com | Infiniti | Works | Q50 page read, but Infiniti is not in the vehicle catalogue yet, so nothing was added. Add the brand first. |
-| mitsubishipartsdeal.com, volvopartsdeal.com, audipartsdeal.com | Mitsubishi, Volvo, Audi | Unreachable | Guessed domains. robots.txt could not be read. |
-| lexuspartsnow.com | Lexus | Fails | Client error. |
+| mbpartsgiant.com | Mercedes-Benz | Used | Oil filters, URL form `oem-mercedes_benz-<trim>-oil_filter` (no `.html`), by US trim (c300, e350, glc300, gle350, s550, gla250, cla250, a220, glb250, g550, gls450). No prices. Engine, years and fuel stated. |
+| lexuspartsnow.com | Lexus | Used | Oil filters, URL form `oem-lexus-rx350-oil_filter.html` (no underscore in the model). No prices. Pages print engine codes, which separate petrol from hybrid (LS500 vs LS500h). ES, IS, NX, RX, GX, LX, LS done. |
+| volvopartsgiant.com | Volvo | Used | Oil filters, URL form `oem-volvo-xc60-oil_filter` (no `.html`). No prices. XC90, XC60, S60, V60, S90, XC40, V90 done. |
+| mitsubishipartsdeal.com, volvopartsdeal.com, audipartsdeal.com | Mitsubishi, Volvo, Audi | Unreachable | Guessed domains. robots.txt could not be read. (Volvo works through volvopartsgiant.com.) |
 | bmwpartsdeal.com | BMW | No engine data | Pages do not say which engine a filter fits, so no honest fit can be written. |
-| hondapartsnow.com | Honda | No displacement | Same problem. |
+| hondapartsnow.com | Honda | No displacement | Pages read (no `www`), but they give no engine size. Not written yet: years-only rows would need a clear caveat. |
 | hyundaipartsdeal.com | Hyundai | No displacement | Same problem. |
 | cardekho | Many | Prices only | Prices without OEM numbers. Not usable alone. |
 | moglix | Many | Aftermarket | Aftermarket numbers, not OEM. Not mixed in. |
 
 ## Coverage (cars that show at least one sourced part number)
 
-Measured 2026-12-04 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswagen and GM (Chevrolet, GMC, Buick, Cadillac) batches. 2,713 cars, 63 brands, 717 sourced listings.
+Measured 2026-12-08 after the Mazda, Mercedes-Benz, Lexus and Volvo batches. 2,730 cars, 63 brands, 813 sourced listings, 630 cars with at least one sourced part number.
 
 | Brand | Cars with parts | Cars in catalogue |
 |---|---|---|
@@ -63,11 +66,15 @@ Measured 2026-12-04 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswag
 | Subaru | 32 | 54 |
 | Dodge | 11 | 23 |
 | Nissan | 16 | 58 |
+| Mazda | 34 | 57 |
+| Mercedes-Benz | 32 | 173 |
+| Volvo | 30 | 74 |
+| Lexus | 19 | 34 |
 | Ram | 6 | 10 |
 | Volkswagen | 26 | 107 |
-| Hyundai, Tata Motors, Mahindra, Honda, Mercedes-Benz, BMW, Audi and others | 1 to 3 each | the original hand-curated cars only |
+| Hyundai, Tata Motors, Mahindra, Honda, BMW, Audi, Skoda, MG, Renault, Land Rover, Porsche | 1 to 3 each | the original hand-curated cars only |
 
-34 of 63 brands have no sourced part numbers yet. Only Maruti Suzuki and Suzuki have prices.
+33 of 63 brands have no sourced part numbers yet (Alfa Romeo, Aston Martin, Bentley, BYD, Chery, Chrysler, Citroen, Cupra, Dacia, Daihatsu, Datsun, DS, Ferrari, Fiat, Geely, Genesis, Great Wall, Isuzu, Jaguar, Lamborghini, Lotus, Maserati, McLaren, Mini, Mitsubishi, Opel, Peugeot, Polestar, Rolls-Royce, SEAT, Smart, SsangYong, Tesla). Only Maruti Suzuki and Suzuki have prices.
 
 ## Matching notes
 
@@ -80,12 +87,17 @@ Measured 2026-12-04 after the Mopar, Toyota, Kia, Nissan, Subaru, Ford, Volkswag
 - Ford Escape BE8Z-6731-AB: the page's engine list is cut off, so only the engines read (1.5, 1.6, 2.0) are matched. Particulate-filter outlets (JT4Z-6C683-A) and VW oil filter housings (03H-115-403-x) are left out.
 - GM rows: the page marks diesels and gives no fuel for the rest, so unmarked engines are filed as Petrol. Hybrid variants the page does not name and heavy-duty truck engines are left out. The 2013-2014 Malibu 2.4L row was dropped because the catalogue has no 2.4L Malibu in those years.
 - GM part 12731742 (and 12707246) appear on many pages with the other name "Filler Cap, Oil Filter". They were left out everywhere, because the page does not make clear whether they are the filter or the cap. This took Chevrolet from 80 to 70 cars with part numbers.
+- Mercedes: the dealer page names US trims (C300, GLC300, ...). Rows are filed under the class and carry the page's wording in the note. Rows where the page names an engine that does not belong to the part's family (for example a V8 listed for an inline-four filter) were left out, and oil filter housings were left out.
+- Lexus: engine codes on the page decide petrol versus hybrid. The LS500 petrol (V35A-FTS) is 3,444 cc in the catalogue, so its rows match on 3.4 or 3.5 litres, the same way as the Tundra. 04152-31090 and 04152-31110 are for the hybrid (8GR-FXS) and are filed as Hybrid.
+- Volvo: three rows (XC60 and V60 2015-2016 with a 2.5L engine, V60 3.0L) were dropped because the catalogue has no matching engine. Vehicle rows added for this batch (Mercedes GLA/CLA/GLE/G-Class petrol variants, Lexus IS 300 (XE10) and IS 500, Volvo S60 first generation and T5 2.5L) are from general knowledge and unverified, like every vehicle row.
 - 4Runner, Avalon and other US-only models are not in the catalogue yet, so their filters were not added.
 
 ## Next
 
 - More part types on the working dealer sites: air filters, cabin filters, brake pads, spark plugs.
 - More models on those sites: Toyota Prius, Tacoma, Tundra, Sienna, Land Cruiser; Chrysler 300; Ford Escape and Focus; and so on.
-- Try other dealer-site domains for brands with no source: Audi, Infiniti, Mitsubishi, Volvo, Land Rover, Porsche, Mercedes-Benz.
+- Try other dealer-site domains for brands with no source: Audi, Infiniti, Mitsubishi, Land Rover, Porsche, BMW (a source that states the engine).
+- More Mercedes trims (CLS, SL, SLK/SLC, GL, B-Class, M-Class, E250), Lexus (UX, LC, RC) and Volvo (S80, V50, C30, V40) on the same three sites.
+- Honda: years-only rows from hondapartsnow.com, with a clear caveat on the card.
 - INR prices for Tata, Mahindra, Hyundai and Honda need an Indian source that lists both the OEM number and the price. None found yet.
 - Maruti rows held back: ten Maruti Suzuki and thirteen Suzuki cars still have no part numbers (see `cover` output). The owner's price list does not cover them.

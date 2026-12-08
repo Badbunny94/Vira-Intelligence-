@@ -1,0 +1,21 @@
+# OEM oil filter numbers for Volvo models, with the years and engine size the source says each fits.
+# Source: US dealer parts site volvopartsgiant.com, read 2026-12-08. It describes US-market cars.
+# Prices are left out on purpose (see toyota-kia-us-dealer.txt). Single-year-range rows for the 1997-1998 S90 and V90 are not included.
+# Fuel: GAS is Petrol; the page names mild hybrid and plug-in hybrid engines separately and they are listed as Hybrid and PHEV.
+# Format: Brand|Model|Part|Kind|PartNo|Price|Currency|Source|Years|Litres|Fuel|FitNote
+Volvo|XC90|Oil Filter|oil-filter|1275810|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2003-2011|2.5/2.9/4.4|Petrol|2003-2011 Volvo XC90, 5 cyl 2.5L, 6 cyl 2.9L, 8 cyl 4.4L (US market)
+Volvo|XC90|Oil Filter|oil-filter|30750013|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2007-2014|3.2|Petrol|2007-2014 Volvo XC90, 6 cyl 3.2L (US market)
+Volvo|XC90|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2016-2025|2.0|Petrol/Hybrid/PHEV|2016-2025 Volvo XC90, 4 cyl 2.0L gas, mild hybrid and plug-in hybrid (US market)
+Volvo|XC60|Oil Filter|oil-filter|30750013|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2010-2016|3.0/3.2|Petrol|2010-2016 Volvo XC60, 6 cyl 3.0L, 6 cyl 3.2L (US market)
+Volvo|XC60|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2015-2025|2.0|Petrol/Hybrid/PHEV|2015-2025 Volvo XC60, 4 cyl 2.0L gas, mild hybrid and plug-in hybrid (US market)
+Volvo|XC60|Oil Filter|oil-filter|32257032|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2018-2024|2.0|Petrol/Hybrid/PHEV|2018-2024 Volvo XC60, 4 cyl 2.0L gas, mild hybrid and plug-in hybrid (filter insert) (US market)
+Volvo|S60|Oil Filter|oil-filter|1275810|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2001-2009|2.3/2.4/2.5|Petrol|2001-2009 Volvo S60, 5 cyl 2.3L, 2.4L, 2.5L (US market)
+Volvo|S60|Oil Filter|oil-filter|8692305|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2012-2016|2.5|Petrol|2012-2016 Volvo S60, 5 cyl 2.5L (US market)
+Volvo|S60|Oil Filter|oil-filter|30750013|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2011-2016|3.0|Petrol|2011-2016 Volvo S60, 6 cyl 3.0L (US market)
+Volvo|S60|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2015-2025|2.0|Petrol/Hybrid/PHEV|2015-2025 Volvo S60, 4 cyl 2.0L gas, mild hybrid and plug-in hybrid (US market)
+Volvo|V60|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2015-2025|2.0|Petrol/PHEV|2015-2025 Volvo V60, 4 cyl 2.0L gas and plug-in hybrid (US market)
+Volvo|S90|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2017-2025|2.0|Petrol/Hybrid/PHEV|2017-2025 Volvo S90, 4 cyl 2.0L gas, mild hybrid and plug-in hybrid (US market)
+Volvo|S90|Oil Filter|oil-filter|32257032|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2022-2025|2.0|Petrol/Hybrid|2022-2025 Volvo S90, 4 cyl 2.0L mild hybrid (filter insert) (US market)
+Volvo|XC40|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2019-2025|2.0|Petrol/Hybrid|2019-2025 Volvo XC40, 4 cyl 2.0L gas and mild hybrid (US market)
+Volvo|V90|Oil Filter|oil-filter|32140029|-|-|volvopartsgiant.com (US dealer parts catalogue), read 2026-12-08|2018-2021|2.0|Petrol|2018-2021 Volvo V90, 4 cyl 2.0L gas (US market)
+# Left out because the catalogue has no matching engine and the vehicle rows would be guesses: XC60 8692305 (2015-2016, 2.5L), V60 8692305 (2015-2016, 2.5L), V60 30750013 (2015-2016, 3.0L).

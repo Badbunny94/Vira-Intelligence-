@@ -52,3 +52,7 @@ Mazda|MX-30|DR|2020-now|Single motor 35.5 kWh|0|Electric|EV
 Mazda|BT-50|UP / UR|2011-2020|3.2L P5AT 5-cylinder|3198|Diesel|MT/AT
 Mazda|BT-50|UP / UR|2011-2020|2.2L Puma|2198|Diesel|MT/AT
 Mazda|BT-50|TF|2021-now|3.0L 4JJ3-TCX|2999|Diesel|MT/AT
+Mazda|Mazda3|BK (US)|2004-2009|2.3L L3|2261|Petrol|MT/AT
+Mazda|Mazda6|GG (US)|2003-2008|3.0L AJ V6|2967|Petrol|MT/AT
+Mazda|Mazda6|GH (US)|2009-2013|3.7L MZI V6|3726|Petrol|AT
+Mazda|CX-7|ER|2010-2012|2.5L L5-VE|2488|Petrol|AT
